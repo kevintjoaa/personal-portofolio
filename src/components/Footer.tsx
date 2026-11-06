@@ -1,95 +1,97 @@
-import React from 'react';
-import { ArrowUp, Heart, Sparkles } from 'lucide-react';
-import { PersonalInfo } from '../data/portfolioData';
+import { Link } from 'react-router-dom'
+import './Footer.css'
 
 interface FooterProps {
-  personal: PersonalInfo;
+  dark?: boolean;
 }
 
-export const Footer: React.FC<FooterProps> = ({ personal }) => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
+export default function Footer({ dark = false }: FooterProps) {
   return (
-    <footer className="bg-slate-950 border-t border-slate-800/80 text-slate-400 py-14 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-12">
-          
-          {/* Brand Info */}
-          <div className="md:col-span-5">
-            <a
-              href="#home"
-              className="inline-flex items-center gap-2 text-2xl font-extrabold tracking-tight text-white mb-4"
-            >
-              <span className="w-8 h-8 rounded-xl bg-gradient-to-tr from-primary-600 to-accent-cyan flex items-center justify-center text-white shadow-glow">
-                <Sparkles className="w-4 h-4" />
-              </span>
-              <span>
-                {personal.name.split(' ')[0]}<span className="text-primary-500">.</span>
-              </span>
-            </a>
-            <p className="text-sm text-slate-400 max-w-sm leading-relaxed mb-6">
-              Portofolio profesional lamaran kerja Software Engineer & UI/UX Specialist. Berorientasi pada kualitas kode, inovasi desain, dan nilai nyata bagi perusahaan.
+    <footer className={`footer ${dark ? 'footer--dark' : ''}`}>
+      <div className="container">
+        <div className="footer__grid">
+          {/* Col 1 - About */}
+          <div className="footer__col">
+            <div className="footer__logo">Antux</div>
+            <p className="footer__desc">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
             </p>
-            <p className="text-xs text-slate-500">
-              Tersedia untuk kesempatan kerja full-time di Indonesia maupun internasional (remote).
-            </p>
-          </div>
-
-          {/* Quick Nav Links */}
-          <div className="md:col-span-4">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
-              Navigasi Cepat
-            </h4>
-            <div className="grid grid-cols-2 gap-2 text-sm">
-              <a href="#home" className="hover:text-primary-400 transition-colors">Home</a>
-              <a href="#about" className="hover:text-primary-400 transition-colors">Tentang Saya</a>
-              <a href="#services" className="hover:text-primary-400 transition-colors">Layanan</a>
-              <a href="#resume" className="hover:text-primary-400 transition-colors">Resume & CV</a>
-              <a href="#portfolio" className="hover:text-primary-400 transition-colors">Portofolio</a>
-              <a href="#testimonials" className="hover:text-primary-400 transition-colors">Testimoni</a>
-              <a href="#blog" className="hover:text-primary-400 transition-colors">Publikasi</a>
-              <a href="#contact" className="hover:text-primary-400 transition-colors">Kontak</a>
+            <div className="footer__social">
+              <a href="#" aria-label="Facebook" className="footer__social-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                </svg>
+              </a>
+              <a href="#" aria-label="LinkedIn" className="footer__social-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/>
+                  <circle cx="4" cy="4" r="2"/>
+                </svg>
+              </a>
+              <a href="#" aria-label="Dribbble" className="footer__social-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/>
+                </svg>
+              </a>
             </div>
           </div>
 
-          {/* Contact Direct Recap */}
-          <div className="md:col-span-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
-              Hubungi Langsung
-            </h4>
-            <p className="text-sm text-slate-300 font-semibold mb-1">{personal.email}</p>
-            <p className="text-sm text-slate-400 mb-4">{personal.phone}</p>
-            <a
-              href="#contact"
-              className="inline-block px-4 py-2 rounded-xl text-xs font-semibold bg-primary-600/20 text-primary-300 border border-primary-500/30 hover:bg-primary-600 hover:text-white transition-colors"
-            >
-              Kirim Pesan Sekarang &rarr;
-            </a>
+          {/* Col 2 - Quick Links */}
+          <div className="footer__col">
+            <h3 className="footer__heading">Quick Links</h3>
+            <ul className="footer__links">
+              <li><Link to="/">Home</Link></li>
+              <li><Link to="/service">Services</Link></li>
+              <li><Link to="/projects">Portfolio</Link></li>
+              <li><Link to="/contact">Contact</Link></li>
+            </ul>
           </div>
 
+          {/* Col 3 - Services */}
+          <div className="footer__col">
+            <h3 className="footer__heading">Services</h3>
+            <ul className="footer__links">
+              <li><Link to="/services-details">Digital Marketing</Link></li>
+              <li><Link to="/services-details">App Development</Link></li>
+              <li><Link to="/services-details">UI/UX Design</Link></li>
+              <li><Link to="/services-details">Web Design</Link></li>
+            </ul>
+          </div>
+
+          {/* Col 4 - Contact */}
+          <div className="footer__col">
+            <h3 className="footer__heading">Contact</h3>
+            <ul className="footer__contact-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                123 Business Ave, New York, NY 10001
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44 2 2 0 0 1 3.59 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.09-.09a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                +1 (555) 123-4567
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+                hello@dalton.design
+              </li>
+            </ul>
+          </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p className="flex items-center gap-1">
-            <span>&copy; {new Date().getFullYear()} {personal.name}. Dibuat dengan</span>
-            <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500 inline" />
-            <span>menggunakan React & Tailwind CSS.</span>
-          </p>
-
-          <button
-            onClick={scrollToTop}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-primary-500 transition-colors"
-          >
-            <span>Kembali ke Atas</span>
-            <ArrowUp className="w-3.5 h-3.5" />
-          </button>
+        <div className="footer__bottom">
+          <p>&copy; {new Date().getFullYear()} Antux. All rights reserved.</p>
         </div>
-
       </div>
     </footer>
-  );
-};
+  )
+}
+

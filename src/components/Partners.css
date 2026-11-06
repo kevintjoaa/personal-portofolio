@@ -1,0 +1,71 @@
+/* Partners Section */
+.partners {
+  background-color: #ffffff;
+  transition: background 0.3s ease;
+}
+
+.partners--dark {
+  background-color: #1a1a1a;
+}
+
+.partners__header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 50px;
+}
+
+.partners__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.partner-card {
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3f4f6;
+  border-radius: 20px;
+  border: 1px solid #ebebeb;
+  transition: all 0.3s ease;
+}
+
+.partners--dark .partner-card {
+  background: #242424;
+  border-color: #333333;
+}
+
+.partner-card:hover {
+  transform: translateY(-4px);
+  border-color: #ffae00;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+.partner-card__name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #666666;
+  letter-spacing: 0.05em;
+  transition: color 0.3s ease;
+}
+
+.partners--dark .partner-card__name {
+  color: #a0a0a0;
+}
+
+.partner-card:hover .partner-card__name {
+  color: #ffae00;
+}
+
+@media (max-width: 991px) {
+  .partners__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 575px) {
+  .partners__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

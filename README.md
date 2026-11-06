@@ -170,3 +170,4 @@ Tampilan UI akan langsung terupdate otomatis tanpa perlu mengubah kode komponen 
    - **Build Command:** `npm run build`
    - **Output Directory:** `dist`
 5. Klik **Deploy**. Website Anda akan langsung online dengan domain publik `.vercel.app`.
+
