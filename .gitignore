@@ -26,3 +26,7 @@ dist-ssr
 
 website.rar
 website_extracted/
+
+# Next.js
+.next/
+out/
