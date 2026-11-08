@@ -1,0 +1,148 @@
+/* ==========================================================================
+   SKILLS & RESUME SECTION STYLES
+   ========================================================================== */
+
+.skills-resume-section {
+  background-color: var(--bg-primary);
+  transition: background-color 0.3s ease;
+}
+
+.skills-resume-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+@media (min-width: 1024px) {
+  .skills-resume-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 56px;
+  }
+}
+
+.skills-col {
+  padding: 32px;
+  border-radius: var(--radius-card);
+  background-color: var(--bg-card);
+  box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 640px) {
+  .skills-col {
+    padding: 40px;
+  }
+}
+
+.skills-col-title {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+@media (min-width: 640px) {
+  .skills-col-title {
+    font-size: 32px;
+  }
+}
+
+.skills-col-desc {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.skills-bars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.skill-bar-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.skill-bar-pct {
+  color: var(--color-accent);
+}
+
+.skill-bar-track {
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--border-primary);
+  overflow: hidden;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background-color: var(--color-accent);
+  transition: width 1s ease-out;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  padding-left: 20px;
+  border-left: 2px solid var(--border-primary);
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 20px;
+  padding-bottom: 32px;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -27px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  border: 3px solid var(--bg-card);
+  transition: border-color 0.3s ease;
+}
+
+.timeline-year {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-accent);
+  background-color: var(--color-accent-bg);
+  padding: 4px 12px;
+  border-radius: 9999px;
+  margin-bottom: 8px;
+}
+
+.timeline-degree {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.timeline-institution {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.timeline-desc {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}

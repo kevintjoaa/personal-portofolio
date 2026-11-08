@@ -12,7 +12,7 @@ import Footer from '@/components/Footer';
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-[#ecf0f3] text-[#04000b]">
+    <main>
       <Navbar dark={false} />
       <Hero dark={false} />
       <About dark={false} />

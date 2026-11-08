@@ -1,0 +1,142 @@
+/* ==========================================================================
+   PRICING SECTION STYLES
+   ========================================================================== */
+
+.pricing-section {
+  background-color: var(--bg-card);
+  transition: background-color 0.3s ease;
+}
+
+.pricing-header {
+  text-align: center;
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 48px;
+}
+
+@media (min-width: 640px) {
+  .pricing-header {
+    margin-bottom: 64px;
+  }
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  align-items: stretch;
+}
+
+@media (min-width: 1024px) {
+  .pricing-grid {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: none;
+  }
+}
+
+.pricing-card {
+  padding: 32px;
+  border-radius: var(--radius-card);
+  background-color: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+@media (min-width: 640px) {
+  .pricing-card {
+    padding: 48px;
+  }
+}
+
+.pricing-card--popular {
+  background-color: var(--bg-card);
+  box-shadow: var(--shadow-hover);
+  border: 2px solid var(--color-accent);
+}
+
+@media (min-width: 1024px) {
+  .pricing-card--popular {
+    transform: translateY(-12px);
+  }
+}
+
+.popular-badge {
+  position: absolute;
+  top: -14px;
+  right: 32px;
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 16px;
+  border-radius: 9999px;
+}
+
+.pricing-name {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+.price-box {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 32px;
+}
+
+.price-currency {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+@media (min-width: 640px) {
+  .price-currency {
+    font-size: 28px;
+  }
+}
+
+.price-amount {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.price-period {
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.pricing-features {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 40px;
+  flex-grow: 1;
+  list-style: none;
+  padding: 0;
+}
+
+.pricing-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.pricing-feature-icon {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}

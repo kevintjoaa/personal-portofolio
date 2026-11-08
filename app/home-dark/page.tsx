@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function HomeDarkPage() {
   return (
-    <main className="dark min-h-screen bg-[#120f12] text-white">
+    <main className="dark">
       <Navbar dark={true} />
       <Hero dark={true} />
       <About dark={true} />

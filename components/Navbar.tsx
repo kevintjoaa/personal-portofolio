@@ -37,28 +37,22 @@ export default function Navbar({ dark = false }: NavbarProps) {
   ];
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 h-[86px] flex items-center transition-all duration-300 ${
-        dark ? 'bg-[#242424]/85 text-white' : 'bg-white/85 text-[#04000b]'
-      } backdrop-blur-md ${scrolled ? 'shadow-[0_2px_20px_rgba(0,0,0,0.1)]' : ''}`}
-    >
-      <div className="max-w-[1296px] mx-auto px-5 w-full flex items-center justify-between gap-10">
+    <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
+      <div className="navbar-container">
         {/* Logo */}
-        <Link href={dark ? '/home-dark' : '/'} className="shrink-0">
-          <span className="text-[28px] font-bold tracking-tight">Antux</span>
+        <Link href={dark ? '/home-dark' : '/'} className="navbar-logo">
+          Antux
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-8">
+        <nav className="navbar-nav">
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
               <Link
                 key={link.name}
                 href={link.href}
-                className={`text-[15px] font-semibold uppercase tracking-wider transition-colors duration-200 hover:text-brand-accent ${
-                  isActive ? 'text-brand-accent' : dark ? 'text-white' : 'text-brand-gray'
-                }`}
+                className={`nav-link ${isActive ? 'nav-link--active' : ''}`}
               >
                 {link.name}
               </Link>
@@ -66,14 +60,12 @@ export default function Navbar({ dark = false }: NavbarProps) {
           })}
         </nav>
 
-        {/* Right side */}
-        <div className="flex items-center gap-4 shrink-0">
+        {/* Right side actions */}
+        <div className="navbar-actions">
           {/* Theme toggle */}
           <Link
             href={themeLink}
-            className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:text-brand-accent ${
-              dark ? 'text-white' : 'text-brand-gray'
-            }`}
+            className="theme-toggle-btn"
             title={`Switch to ${themeLabel} mode`}
           >
             {dark ? (
@@ -88,54 +80,33 @@ export default function Navbar({ dark = false }: NavbarProps) {
           </Link>
 
           {/* Let's Talk button */}
-          <Link
-            href="/contact"
-            className="hidden sm:inline-flex items-center justify-center bg-brand-dark text-white text-[16px] font-semibold rounded-full px-7 h-[48px] hover:opacity-85 transition-opacity whitespace-nowrap"
-          >
+          <Link href="/contact" className="navbar-cta-btn">
             Let's Talk
           </Link>
 
-          {/* Mobile hamburger */}
+          {/* Mobile hamburger button */}
           <button
-            className="lg:hidden flex flex-col justify-center gap-1.5 p-2 cursor-pointer"
+            className="hamburger-btn"
             onClick={toggleMenu}
             aria-label="Toggle menu"
           >
-            <span
-              className={`block w-6 h-[2px] transition-all duration-300 ${
-                dark ? 'bg-white' : 'bg-brand-main'
-              } ${menuOpen ? 'rotate-45 translate-y-2' : ''}`}
-            />
-            <span
-              className={`block w-6 h-[2px] transition-all duration-300 ${
-                dark ? 'bg-white' : 'bg-brand-main'
-              } ${menuOpen ? 'opacity-0' : ''}`}
-            />
-            <span
-              className={`block w-6 h-[2px] transition-all duration-300 ${
-                dark ? 'bg-white' : 'bg-brand-main'
-              } ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`}
-            />
+            <span className={`hamburger-line ${menuOpen ? 'hamburger-line--top-open' : ''}`} />
+            <span className={`hamburger-line ${menuOpen ? 'hamburger-line--mid-open' : ''}`} />
+            <span className={`hamburger-line ${menuOpen ? 'hamburger-line--bot-open' : ''}`} />
           </button>
         </div>
       </div>
 
-      {/* Mobile drawer */}
+      {/* Mobile menu drawer */}
       {menuOpen && (
-        <div
-          className={`lg:hidden fixed top-[86px] left-0 right-0 p-6 shadow-xl z-50 ${
-            dark ? 'bg-[#1a1a1a] text-white' : 'bg-white text-brand-main'
-          }`}
-        >
-          <ul className="flex flex-col gap-4 list-none p-0 m-0">
+        <div className="mobile-drawer">
+          <ul className="mobile-nav-list">
             {navLinks.map((link) => (
               <li key={link.name}>
                 <Link
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className={`block text-base font-semibold uppercase py-2 border-b transition-colors ${
-                    dark ? 'border-[#333] hover:text-brand-accent' : 'border-gray-100 hover:text-brand-accent'
-                  }`}
+                  className="mobile-nav-link"
                 >
                   {link.name}
                 </Link>
@@ -145,7 +116,7 @@ export default function Navbar({ dark = false }: NavbarProps) {
               <Link
                 href="/contact"
                 onClick={() => setMenuOpen(false)}
-                className="w-full inline-flex items-center justify-center bg-brand-dark text-white text-[16px] font-semibold rounded-full h-[48px]"
+                className="btn-dark w-full h-12"
               >
                 Let's Talk
               </Link>

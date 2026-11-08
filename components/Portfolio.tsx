@@ -8,30 +8,30 @@ interface PortfolioProps {
 
 export default function Portfolio({ dark = false }: PortfolioProps) {
   return (
-    <section id="portfolio" className={`section-padding transition-colors duration-300 ${dark ? 'bg-[#1a1a1a]' : 'bg-white'}`}>
+    <section id="portfolio" className="portfolio-section section-padding">
       <div className="container-custom">
-        <div className="text-center max-w-[600px] mx-auto mb-12 sm:mb-16">
+        <div className="portfolio-header">
           <span className="section-label">PORTFOLIO</span>
           <h2 className="section-title">My Recent Work</h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div className="portfolio-grid">
           {projects.map((project) => (
-            <div key={project.id} className="group flex flex-col">
-              <div className="relative overflow-hidden rounded-[30px] mb-5">
-                <div className={`relative w-full ${project.tall ? 'h-[360px] sm:h-[420px]' : 'h-[300px] sm:h-[320px]'}`}>
+            <div key={project.id} className="portfolio-card">
+              <div className="portfolio-media">
+                <div className={`portfolio-image-box ${project.tall ? 'portfolio-image-box--tall' : ''}`}>
                   <Image
                     src={project.image}
                     alt={project.title}
                     fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="portfolio-image"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   />
                 </div>
 
                 <Link
                   href={`/project-details/${project.id}`}
-                  className="absolute top-5 right-5 w-12 h-12 rounded-full bg-white text-brand-main flex items-center justify-center shadow-lg transition-all duration-300 opacity-90 group-hover:opacity-100 group-hover:bg-brand-accent group-hover:text-white group-hover:scale-110"
+                  className="portfolio-action-btn"
                   aria-label={`View ${project.title}`}
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -42,12 +42,12 @@ export default function Portfolio({ dark = false }: PortfolioProps) {
               </div>
 
               <div>
-                <div className={`text-[15px] font-medium uppercase tracking-wider mb-2 ${dark ? 'text-[#a0a0a0]' : 'text-brand-muted'}`}>
+                <div className="portfolio-category">
                   {project.categories.join(' • ')}
                 </div>
 
-                <h3 className={`text-2xl font-semibold leading-snug transition-colors group-hover:text-brand-accent ${dark ? 'text-white' : 'text-brand-main'}`}>
-                  <Link href={`/project-details/${project.id}`}>
+                <h3 className="portfolio-title">
+                  <Link href={`/project-details/${project.id}`} className="portfolio-title-link">
                     {project.title}
                   </Link>
                 </h3>

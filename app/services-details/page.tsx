@@ -36,26 +36,26 @@ export default function ServicesDetailsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#ecf0f3] text-[#04000b]">
+    <div>
       <Navbar dark={false} />
 
       {/* Page Header */}
-      <div className="pt-36 md:pt-40 pb-14 bg-white border-b border-[#ebebeb]">
+      <div className="page-header">
         <div className="container-custom">
           <span className="section-label">SERVICE DETAILS</span>
-          <h1 className="text-4xl sm:text-5xl lg:text-[55px] font-bold text-brand-main mb-3">
+          <h1 className="section-title">
             Professional Service Websites Design
           </h1>
-          <div className="flex items-center gap-2.5 text-base text-brand-muted">
-            <Link href="/" className="text-brand-main font-medium hover:text-brand-accent">
+          <div className="breadcrumbs">
+            <Link href="/" className="footer-link">
               Home
             </Link>
-            <span className="text-gray-400">/</span>
-            <Link href="/service" className="text-brand-main font-medium hover:text-brand-accent">
+            <span className="breadcrumbs-sep">/</span>
+            <Link href="/service" className="footer-link">
               Services
             </Link>
-            <span className="text-gray-400">/</span>
-            <span className="text-brand-accent font-semibold">Service Details</span>
+            <span className="breadcrumbs-sep">/</span>
+            <span className="breadcrumbs-current">Service Details</span>
           </div>
         </div>
       </div>
@@ -63,7 +63,7 @@ export default function ServicesDetailsPage() {
       <div className="section-padding">
         <div className="container-custom">
           {/* Main Hero Image */}
-          <div className="relative w-full h-[320px] sm:h-[420px] lg:h-[480px] rounded-[30px] overflow-hidden shadow-lg mb-12">
+          <div className="service-details-banner">
             <Image
               src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&auto=format&fit=crop&q=80"
               alt="Service Details Banner"
@@ -74,40 +74,37 @@ export default function ServicesDetailsPage() {
             />
           </div>
 
-          <div className="bg-white p-8 sm:p-12 lg:p-16 rounded-[30px] shadow-[0_0_9px_rgba(109,117,143,0.05)]">
+          <div className="service-details-panel">
             <span className="section-label">OVERVIEW</span>
             <h2 className="section-title">
               Best Digital Marketing & Creative Solutions
             </h2>
 
-            <p className="text-lg sm:text-xl font-medium text-brand-main leading-relaxed mb-4">
+            <p className="service-details-lead">
               Transforming your digital identity with human-centered design principles and modern engineering architectures. Every touchpoint is meticulously crafted to engage users and maximize conversions.
             </p>
 
-            <p className="text-base sm:text-[17px] text-brand-muted leading-relaxed mb-12">
+            <p className="service-details-body">
               Modern businesses require more than just an attractive website; they demand an ecosystem that operates reliably, loads instantly, and scales effortlessly. From bespoke branding to end-to-end full-stack web platforms, our service offerings bring clarity and elegance to every phase of execution.
             </p>
 
             {/* Process Section */}
-            <div className="my-14 py-12 border-y border-[#ebebeb]">
+            <div className="process-steps-section">
               <span className="section-label">WORKFLOW</span>
-              <h2 className="text-2xl sm:text-4xl font-semibold text-brand-main mb-8">
+              <h2 className="section-title" style={{ fontSize: '32px' }}>
                 My Work Process
               </h2>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="process-grid">
                 {processSteps.map((step) => (
-                  <div
-                    key={step.num}
-                    className="p-6 rounded-[20px] bg-[#f8fafc] border border-[#edf2f7] transition-transform hover:-translate-y-1"
-                  >
-                    <span className="text-3xl font-extrabold text-brand-accent leading-none block mb-4">
+                  <div key={step.num} className="process-card">
+                    <span className="process-step-num">
                       {step.num}
                     </span>
-                    <h3 className="text-lg font-semibold text-brand-main mb-2">
+                    <h3 className="process-step-title">
                       {step.title}
                     </h3>
-                    <p className="text-[15px] text-brand-muted leading-relaxed">
+                    <p className="process-step-desc">
                       {step.desc}
                     </p>
                   </div>
@@ -116,36 +113,32 @@ export default function ServicesDetailsPage() {
             </div>
 
             {/* FAQs */}
-            <div className="my-12">
+            <div style={{ marginTop: '48px', marginBottom: '48px' }}>
               <span className="section-label">FAQ</span>
-              <h2 className="text-2xl sm:text-4xl font-semibold text-brand-main mb-8">
+              <h2 className="section-title" style={{ fontSize: '32px' }}>
                 Any Questions Find Here
               </h2>
 
-              <div className="flex flex-col gap-4">
+              <div className="faq-list">
                 {faqsList.map((faq, index) => {
                   const isOpen = activeFaq === index;
                   return (
                     <div
                       key={index}
-                      className={`rounded-[20px] overflow-hidden border transition-colors ${
-                        isOpen ? 'border-brand-accent bg-[#f8fafc]' : 'border-[#edf2f7] bg-[#f8fafc]'
-                      }`}
+                      className={`faq-item ${isOpen ? 'faq-item--open' : ''}`}
                     >
                       <button
-                        className="w-full p-5 sm:p-6 flex justify-between items-center text-left text-base sm:text-lg font-semibold cursor-pointer text-brand-main"
+                        className="faq-item-btn"
                         onClick={() => setActiveFaq(isOpen ? null : index)}
                       >
                         <span>{faq.q}</span>
-                        <span className="text-2xl font-normal text-brand-accent ml-4 shrink-0">
+                        <span className="faq-item-icon">
                           {isOpen ? '−' : '+'}
                         </span>
                       </button>
                       {isOpen && (
-                        <div className="px-5 sm:px-6 pb-6">
-                          <p className="text-base text-brand-muted leading-relaxed">
-                            {faq.a}
-                          </p>
+                        <div className="faq-item-answer">
+                          <p>{faq.a}</p>
                         </div>
                       )}
                     </div>
@@ -155,16 +148,16 @@ export default function ServicesDetailsPage() {
             </div>
 
             {/* Freelance CTA Banner */}
-            <div className="mt-14 p-8 sm:p-12 rounded-[30px] bg-brand-dark text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div className="freelance-banner">
               <div>
-                <h3 className="text-2xl sm:text-3xl font-bold mb-2">
+                <h3 className="freelance-banner-title">
                   Hello 👋 I'm available for freelance work
                 </h3>
-                <p className="text-base text-gray-400">
+                <p className="freelance-banner-desc">
                   Have an exciting project you want to kick off? Let's discuss your timeline and vision.
                 </p>
               </div>
-              <Link href="/contact" className="inline-flex items-center justify-center bg-brand-accent text-brand-main font-semibold px-8 h-[55px] rounded-full hover:bg-yellow-400 transition-colors whitespace-nowrap shrink-0">
+              <Link href="/contact" className="freelance-banner-btn">
                 Hire Me Now
               </Link>
             </div>

@@ -247,3 +247,4 @@ export const education: Education[] = [
 export const partners = [
   'Google', 'Microsoft', 'Apple', 'Amazon', 'Meta', 'Netflix', 'Spotify', 'Airbnb',
 ];
+

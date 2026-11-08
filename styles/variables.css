@@ -1,0 +1,71 @@
+/* ==========================================================================
+   THEME CSS VARIABLES (LIGHT / DARK SYSTEM)
+   ========================================================================== */
+
+:root {
+  /* Backgrounds */
+  --bg-primary: #ecf0f3;
+  --bg-card: #ffffff;
+  --bg-secondary: #f3f4f6;
+  --bg-input: #f8fafc;
+  --bg-dark: #120f12;
+  --bg-navbar: rgba(255, 255, 255, 0.85);
+
+  /* Typography / Text colors */
+  --text-primary: #04000b;
+  --text-secondary: #666666;
+  --text-muted: #888888;
+  --text-light: #ffffff;
+  --text-navbar: #232323;
+
+  /* Accent Brand Colors */
+  --color-accent: #ffae00;
+  --color-accent-hover: #ffbe26;
+  --color-accent-bg: rgba(255, 174, 0, 0.15);
+
+  /* Borders & Dividers */
+  --border-primary: #ebebeb;
+  --border-secondary: #edf2f7;
+  --border-input: #e2e8f0;
+
+  /* Shadows */
+  --shadow-card: rgba(109, 117, 143, 0.05) 0px 0px 9px 0px;
+  --shadow-hover: rgba(0, 0, 0, 0.08) 0px 15px 35px 0px;
+  --shadow-elevated: rgba(0, 0, 0, 0.12) 0px 20px 40px 0px;
+
+  /* Radii & Metrics */
+  --radius-card: 30px;
+  --radius-btn: 30px;
+  --radius-input: 16px;
+  --max-width-container: 1320px;
+  --max-width-nav: 1296px;
+
+  /* Watermark outline */
+  --watermark-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Dark Mode Overrides */
+.dark,
+body.dark-mode,
+.dark-mode {
+  --bg-primary: #120f12;
+  --bg-card: #1a1a1a;
+  --bg-secondary: #242424;
+  --bg-input: #242424;
+  --bg-navbar: rgba(36, 36, 36, 0.85);
+
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --text-muted: #777777;
+  --text-navbar: #ffffff;
+
+  --border-primary: #232323;
+  --border-secondary: #333333;
+  --border-input: #333333;
+
+  --shadow-card: rgba(0, 0, 0, 0.25) 0px 4px 20px 0px;
+  --shadow-hover: rgba(0, 0, 0, 0.35) 0px 15px 35px 0px;
+  --shadow-elevated: rgba(0, 0, 0, 0.4) 0px 20px 40px 0px;
+
+  --watermark-color: rgba(255, 255, 255, 0.08);
+}

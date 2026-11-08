@@ -40,43 +40,24 @@ export default function Services({ dark = false }: ServicesProps) {
   };
 
   return (
-    <section id="services" className={`section-padding transition-colors duration-300 ${dark ? 'bg-[#120f12]' : 'bg-[#ecf0f3]'}`}>
+    <section id="services" className="services-section section-padding">
       <div className="container-custom">
-        <div className="text-center max-w-[600px] mx-auto mb-12 sm:mb-16">
+        <div className="services-header">
           <span className="section-label">SERVICES</span>
           <h2 className="section-title">My Quality Services</h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <div className="services-grid">
           {services.map((item) => (
-            <div
-              key={item.id}
-              className={`p-8 sm:p-10 rounded-[30px] flex flex-col transition-all duration-300 hover:-translate-y-2 ${
-                dark
-                  ? 'bg-[#1a1a1a] shadow-[0_4px_20px_rgba(0,0,0,0.25)]'
-                  : 'bg-white shadow-[0_0_9px_rgba(109,117,143,0.05)] hover:shadow-[0_15px_35px_rgba(0,0,0,0.08)]'
-              }`}
-            >
-              <div className="mb-6">
-                <div className="w-[65px] h-[65px] rounded-[18px] bg-brand-accent/15 text-brand-accent flex items-center justify-center">
-                  {getIcon(item.icon)}
-                </div>
+            <div key={item.id} className="service-card">
+              <div className="service-icon-box">
+                {getIcon(item.icon)}
               </div>
 
-              <h3 className={`text-2xl font-semibold mb-3 ${dark ? 'text-white' : 'text-brand-main'}`}>
-                {item.title}
-              </h3>
+              <h3 className="service-title">{item.title}</h3>
+              <p className="service-desc">{item.description}</p>
 
-              <p className={`text-base leading-relaxed mb-6 grow ${dark ? 'text-[#a0a0a0]' : 'text-brand-muted'}`}>
-                {item.description}
-              </p>
-
-              <Link
-                href="/services-details"
-                className={`inline-flex items-center gap-2 text-base font-semibold transition-all duration-200 hover:text-brand-accent hover:gap-3 ${
-                  dark ? 'text-white' : 'text-brand-main'
-                }`}
-              >
+              <Link href="/services-details" className="service-link">
                 <span>Read More</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <path d="M5 12h14M12 5l7 7-7 7"/>

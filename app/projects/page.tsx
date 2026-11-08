@@ -18,21 +18,21 @@ export default function ProjectsPage() {
       : projects.filter((p) => p.categories.includes(filter));
 
   return (
-    <div className="min-h-screen bg-[#ecf0f3] text-[#04000b]">
+    <div>
       <Navbar dark={false} />
 
-      <div className="pt-36 md:pt-40 pb-14 bg-white border-b border-[#ebebeb]">
+      <div className="page-header">
         <div className="container-custom">
           <span className="section-label">PORTFOLIO</span>
-          <h1 className="text-4xl sm:text-5xl lg:text-[55px] font-bold text-brand-main mb-3">
+          <h1 className="section-title">
             Recent Works & Case Studies
           </h1>
-          <div className="flex items-center gap-2.5 text-base text-brand-muted">
-            <Link href="/" className="text-brand-main font-medium hover:text-brand-accent">
+          <div className="breadcrumbs">
+            <Link href="/" className="footer-link">
               Home
             </Link>
-            <span className="text-gray-400">/</span>
-            <span className="text-brand-accent font-semibold">Portfolio</span>
+            <span className="breadcrumbs-sep">/</span>
+            <span className="breadcrumbs-current">Portfolio</span>
           </div>
         </div>
       </div>
@@ -40,16 +40,12 @@ export default function ProjectsPage() {
       <div className="section-padding">
         <div className="container-custom">
           {/* Category Filter Tabs */}
-          <div className="flex items-center justify-center gap-3 mb-12 sm:mb-16 flex-wrap">
+          <div className="filter-tabs-bar">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
-                className={`px-6 py-2.5 rounded-full font-semibold text-[15px] transition-all duration-200 cursor-pointer shadow-sm ${
-                  filter === cat
-                    ? 'bg-brand-accent text-white border-transparent'
-                    : 'bg-white text-brand-main border border-gray-200 hover:border-brand-accent'
-                }`}
+                className={`filter-tab-btn ${filter === cat ? 'filter-tab-btn--active' : ''}`}
               >
                 {cat}
               </button>
@@ -57,23 +53,23 @@ export default function ProjectsPage() {
           </div>
 
           {/* Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="portfolio-grid">
             {filteredProjects.map((project) => (
-              <div key={project.id} className="group flex flex-col">
-                <div className="relative overflow-hidden rounded-[30px] mb-5">
-                  <div className="relative w-full h-[300px] sm:h-[320px]">
+              <div key={project.id} className="portfolio-card">
+                <div className="portfolio-media">
+                  <div className="portfolio-image-box">
                     <Image
                       src={project.image}
                       alt={project.title}
                       fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="portfolio-image"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     />
                   </div>
 
                   <Link
                     href={`/project-details/${project.id}`}
-                    className="absolute top-5 right-5 w-12 h-12 rounded-full bg-white text-brand-main flex items-center justify-center shadow-lg transition-all duration-300 opacity-90 group-hover:opacity-100 group-hover:bg-brand-accent group-hover:text-white group-hover:scale-110"
+                    className="portfolio-action-btn"
                     aria-label={`View ${project.title}`}
                   >
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -84,12 +80,12 @@ export default function ProjectsPage() {
                 </div>
 
                 <div>
-                  <div className="text-[15px] font-medium text-brand-muted uppercase tracking-wider mb-2">
+                  <div className="portfolio-category">
                     {project.categories.join(' • ')}
                   </div>
 
-                  <h3 className="text-2xl font-semibold text-brand-main leading-snug transition-colors group-hover:text-brand-accent">
-                    <Link href={`/project-details/${project.id}`}>
+                  <h3 className="portfolio-title">
+                    <Link href={`/project-details/${project.id}`} className="portfolio-title-link">
                       {project.title}
                     </Link>
                   </h3>

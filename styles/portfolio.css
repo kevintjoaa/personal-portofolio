@@ -1,0 +1,132 @@
+/* ==========================================================================
+   PORTFOLIO SECTION STYLES
+   ========================================================================== */
+
+.portfolio-section {
+  background-color: var(--bg-card);
+  transition: background-color 0.3s ease;
+}
+
+.portfolio-header {
+  text-align: center;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 48px;
+}
+
+@media (min-width: 640px) {
+  .portfolio-header {
+    margin-bottom: 64px;
+  }
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.portfolio-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.portfolio-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  margin-bottom: 20px;
+}
+
+.portfolio-image-box {
+  position: relative;
+  width: 100%;
+  height: 300px;
+}
+
+@media (min-width: 640px) {
+  .portfolio-image-box {
+    height: 320px;
+  }
+}
+
+.portfolio-image-box--tall {
+  height: 360px;
+}
+
+@media (min-width: 640px) {
+  .portfolio-image-box--tall {
+    height: 420px;
+  }
+}
+
+.portfolio-image {
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.portfolio-card:hover .portfolio-image {
+  transform: scale(1.05);
+}
+
+.portfolio-action-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #04000b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  opacity: 0.9;
+  transition: all 0.3s ease;
+}
+
+.portfolio-card:hover .portfolio-action-btn {
+  background-color: var(--color-accent);
+  color: #ffffff;
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.portfolio-category {
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.portfolio-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.portfolio-title-link {
+  transition: color 0.2s ease;
+}
+
+.portfolio-title-link:hover {
+  color: var(--color-accent);
+}
