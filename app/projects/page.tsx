@@ -19,7 +19,7 @@ export default function ProjectsPage() {
 
   return (
     <div>
-      <Navbar dark={false} />
+      <Navbar />
 
       <div className="page-header">
         <div className="container-custom">
@@ -96,7 +96,7 @@ export default function ProjectsPage() {
         </div>
       </div>
 
-      <Footer dark={false} />
+      <Footer />
     </div>
   );
 }

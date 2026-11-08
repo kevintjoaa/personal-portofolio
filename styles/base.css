@@ -91,12 +91,28 @@ body {
   padding-left: 32px;
   padding-right: 32px;
   height: 55px;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
   white-space: nowrap;
 }
 
 .btn-dark:hover {
   opacity: 0.85;
+}
+
+/* In Dark Mode, primary button uses accent gold for high contrast & visibility */
+.dark .btn-dark,
+.dark-mode .btn-dark,
+body.dark-mode .btn-dark {
+  background-color: var(--color-accent);
+  color: #04000b;
+}
+
+.dark .btn-dark:hover,
+.dark-mode .btn-dark:hover,
+body.dark-mode .btn-dark:hover {
+  background-color: var(--color-accent-hover);
+  color: #04000b;
+  opacity: 1;
 }
 
 .btn-outline {
@@ -120,3 +136,4 @@ body {
   background-color: var(--text-primary);
   color: var(--bg-primary);
 }
+

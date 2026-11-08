@@ -16,7 +16,7 @@ export default function ContactPage() {
 
   return (
     <div>
-      <Navbar dark={false} />
+      <Navbar />
 
       {/* Page Header / Breadcrumbs */}
       <div className="page-header">
@@ -165,7 +165,7 @@ export default function ContactPage() {
         </div>
       </div>
 
-      <Footer dark={false} />
+      <Footer />
     </div>
   );
 }

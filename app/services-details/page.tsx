@@ -37,7 +37,7 @@ export default function ServicesDetailsPage() {
 
   return (
     <div>
-      <Navbar dark={false} />
+      <Navbar />
 
       {/* Page Header */}
       <div className="page-header">
@@ -165,7 +165,7 @@ export default function ServicesDetailsPage() {
         </div>
       </div>
 
-      <Footer dark={false} />
+      <Footer />
     </div>
   );
 }

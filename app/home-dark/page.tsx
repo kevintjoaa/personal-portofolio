@@ -19,17 +19,17 @@ export const metadata: Metadata = {
 export default function HomeDarkPage() {
   return (
     <main className="dark">
-      <Navbar dark={true} />
-      <Hero dark={true} />
-      <About dark={true} />
-      <Services dark={true} />
-      <Portfolio dark={true} />
-      <SkillsResume dark={true} />
-      <Partners dark={true} />
-      <Testimonials dark={true} />
-      <Pricing dark={true} />
-      <FAQContact dark={true} />
-      <Footer dark={true} />
+      <Navbar />
+      <Hero />
+      <About />
+      <Services />
+      <Portfolio />
+      <SkillsResume />
+      <Partners />
+      <Testimonials />
+      <Pricing />
+      <FAQContact />
+      <Footer />
     </main>
   );
 }

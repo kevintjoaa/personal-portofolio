@@ -3,15 +3,20 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useTheme } from '@/context/ThemeContext';
 
 interface NavbarProps {
   dark?: boolean;
 }
 
-export default function Navbar({ dark = false }: NavbarProps) {
+export default function Navbar({ dark }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const { isDark, toggleTheme } = useTheme();
+
+  // If dark prop is explicitly passed, respect it; otherwise use global theme state
+  const effectiveDark = dark !== undefined ? dark : isDark;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -24,15 +29,14 @@ export default function Navbar({ dark = false }: NavbarProps) {
   }, [pathname]);
 
   const toggleMenu = () => setMenuOpen((prev) => !prev);
-  const themeLink = dark ? '/' : '/home-dark';
-  const themeLabel = dark ? 'Light' : 'Dark';
+  const themeLabel = effectiveDark ? 'Light' : 'Dark';
 
   const navLinks = [
-    { name: 'Home', href: dark ? '/home-dark' : '/' },
+    { name: 'Home', href: effectiveDark ? '/home-dark' : '/' },
     { name: 'Services', href: '/service' },
     { name: 'Portfolio', href: '/projects' },
-    { name: 'Resume', href: dark ? '/home-dark#resume' : '/#resume' },
-    { name: 'Pricing', href: dark ? '/home-dark#pricing' : '/#pricing' },
+    { name: 'Resume', href: effectiveDark ? '/home-dark#resume' : '/#resume' },
+    { name: 'Pricing', href: effectiveDark ? '/home-dark#pricing' : '/#pricing' },
     { name: 'Contact', href: '/contact' },
   ];
 
@@ -40,7 +44,7 @@ export default function Navbar({ dark = false }: NavbarProps) {
     <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <div className="navbar-container">
         {/* Logo */}
-        <Link href={dark ? '/home-dark' : '/'} className="navbar-logo">
+        <Link href={effectiveDark ? '/home-dark' : '/'} className="navbar-logo">
           Antux
         </Link>
 
@@ -62,13 +66,15 @@ export default function Navbar({ dark = false }: NavbarProps) {
 
         {/* Right side actions */}
         <div className="navbar-actions">
-          {/* Theme toggle */}
-          <Link
-            href={themeLink}
-            className="theme-toggle-btn"
+          {/* Theme toggle button */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="theme-toggle-btn cursor-pointer"
             title={`Switch to ${themeLabel} mode`}
+            aria-label={`Switch to ${themeLabel} mode`}
           >
-            {dark ? (
+            {effectiveDark ? (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-12.37l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0zM7.05 18.36l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0z"/>
               </svg>
@@ -77,7 +83,7 @@ export default function Navbar({ dark = false }: NavbarProps) {
                 <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/>
               </svg>
             )}
-          </Link>
+          </button>
 
           {/* Let's Talk button */}
           <Link href="/contact" className="navbar-cta-btn">

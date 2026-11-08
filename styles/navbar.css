@@ -117,6 +117,21 @@
   opacity: 0.85;
 }
 
+.dark .navbar-cta-btn,
+.dark-mode .navbar-cta-btn,
+body.dark-mode .navbar-cta-btn {
+  background-color: var(--color-accent);
+  color: #04000b;
+}
+
+.dark .navbar-cta-btn:hover,
+.dark-mode .navbar-cta-btn:hover,
+body.dark-mode .navbar-cta-btn:hover {
+  background-color: var(--color-accent-hover);
+  color: #04000b;
+  opacity: 1;
+}
+
 /* Hamburger Button */
 .hamburger-btn {
   display: flex;
@@ -191,3 +206,4 @@
 .mobile-nav-link:hover {
   color: var(--color-accent);
 }
+

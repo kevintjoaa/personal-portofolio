@@ -26,7 +26,7 @@ export default function ProjectDetailsPage({ params }: PageProps) {
 
   return (
     <div>
-      <Navbar dark={false} />
+      <Navbar />
 
       {/* Page Header */}
       <div className="page-header">
@@ -188,7 +188,7 @@ export default function ProjectDetailsPage({ params }: PageProps) {
         </div>
       </div>
 
-      <Footer dark={false} />
+      <Footer />
     </div>
   );
 }

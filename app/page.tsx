@@ -13,17 +13,17 @@ import Footer from '@/components/Footer';
 export default function HomePage() {
   return (
     <main>
-      <Navbar dark={false} />
-      <Hero dark={false} />
-      <About dark={false} />
-      <Services dark={false} />
-      <Portfolio dark={false} />
-      <SkillsResume dark={false} />
-      <Partners dark={false} />
-      <Testimonials dark={false} />
-      <Pricing dark={false} />
-      <FAQContact dark={false} />
-      <Footer dark={false} />
+      <Navbar />
+      <Hero />
+      <About />
+      <Services />
+      <Portfolio />
+      <SkillsResume />
+      <Partners />
+      <Testimonials />
+      <Pricing />
+      <FAQContact />
+      <Footer />
     </main>
   );
 }

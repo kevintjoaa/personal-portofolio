@@ -6,7 +6,7 @@ import Footer from '@/components/Footer';
 export default function ServicePage() {
   return (
     <div>
-      <Navbar dark={false} />
+      <Navbar />
 
       <div className="page-header">
         <div className="container-custom">
@@ -24,7 +24,7 @@ export default function ServicePage() {
         </div>
       </div>
 
-      <Services dark={false} />
+      <Services />
 
       <div className="container-custom pb-24">
         <div className="freelance-banner">
@@ -42,7 +42,7 @@ export default function ServicePage() {
         </div>
       </div>
 
-      <Footer dark={false} />
+      <Footer />
     </div>
   );
 }

@@ -144,6 +144,22 @@
   transform: translateX(4px);
 }
 
+/* In dark mode, ensure Hero CTA button is prominently visible with brand accent gold */
+.dark .hero-btn,
+.dark-mode .hero-btn,
+body.dark-mode .hero-btn {
+  background-color: var(--color-accent);
+  color: #04000b;
+}
+
+.dark .hero-btn:hover,
+.dark-mode .hero-btn:hover,
+body.dark-mode .hero-btn:hover {
+  background-color: var(--color-accent-hover);
+  color: #04000b;
+  opacity: 1;
+}
+
 .hero-socials {
   display: flex;
   align-items: center;
@@ -246,3 +262,4 @@
     font-size: 14px;
   }
 }
+
