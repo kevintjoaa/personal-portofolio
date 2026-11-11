@@ -96,7 +96,7 @@
   font-size: 36px;
   font-weight: 900;
   letter-spacing: 0.05em;
-  color: var(--watermark-color);
+  color: var(--color-accent);
   user-select: none;
   margin-bottom: 8px;
   line-height: 1;
@@ -172,4 +172,3 @@
   font-weight: 600;
   font-size: 16px;
 }
-

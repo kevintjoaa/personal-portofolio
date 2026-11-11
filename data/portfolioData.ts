@@ -100,27 +100,27 @@ export const services: Service[] = [
   {
     id: 1,
     icon: 'digital-marketing',
-    title: 'Digital Marketing',
+    title: 'HR Generalist',
     description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
   },
   {
     id: 2,
-    icon: 'app-development',
-    title: 'App Development',
+    icon: 'web-design',
+    title: 'Web Development',
     description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
   },
   {
     id: 3,
     icon: 'ui-ux-design',
-    title: 'UI/UX Design',
+    title: 'Graphic Design',
     description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
   },
-  {
-    id: 4,
-    icon: 'web-design',
-    title: 'Web Design',
-    description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
-  },
+  // {
+  //   id: 4,
+  //   icon: 'web-design',
+  //   title: 'Web Development',
+  //   description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
+  // },
 ];
 
 export const testimonials: Testimonial[] = [
@@ -247,4 +247,3 @@ export const education: Education[] = [
 export const partners = [
   'Google', 'Microsoft', 'Apple', 'Amazon', 'Meta', 'Netflix', 'Spotify', 'Airbnb',
 ];
-

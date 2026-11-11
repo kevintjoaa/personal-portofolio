@@ -3,8 +3,8 @@ import { ThemeProvider } from '@/context/ThemeContext';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Antux - Personal Portfolio - Next.js Template',
-  description: 'Personal portfolio template built with Next.js, React, TypeScript and Tailwind CSS',
+  title: 'KevinTjoa - Personal Portfolio',
+  description: 'Personal Portfolio',
 };
 
 export default function RootLayout({

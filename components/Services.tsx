@@ -8,32 +8,32 @@ interface ServicesProps {
 export default function Services({ dark = false }: ServicesProps) {
   const getIcon = (iconName: string) => {
     switch (iconName) {
-      case 'digital-marketing':
+      case 'HR-Generalist':
         return (
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M12 20V10M18 20V4M6 20v-4"/>
+            <path d="M12 20V10M18 20V4M6 20v-4" />
           </svg>
         );
       case 'app-development':
         return (
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
-            <line x1="12" y1="18" x2="12.01" y2="18"/>
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+            <line x1="12" y1="18" x2="12.01" y2="18" />
           </svg>
         );
       case 'ui-ux-design':
         return (
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
           </svg>
         );
       case 'web-design':
       default:
         return (
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <circle cx="12" cy="12" r="10"/>
-            <line x1="2" y1="12" x2="22" y2="12"/>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
           </svg>
         );
     }
@@ -43,8 +43,8 @@ export default function Services({ dark = false }: ServicesProps) {
     <section id="services" className="services-section section-padding">
       <div className="container-custom">
         <div className="services-header">
-          <span className="section-label">SERVICES</span>
-          <h2 className="section-title">My Quality Services</h2>
+          <span className="section-label">SKILSS</span>
+          <h2 className="section-title">My Skills</h2>
         </div>
 
         <div className="services-grid">
@@ -60,7 +60,7 @@ export default function Services({ dark = false }: ServicesProps) {
               <Link href="/services-details" className="service-link">
                 <span>Read More</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                  <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
               </Link>
             </div>

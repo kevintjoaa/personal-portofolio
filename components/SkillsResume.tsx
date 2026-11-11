@@ -9,7 +9,7 @@ export default function SkillsResume({ dark = false }: SkillsResumeProps) {
     <section id="resume" className="skills-resume-section section-padding">
       <div className="container-custom">
         <div className="text-center max-w-[600px] mx-auto mb-12 sm:mb-16">
-          <span className="section-label">TOP SKILLS</span>
+          <span className="section-label">CURRICULUM VITAE</span>
           <h2 className="section-title">See My Expertise</h2>
         </div>
 
