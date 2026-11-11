@@ -142,19 +142,17 @@
 }
 
 /* ==========================================================================
-   CONTINUOUS SCROLLING CERTIFICATIONS MARQUEE
+   CONTINUOUS SCROLLING CERTIFICATIONS MARQUEE & MANUAL NAVIGATION
    ========================================================================== */
 
-.cert-marquee-container {
+.cert-slider-wrapper {
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding: 16px 0 24px;
 }
 
-.cert-marquee-container::before,
-.cert-marquee-container::after {
-  content: '';
+.cert-gradient-left,
+.cert-gradient-right {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -164,41 +162,69 @@
 }
 
 @media (min-width: 768px) {
-  .cert-marquee-container::before,
-  .cert-marquee-container::after {
+  .cert-gradient-left,
+  .cert-gradient-right {
     width: 120px;
   }
 }
 
-.cert-marquee-container::before {
+.cert-gradient-left {
   left: 0;
   background: linear-gradient(to right, var(--bg-card), transparent);
 }
 
-.cert-marquee-container::after {
+.cert-gradient-right {
   right: 0;
   background: linear-gradient(to left, var(--bg-card), transparent);
+}
+
+.cert-marquee-container {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 16px 0 24px;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE / Edge */
+  -webkit-overflow-scrolling: touch;
+}
+
+.cert-marquee-container::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
 }
 
 .cert-marquee-track {
   display: flex;
   gap: 24px;
   width: max-content;
-  animation: certMarquee 38s linear infinite;
-  will-change: transform;
+  padding: 0 24px;
 }
 
-.cert-marquee-track:hover {
-  animation-play-state: paused;
+.cert-nav-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
+  transition: all 0.25s ease;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
-@keyframes certMarquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+.cert-nav-btn:hover {
+  background-color: var(--color-accent);
+  color: #ffffff;
+  border-color: var(--color-accent);
+  transform: scale(1.06);
+  box-shadow: 0 4px 14px rgba(229, 78, 49, 0.35);
+}
+
+.cert-nav-btn:active {
+  transform: scale(0.96);
 }
 
 .cert-scroll-card {
