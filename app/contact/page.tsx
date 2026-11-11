@@ -44,7 +44,7 @@ export default function ContactPage() {
               <span className="section-label">CONTACT INFO</span>
               <h2 className="section-title">Let's Work Together!</h2>
               <p className="about-desc mb-10">
-                Have a new project idea or just want to have a chat? Feel free to reach out. I am available for freelance work and full-time inquiries.
+                Feel free to reach out for professional opportunities in Human Resources, Full Stack Web Development, and Graphic Design. I will get back to you as soon as possible.
               </p>
 
               <div className="contact-cards-list">
@@ -57,10 +57,10 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h4 className="contact-card-label">
-                      Address
+                      Location
                     </h4>
                     <p className="contact-card-value">
-                      Kota Madiun
+                      Madiun, East Java, Indonesia
                     </p>
                   </div>
                 </div>
@@ -76,7 +76,7 @@ export default function ContactPage() {
                       Phone
                     </h4>
                     <p className="contact-card-value">
-                      (+62) 812-3430-0812
+                      +62 812-3430-0812
                     </p>
                   </div>
                 </div>
@@ -95,6 +95,28 @@ export default function ContactPage() {
                     <p className="contact-card-value">
                       kevinsetiawan124@gmail.com
                     </p>
+                  </div>
+                </div>
+
+                <div className="contact-card-item">
+                  <div className="contact-card-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z" />
+                      <circle cx="4" cy="4" r="2" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="contact-card-label">
+                      LinkedIn
+                    </h4>
+                    <a
+                      href="https://www.linkedin.com/in/kevin-tjoa-setiawan"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="contact-card-value text-[var(--color-accent)] hover:underline"
+                    >
+                      kevin-tjoa-setiawan
+                    </a>
                   </div>
                 </div>
               </div>

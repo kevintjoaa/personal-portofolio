@@ -72,7 +72,7 @@ export default function FAQContact({ dark = false }: FAQContactProps) {
             </h3>
 
             <p className="contact-form-desc">
-              Have a project in mind or want to collaborate? Send me a message and I'll get back to you within 24 hours.
+              Feel free to reach out for professional opportunities, collaborations, or any inquiries. I will get back to you as soon as possible.
             </p>
 
             {submitted ? (

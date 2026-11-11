@@ -24,28 +24,27 @@ export default function Testimonials({ dark = false }: TestimonialsProps) {
     <section id="testimonials" className="testimonials-section section-padding">
       <div className="container-custom">
         <div className="testimonials-header">
-          <span className="section-label">TESTIMONIALS</span>
-          <h2 className="section-title">Clients Testimonials</h2>
+          <span className="section-label">HIGHLIGHTS</span>
+          <h2 className="section-title">Professional Highlights</h2>
         </div>
 
         <div className="testimonials-card">
-          {/* Rating Header */}
+          {/* Milestone indicator */}
           <div className="rating-box">
-            <div className="rating-stars">
-              {[...Array(5)].map((_, i) => (
-                <svg key={i} width="18" height="18" viewBox="0 0 24 24" fill="#ffae00">
-                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                </svg>
-              ))}
+            <div className="flex items-center gap-1.5 text-[var(--color-accent)] font-semibold text-sm">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <span>KEY IMPACT</span>
             </div>
             <span className="rating-score">
-              {current.rating} / {current.reviews} Reviews
+              Milestone {currentIndex + 1} of {testimonials.length}
             </span>
           </div>
 
-          {/* Quote */}
+          {/* Narrative */}
           <p className="testimonial-quote">
-            "{current.quote}"
+            {current.quote}
           </p>
 
           {/* Footer Card */}
@@ -63,19 +62,19 @@ export default function Testimonials({ dark = false }: TestimonialsProps) {
               <button
                 onClick={handlePrev}
                 className="testimonial-nav-btn"
-                aria-label="Previous Testimonial"
+                aria-label="Previous Highlight"
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <path d="M19 12H5M12 19l-7-7 7-7"/>
+                  <path d="M19 12H5M12 19l-7-7 7-7" />
                 </svg>
               </button>
               <button
                 onClick={handleNext}
                 className="testimonial-nav-btn"
-                aria-label="Next Testimonial"
+                aria-label="Next Highlight"
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                  <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
               </button>
             </div>

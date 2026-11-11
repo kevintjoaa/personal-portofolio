@@ -5,34 +5,32 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { faqs } from '@/data/portfolioData';
 
 export default function ServicesDetailsPage() {
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
 
-  const faqsList = [
-    {
-      q: 'May i see your work samples?',
-      a: 'Absolutely! You can browse through my recent projects on the portfolio page or request specific case studies tailored to your industry.',
-    },
-    {
-      q: 'What are your rates?',
-      a: 'Pricing depends on project scope, timeline, and requirements. I offer both fixed-price project estimates and flexible hourly/retainer options.',
-    },
-    {
-      q: 'How do you prefer to communicate?',
-      a: 'I communicate primarily via Slack, Email, and scheduled Google Meet or Zoom calls for sprint syncs and progress reviews.',
-    },
-    {
-      q: 'How to create a custom order?',
-      a: 'Simply send a message through the contact form outlining your goals, timeline, and budget. I will review and reply within 24 hours.',
-    },
-  ];
-
   const processSteps = [
-    { num: '01', title: 'Research & Strategy', desc: 'Understanding your business targets, target audience, and competitive landscape.' },
-    { num: '02', title: 'Wireframing & Prototyping', desc: 'Crafting interactive mockups and user flows to establish intuitive navigation.' },
-    { num: '03', title: 'Design & Development', desc: 'Building high-fidelity interfaces and coding clean, responsive frontends.' },
-    { num: '04', title: 'Testing & Launch', desc: 'Rigorous cross-browser QA, accessibility checks, and seamless production deployment.' },
+    {
+      num: '01',
+      title: 'Needs Assessment & Planning',
+      desc: 'Analyzing operational requirements, organizational goals, and technical specifications to build a clear roadmap.',
+    },
+    {
+      num: '02',
+      title: 'Architecture & Workflow Design',
+      desc: 'Designing structured workflows, database schemas, UI components, or recruitment pipelines tailored to project needs.',
+    },
+    {
+      num: '03',
+      title: 'Implementation & Execution',
+      desc: 'Developing high-quality full-stack web applications, conducting candidate screening and onboarding, or producing creative print designs.',
+    },
+    {
+      num: '04',
+      title: 'Testing, Review & Optimization',
+      desc: 'Performing rigorous testing, performance debugging, quality assurance, and operational evaluation to ensure standards are met.',
+    },
   ];
 
   return (
@@ -42,9 +40,9 @@ export default function ServicesDetailsPage() {
       {/* Page Header */}
       <div className="page-header">
         <div className="container-custom">
-          <span className="section-label">SERVICE DETAILS</span>
+          <span className="section-label">COMPETENCIES</span>
           <h1 className="section-title">
-            Professional Service Websites Design
+            HR &amp; IT Professional Competencies
           </h1>
           <div className="breadcrumbs">
             <Link href="/" className="footer-link">
@@ -55,7 +53,7 @@ export default function ServicesDetailsPage() {
               Services
             </Link>
             <span className="breadcrumbs-sep">/</span>
-            <span className="breadcrumbs-current">Service Details</span>
+            <span className="breadcrumbs-current">Competency Details</span>
           </div>
         </div>
       </div>
@@ -77,22 +75,22 @@ export default function ServicesDetailsPage() {
           <div className="service-details-panel">
             <span className="section-label">OVERVIEW</span>
             <h2 className="section-title">
-              Best Digital Marketing & Creative Solutions
+              Integrating Human Resources, Web Engineering &amp; Creative Media
             </h2>
 
             <p className="service-details-lead">
-              Transforming your digital identity with human-centered design principles and modern engineering architectures. Every touchpoint is meticulously crafted to engage users and maximize conversions.
+              A multidisciplinary skill set uniting software engineering, operational recruitment, and visual communication. Transforming technical complexities into intuitive, scalable solutions while driving organizational talent growth.
             </p>
 
             <p className="service-details-body">
-              Modern businesses require more than just an attractive website; they demand an ecosystem that operates reliably, loads instantly, and scales effortlessly. From bespoke branding to end-to-end full-stack web platforms, our service offerings bring clarity and elegance to every phase of execution.
+              Modern organizations thrive when technology and people operations align seamlessly. With experience developed at PT Industri Kereta Api (Persero), founding LUXO Management, and operating independent commercial ventures, my work bridges technical development with people-centric leadership to achieve measurable impact.
             </p>
 
             {/* Process Section */}
             <div className="process-steps-section">
               <span className="section-label">WORKFLOW</span>
               <h2 className="section-title" style={{ fontSize: '32px' }}>
-                My Work Process
+                My Professional Workflow
               </h2>
 
               <div className="process-grid">
@@ -116,29 +114,29 @@ export default function ServicesDetailsPage() {
             <div style={{ marginTop: '48px', marginBottom: '48px' }}>
               <span className="section-label">FAQ</span>
               <h2 className="section-title" style={{ fontSize: '32px' }}>
-                Any Questions Find Here
+                Frequently Asked Questions
               </h2>
 
               <div className="faq-list">
-                {faqsList.map((faq, index) => {
+                {faqs.map((faq, index) => {
                   const isOpen = activeFaq === index;
                   return (
                     <div
-                      key={index}
+                      key={faq.id}
                       className={`faq-item ${isOpen ? 'faq-item--open' : ''}`}
                     >
                       <button
                         className="faq-item-btn"
                         onClick={() => setActiveFaq(isOpen ? null : index)}
                       >
-                        <span>{faq.q}</span>
+                        <span>{faq.question}</span>
                         <span className="faq-item-icon">
                           {isOpen ? '−' : '+'}
                         </span>
                       </button>
                       {isOpen && (
                         <div className="faq-item-answer">
-                          <p>{faq.a}</p>
+                          <p>{faq.answer}</p>
                         </div>
                       )}
                     </div>
@@ -147,18 +145,18 @@ export default function ServicesDetailsPage() {
               </div>
             </div>
 
-            {/* Freelance CTA Banner */}
+            {/* CTA Banner */}
             <div className="freelance-banner">
               <div>
                 <h3 className="freelance-banner-title">
-                  Hello 👋 I'm available for freelance work
+                  Let's Discuss Your Next Opportunity
                 </h3>
                 <p className="freelance-banner-desc">
-                  Have an exciting project you want to kick off? Let's discuss your timeline and vision.
+                  Open for professional roles in HR, recruitment, web development, and digital operations.
                 </p>
               </div>
               <Link href="/contact" className="freelance-banner-btn">
-                Hire Me Now
+                Get In Touch
               </Link>
             </div>
           </div>

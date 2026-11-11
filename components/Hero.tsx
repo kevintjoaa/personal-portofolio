@@ -8,7 +8,12 @@ interface HeroProps {
   dark?: boolean;
 }
 
-const roles = ['HR Generalist', 'Web Developer', 'Graphic Designer'];
+const roles = [
+  'HR & IT Professional',
+  'Full Stack Web Developer',
+  'Talent Acquisition Specialist',
+  'Graphic Designer',
+];
 
 export default function Hero({ dark = false }: HeroProps) {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -26,15 +31,15 @@ export default function Hero({ dark = false }: HeroProps) {
         {/* Left Content */}
         <div className="hero-content">
           <h1 className="hero-title">
-            Hi! I'm <span className="hero-name">Kevin</span>
+            Hi! I'm <span className="hero-name">Kevin Setiawan</span>
           </h1>
 
           <h2 className="hero-role">
-            I am a <span className="hero-role-badge">{roles[roleIndex]}</span>
+            I am an <span className="hero-role-badge">{roles[roleIndex]}</span>
           </h2>
 
           <p className="hero-desc">
-            We craft digital experiences that combine modern aesthetic design with scalable, high-performance architecture. Transforming your complex ideas into seamless user interfaces.
+            Informatics Engineering graduate from Universitas PGRI Madiun with hands-on experience in Full Stack Web Development at PT Industri Kereta Api (Persero) and recruitment &amp; talent management through LUXO Management. Passionate about combining technology, people management, and digital solutions.
           </p>
 
           <div className="hero-actions">
@@ -46,23 +51,18 @@ export default function Hero({ dark = false }: HeroProps) {
             </Link>
 
             <div className="hero-socials">
-              {/* <a href="#" aria-label="Facebook" className="hero-social-btn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                </svg>
-              </a> */}
-              <a href="https://www.linkedin.com/in/kevin-tjoa-setiawan" aria-label="LinkedIn" className="hero-social-btn">
+              <a
+                href="https://www.linkedin.com/in/kevin-tjoa-setiawan"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="hero-social-btn"
+              >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z" />
                   <circle cx="4" cy="4" r="2" />
                 </svg>
               </a>
-              {/* <a href="#" aria-label="Dribbble" className="hero-social-btn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32" />
-                </svg>
-              </a> */}
             </div>
           </div>
         </div>
@@ -73,7 +73,7 @@ export default function Hero({ dark = false }: HeroProps) {
             <div className="hero-image-frame">
               <Image
                 src="/assets/foto-profil.jpg"
-                alt="Kevin Portfolio Hero"
+                alt="Kevin Setiawan - HR & IT Professional"
                 fill
                 priority
                 className="object-cover"
@@ -83,7 +83,7 @@ export default function Hero({ dark = false }: HeroProps) {
             {/* Experience Badge */}
             <div className="hero-exp-badge">
               <span className="hero-exp-num">Kevin Setiawan</span>
-              <span className="hero-exp-text">25 Th</span>
+              <span className="hero-exp-text">HR &amp; IT Professional</span>
             </div>
           </div>
         </div>

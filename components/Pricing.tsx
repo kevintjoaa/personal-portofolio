@@ -10,8 +10,8 @@ export default function Pricing({ dark = false }: PricingProps) {
     <section id="pricing" className="pricing-section section-padding">
       <div className="container-custom">
         <div className="pricing-header">
-          <span className="section-label">PRICING</span>
-          <h2 className="section-title">The Best Pricing Plans To Get Your Best</h2>
+          <span className="section-label">ACHIEVEMENTS</span>
+          <h2 className="section-title">Career Highlights &amp; Key Results</h2>
         </div>
 
         <div className="pricing-grid">
@@ -22,7 +22,7 @@ export default function Pricing({ dark = false }: PricingProps) {
             >
               {plan.highlighted && (
                 <div className="popular-badge">
-                  Popular
+                  Featured
                 </div>
               )}
 
@@ -31,16 +31,19 @@ export default function Pricing({ dark = false }: PricingProps) {
               </h3>
 
               <div className="price-box">
-                <span className="price-currency">$</span>
-                <span className="price-amount">{plan.price}</span>
-                <span className="price-period">/ {plan.period}</span>
+                <span className="price-amount">
+                  {plan.price}{plan.price === 150 ? '+' : ''}
+                </span>
+                <span className="price-period" style={{ marginLeft: '8px' }}>
+                  {plan.period}
+                </span>
               </div>
 
               <ul className="pricing-features">
                 {plan.features.map((feature, idx) => (
                   <li key={idx} className="pricing-feature-item">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="pricing-feature-icon">
-                      <polyline points="20 6 9 17 4 12"/>
+                      <polyline points="20 6 9 17 4 12" />
                     </svg>
                     <span>{feature}</span>
                   </li>
@@ -51,7 +54,7 @@ export default function Pricing({ dark = false }: PricingProps) {
                 href="/contact"
                 className={`w-full text-center ${plan.highlighted ? 'btn-dark' : 'btn-outline'}`}
               >
-                Choose Plan
+                Get In Touch
               </Link>
             </div>
           ))}

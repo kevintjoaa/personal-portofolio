@@ -3,8 +3,9 @@ import { ThemeProvider } from '@/context/ThemeContext';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'KevinTjoa - Personal Portfolio',
-  description: 'Personal Portfolio',
+  title: 'Kevin Setiawan — HR & IT Professional Portfolio',
+  description:
+    'Personal portfolio of Kevin Setiawan — HR & IT Professional with expertise in Human Resources, Full Stack Web Development, and Graphic Design.',
 };
 
 export default function RootLayout({

@@ -10,7 +10,13 @@ import Footer from '@/components/Footer';
 export default function ProjectsPage() {
   const [filter, setFilter] = useState('All');
 
-  const categories = ['All', 'UI/UX Design', 'Web Design', 'App Development', 'Digital Marketing'];
+  const categories = [
+    'All',
+    'Full Stack Web Development',
+    'Human Resources',
+    'Graphic Design',
+    'Entrepreneurship',
+  ];
 
   const filteredProjects =
     filter === 'All'

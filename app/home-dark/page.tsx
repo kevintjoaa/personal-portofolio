@@ -12,8 +12,8 @@ import FAQContact from '@/components/FAQContact';
 import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
-  title: 'Antux - Personal Portfolio (Dark) - Next.js Template',
-  description: 'Dark theme of the Antux personal portfolio',
+  title: 'Kevin Setiawan — HR & IT Professional (Dark)',
+  description: 'Dark theme portfolio of Kevin Setiawan — HR & IT Professional',
 };
 
 export default function HomeDarkPage() {

@@ -15,8 +15,8 @@ export default function About({ dark = false }: AboutProps) {
             {/* Main Image */}
             <div className="about-image-main">
               <Image
-                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=700&auto=format&fit=crop&q=80"
-                alt="About Dalton"
+                src="/assets/foto-profil.jpg"
+                alt="Kevin Setiawan"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 500px"
@@ -25,8 +25,8 @@ export default function About({ dark = false }: AboutProps) {
             {/* Sub/Floating Image */}
             <div className="about-image-sub">
               <Image
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop&q=80"
-                alt="Dalton Portrait"
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&auto=format&fit=crop&q=80"
+                alt="Kevin at Work"
                 fill
                 className="object-cover"
                 sizes="240px"
@@ -39,36 +39,36 @@ export default function About({ dark = false }: AboutProps) {
         <div className="about-content">
           <span className="section-label">ABOUT ME</span>
           <h2 className="section-title">
-            I Can Design & Develop Anything You Need
+            An HR &amp; IT Professional Based in Madiun, Indonesia
           </h2>
 
           <p className="about-desc">
-            Hello! I'm Dalton Grant, an enthusiastic digital creator, UI/UX designer, and frontend engineer. With over a decade in crafting brand identities and high-performing web platforms, I strive to make technology intuitive, elegant, and enjoyable.
+            I am an Informatics Engineering graduate from Universitas PGRI Madiun with a GPA of 3.84/4.00. My IT experience includes a Full Stack Web Developer internship at PT Industri Kereta Api (Persero), where I developed seven main features of the Paperless Inspection application using Laravel, Livewire, and MySQL.
           </p>
 
           <p className="about-desc">
-            My approach blends creative strategy with rigorous engineering practices to deliver solutions that elevate user engagement and drive measurable business results.
+            I also have experience in Human Resources through founding and managing LUXO Management, where I screened nearly 100 candidates and recruited 15 host talents. My background further spans entrepreneurship, graphic design, digital content production, and organizational leadership.
           </p>
 
           {/* Stats Bar */}
           <div className="about-stats">
             <div className="stat-item">
-              <span className="stat-num">250+</span>
-              <span className="stat-label">Projects Completed</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-num">98%</span>
-              <span className="stat-label">Satisfied Clients</span>
+              <span className="stat-num">7</span>
+              <span className="stat-label">Features at PT INKA</span>
             </div>
             <div className="stat-item">
               <span className="stat-num">15+</span>
-              <span className="stat-label">Design Awards</span>
+              <span className="stat-label">Talents Recruited</span>
+            </div>
+            <div className="stat-item">
+              <span className="stat-num">150+</span>
+              <span className="stat-label">Design Projects</span>
             </div>
           </div>
 
           <div>
             <Link href="/contact" className="btn-dark">
-              Learn More
+              Get In Touch
             </Link>
           </div>
         </div>
