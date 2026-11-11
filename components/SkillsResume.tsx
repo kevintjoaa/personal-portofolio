@@ -92,7 +92,7 @@ export default function SkillsResume({ dark = false }: SkillsResumeProps) {
                     </p>
 
                     {/* Highlighted Academic Details */}
-                    <div className="p-4 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-primary)] space-y-2">
+                    {/* <div className="p-4 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-primary)] space-y-2">
                       <div className="flex justify-between items-center text-sm font-semibold">
                         <span className="text-[var(--text-secondary)]">Academic Standing:</span>
                         <span className="text-[var(--color-accent)]">GPA 3.84 / 4.00 (SKL)</span>
@@ -126,7 +126,7 @@ export default function SkillsResume({ dark = false }: SkillsResumeProps) {
                           ))}
                         </div>
                       </div>
-                    </div>
+                    </div> */}
                   </div>
                 ))}
               </div>

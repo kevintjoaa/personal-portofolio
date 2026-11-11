@@ -34,9 +34,9 @@ export default function Navbar({ dark }: NavbarProps) {
   const navLinks = [
     { name: 'Home', href: effectiveDark ? '/home-dark' : '/' },
     { name: 'Services', href: '/service' },
-    { name: 'Portfolio', href: '/projects' },
-    { name: 'Resume', href: effectiveDark ? '/home-dark#resume' : '/#resume' },
     { name: 'Certificates', href: effectiveDark ? '/home-dark#certificates' : '/#certificates' },
+    { name: 'Resume', href: effectiveDark ? '/home-dark#resume' : '/#resume' },
+    { name: 'Portfolio', href: '/projects' },
     { name: 'Contact', href: '/contact' },
   ];
 

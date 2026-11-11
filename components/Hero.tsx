@@ -31,7 +31,7 @@ export default function Hero({ dark = false }: HeroProps) {
         {/* Left Content */}
         <div className="hero-content">
           <h1 className="hero-title">
-            Hi! I'm <span className="hero-name">Kevin Setiawan</span>
+            Hi! I'm <span className="hero-name">Kevin</span>
           </h1>
 
           <h2 className="hero-role">

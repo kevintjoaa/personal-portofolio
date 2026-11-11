@@ -504,10 +504,10 @@ export const experiences: Experience[] = [
     location: 'Madiun, East Java, Indonesia',
     period: 'July 2025 – September 2025',
     description: [
-      'Developed seven main features of the Inspection Order module in the Paperless Inspection application using Laravel, Livewire, and JavaScript.',
-      'Implemented backend logic and MySQL database integration to manage hundreds of production inspection records.',
-      'Collaborated with the development team in designing server-based UI components, debugging, and optimizing application performance.',
-      'Created technical documentation according to company standards.',
+      // 'Developed seven main features of the Inspection Order module in the Paperless Inspection application using Laravel, Livewire, and JavaScript.',
+      // 'Implemented backend logic and MySQL database integration to manage hundreds of production inspection records.',
+      // 'Collaborated with the development team in designing server-based UI components, debugging, and optimizing application performance.',
+      // 'Created technical documentation according to company standards.',
     ],
   },
   {
@@ -517,10 +517,10 @@ export const experiences: Experience[] = [
     location: 'Madiun, East Java, Indonesia',
     period: 'January 2024 – Present',
     description: [
-      'Founded and managed a livestreaming agency, establishing strategic partnerships with various digital platforms.',
-      'Executed end-to-end recruitment, screening nearly 100 candidates and successfully recruiting 15 qualified host talents.',
-      'Managed daily operations and provided guidance to hosts regarding platform compliance.',
-      'Served as the main point of contact for technical and operational problem-solving.',
+      // 'Founded and managed a livestreaming agency, establishing strategic partnerships with various digital platforms.',
+      // 'Executed end-to-end recruitment, screening nearly 100 candidates and successfully recruiting 15 qualified host talents.',
+      // 'Managed daily operations and provided guidance to hosts regarding platform compliance.',
+      // 'Served as the main point of contact for technical and operational problem-solving.',
     ],
   },
   {
@@ -530,10 +530,10 @@ export const experiences: Experience[] = [
     location: 'South Jakarta, Indonesia',
     period: 'January 2022 – December 2024',
     description: [
-      'Conducted consistent live streaming sessions for three hours per day, approximately 20 days per month.',
-      'Prepared content plans and managed streaming hardware and software.',
-      'Analyzed performance metrics to improve broadcast quality.',
-      'Applied integrated monetization strategies through social media, memberships, donations, and sponsorships.',
+      // 'Conducted consistent live streaming sessions for three hours per day, approximately 20 days per month.',
+      // 'Prepared content plans and managed streaming hardware and software.',
+      // 'Analyzed performance metrics to improve broadcast quality.',
+      // 'Applied integrated monetization strategies through social media, memberships, donations, and sponsorships.',
     ],
   },
   {
@@ -543,11 +543,11 @@ export const experiences: Experience[] = [
     location: 'Madiun, East Java, Indonesia',
     period: 'June 2021 – Present',
     description: [
-      'Built and managed an end-to-end clothing business, including independent branding and custom production.',
-      'Served more than 15 organizational clients and 20 individual customers.',
-      'Collaborated with clients on design mockups and managed production with an average volume of 25 pieces per project.',
-      'Managed the supply chain, production, quality control, and digital marketing across three platforms.',
-      'Collaborated with two influencers to increase brand awareness.',
+      // 'Built and managed an end-to-end clothing business, including independent branding and custom production.',
+      // 'Served more than 15 organizational clients and 20 individual customers.',
+      // 'Collaborated with clients on design mockups and managed production with an average volume of 25 pieces per project.',
+      // 'Managed the supply chain, production, quality control, and digital marketing across three platforms.',
+      // 'Collaborated with two influencers to increase brand awareness.',
     ],
   },
   {
@@ -557,10 +557,10 @@ export const experiences: Experience[] = [
     location: 'Madiun, East Java, Indonesia',
     period: 'January 2021 – January 2022',
     description: [
-      'Managed up to 150 design projects simultaneously, with a production target of more than 20 designs per day.',
-      'Created printed promotional materials, including posters, banners, and billboards.',
-      'Collaborated with the production team to ensure the final designs met technical printing specifications and quality standards.',
-      'Improved design quality through customer feedback and revisions.',
+      // 'Managed up to 150 design projects simultaneously, with a production target of more than 20 designs per day.',
+      // 'Created printed promotional materials, including posters, banners, and billboards.',
+      // 'Collaborated with the production team to ensure the final designs met technical printing specifications and quality standards.',
+      // 'Improved design quality through customer feedback and revisions.',
     ],
   },
 ];
