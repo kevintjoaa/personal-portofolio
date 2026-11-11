@@ -64,9 +64,13 @@ export interface Education {
 }
 
 export interface Certification {
+  id: number;
   name: string;
   issuer: string;
   date: string;
+  credentialId?: string;
+  category?: string;
+  fileUrl?: string; // Path or link to certificate file/document (e.g. '/certificates/mtcna.pdf' or Google Drive URL)
 }
 
 export interface Experience {
@@ -424,39 +428,67 @@ export const education: Education[] = [
 
 export const certifications: Certification[] = [
   {
+    id: 1,
     name: 'MikroTik Certified Network Associate (MTCNA)',
     issuer: 'MikroTik – Universitas PGRI Madiun',
     date: 'February 2026',
+    credentialId: 'MTCNA-2026',
+    category: 'Computer Networks',
+    fileUrl: '/certificates/mtcna.pdf',
   },
   {
+    id: 2,
     name: 'IC3 Digital Literacy Global Standard 6',
     issuer: 'Certiport – Universitas PGRI Madiun',
     date: 'October 2025',
+    credentialId: 'IC3-GS6-2025',
+    category: 'Digital Literacy',
+    fileUrl: '/certificates/ic3-digital-literacy.pdf',
   },
   {
+    id: 3,
     name: 'English for Academic Proficiency Test',
     issuer: 'Universitas PGRI Madiun',
     date: 'August 2025',
+    credentialId: 'EAPT-2025',
+    category: 'English Proficiency',
+    fileUrl: '/certificates/eapt-english.pdf',
   },
   {
+    id: 4,
     name: 'Junior Graphic Design',
     issuer: 'Badan Nasional Sertifikasi Profesi (BNSP)',
     date: 'April 2025',
+    credentialId: 'BNSP-JGD-2025',
+    category: 'Graphic Design',
+    fileUrl: '/certificates/bnsp-junior-graphic-design.pdf',
   },
   {
+    id: 5,
     name: 'Desain Grafis – Level 3 KKNI Nasional',
     issuer: 'Lembaga Sertifikasi Kompetensi Teknologi Informasi dan Komunikasi',
     date: 'August 2021',
+    credentialId: 'LSK-TIK-2021',
+    category: 'Graphic Design',
+    fileUrl: '/certificates/desain-grafis-kkni.pdf',
   },
   {
+    id: 6,
     name: 'General English',
     issuer: 'English One Madiun',
     date: 'November 2019',
+    credentialId: 'EO-ENG-2019',
+    category: 'Language',
+    fileUrl: '/certificates/general-english.pdf',
   },
   {
+    id: 7,
     name: 'Local Area Network Engineering',
     issuer: 'Badan Nasional Sertifikasi Profesi (BNSP)',
     date: 'June 2019',
+    credentialId: 'BNSP-LAN-2019',
+    category: 'Computer Networks',
+    fileUrl: '/certificates/bnsp-lan-engineering.pdf',
   },
 ];
 

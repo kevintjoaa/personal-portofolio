@@ -1,31 +1,108 @@
-import { certifications } from '@/data/portfolioData';
-import type { Certification } from '@/data/portfolioData';
+import { skillCategories } from '@/data/portfolioData';
 
 interface PartnersProps {
   dark?: boolean;
 }
 
 export default function Partners({ dark = false }: PartnersProps) {
+  const getCategoryIcon = (category: string) => {
+    switch (category) {
+      case 'Human Resources':
+        return (
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+        );
+      case 'Information Technology':
+        return (
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <polyline points="16 18 22 12 16 6" />
+            <polyline points="8 6 2 12 8 18" />
+          </svg>
+        );
+      case 'Graphic Design & Multimedia':
+      default:
+        return (
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <circle cx="13.5" cy="6.5" r=".5" />
+            <circle cx="17.5" cy="10.5" r=".5" />
+            <circle cx="8.5" cy="7.5" r=".5" />
+            <circle cx="6.5" cy="12.5" r=".5" />
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+          </svg>
+        );
+    }
+  };
+
+  const categorySubtitles: Record<string, string> = {
+    'Human Resources':
+      'Talent recruitment, candidate screening, personnel onboarding, and day-to-day team operational management.',
+    'Information Technology':
+      'Full stack web application development, backend logic, relational database engineering, and computer networking.',
+    'Graphic Design & Multimedia':
+      'Visual branding, commercial large-format printing, custom apparel design, and digital multimedia production.',
+  };
+
   return (
-    <section className="partners-section section-padding">
+    <section id="skills" className="partners-section section-padding">
       <div className="container-custom">
         <div className="partners-header">
-          <span className="section-label">CERTIFICATIONS</span>
-          <h2 className="section-title">Professional Certifications</h2>
+          <span className="section-label">PROFESSIONAL SKILLS</span>
+          <h2 className="section-title">Core Competencies &amp; Technical Stack</h2>
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-3">
+            Structured into three distinct domains reflecting real academic and hands-on professional execution.
+          </p>
         </div>
 
-        <div className="partners-grid">
-          {certifications.map((cert, index) => (
-            <div key={index} className="partner-card">
-              <span className="partner-name">
-                {cert.name}
-              </span>
-              <span style={{ display: 'block', fontSize: '12px', opacity: 0.7, marginTop: '4px' }}>
-                {cert.issuer}
-              </span>
-              <span style={{ display: 'block', fontSize: '11px', opacity: 0.6, marginTop: '2px' }}>
-                {cert.date}
-              </span>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+          {skillCategories.map((group) => (
+            <div
+              key={group.category}
+              className="p-6 sm:p-8 rounded-2xl bg-[var(--bg-primary)] border border-[var(--border-primary)] shadow-[var(--shadow-card)] flex flex-col justify-between transition-all duration-300 hover:border-[var(--color-accent)] hover:shadow-lg"
+            >
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-12 h-12 rounded-xl bg-[var(--color-accent-bg)] text-[var(--color-accent)] flex items-center justify-center flex-shrink-0">
+                    {getCategoryIcon(group.category)}
+                  </div>
+                  <div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent)] block">
+                      Domain
+                    </span>
+                    <h3 className="text-xl font-bold text-[var(--text-primary)]">
+                      {group.category}
+                    </h3>
+                  </div>
+                </div>
+
+                <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-6">
+                  {categorySubtitles[group.category] || ''}
+                </p>
+
+                <div className="flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-primary)] transition-all hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] cursor-default"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-8 pt-4 border-t border-[var(--border-primary)] flex items-center justify-between text-xs text-[var(--text-muted)]">
+                <span>{group.skills.length} Key Competencies</span>
+                <span className="text-[var(--color-accent)] font-semibold flex items-center gap-1">
+                  Verified Skills
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+              </div>
             </div>
           ))}
         </div>

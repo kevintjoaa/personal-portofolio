@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { faqs } from '@/data/portfolioData';
+import { faqs, services } from '@/data/portfolioData';
 
 export default function ServicesDetailsPage() {
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
@@ -85,6 +85,35 @@ export default function ServicesDetailsPage() {
             <p className="service-details-body">
               Modern organizations thrive when technology and people operations align seamlessly. With experience developed at PT Industri Kereta Api (Persero), founding LUXO Management, and operating independent commercial ventures, my work bridges technical development with people-centric leadership to achieve measurable impact.
             </p>
+
+            {/* Quick Links to Detailed Photo Documentation */}
+            <div className="my-10 p-6 rounded-2xl bg-[var(--bg-primary)] border border-[var(--border-primary)]">
+              <span className="section-label">DETAILED EXPERTISE &amp; PHOTO EVIDENCE</span>
+              <h3 className="text-xl font-bold text-[var(--text-primary)] mb-4">
+                Select a Competency Area to View Full Documentation &amp; Evidence Gallery:
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {services.map((s) => (
+                  <Link
+                    key={s.id}
+                    href={`/services-details/${s.id}`}
+                    className="p-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-primary)] hover:border-[var(--color-accent)] transition-all group flex flex-col justify-between no-underline"
+                  >
+                    <div>
+                      <span className="text-xs font-bold text-[var(--color-accent)] uppercase block mb-1">
+                        Area #{s.id}
+                      </span>
+                      <h4 className="font-semibold text-[var(--text-primary)] group-hover:text-[var(--color-accent)] text-sm mb-2">
+                        {s.title}
+                      </h4>
+                    </div>
+                    <span className="text-xs font-bold text-[var(--color-accent)] flex items-center gap-1 mt-3">
+                      View Gallery &amp; Photos &rarr;
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
 
             {/* Process Section */}
             <div className="process-steps-section">

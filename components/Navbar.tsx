@@ -36,7 +36,7 @@ export default function Navbar({ dark }: NavbarProps) {
     { name: 'Services', href: '/service' },
     { name: 'Portfolio', href: '/projects' },
     { name: 'Resume', href: effectiveDark ? '/home-dark#resume' : '/#resume' },
-    { name: 'Pricing', href: effectiveDark ? '/home-dark#pricing' : '/#pricing' },
+    { name: 'Certificates', href: effectiveDark ? '/home-dark#certificates' : '/#certificates' },
     { name: 'Contact', href: '/contact' },
   ];
 
