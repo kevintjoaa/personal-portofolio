@@ -227,6 +227,73 @@
   transform: scale(0.96);
 }
 
+/* Floating middle-side navigation buttons */
+.cert-side-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
+  box-shadow: var(--shadow-card), 0 4px 18px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+@media (min-width: 640px) {
+  .cert-side-btn {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+.cert-side-btn--left {
+  left: 12px;
+}
+
+.cert-side-btn--right {
+  right: 12px;
+}
+
+@media (min-width: 768px) {
+  .cert-side-btn--left {
+    left: 24px;
+  }
+
+  .cert-side-btn--right {
+    right: 24px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cert-side-btn--left {
+    left: 36px;
+  }
+
+  .cert-side-btn--right {
+    right: 36px;
+  }
+}
+
+.cert-side-btn:hover {
+  background-color: var(--color-accent);
+  color: #ffffff;
+  border-color: var(--color-accent);
+  transform: translateY(-50%) scale(1.12);
+  box-shadow: 0 6px 20px rgba(229, 78, 49, 0.45);
+}
+
+.cert-side-btn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
 .cert-scroll-card {
   width: 330px;
   min-width: 330px;

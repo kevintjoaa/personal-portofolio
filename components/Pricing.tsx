@@ -118,50 +118,48 @@ export default function Pricing({ dark = false }: PricingProps) {
       {/* Anchor for backward compatibility with #pricing */}
       <span id="pricing" className="absolute -top-24 left-0" aria-hidden="true" />
 
-      {/* Section Header with Corner Navigation Buttons */}
+      {/* Centered Section Header */}
       <div className="container-custom">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
-          <div className="max-w-2xl">
-            <span className="section-label">CERTIFICATIONS &amp; LICENSES</span>
-            <h2 className="section-title">Professional Certifications</h2>
-            <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-3">
-              Officially verified credentials across computer networking, IT literacy, graphic design, and language proficiency.
-            </p>
-          </div>
-
-          {/* Corner manual navigation buttons */}
-          <div className="flex items-center gap-3 self-end md:self-end">
-            <button
-              type="button"
-              onClick={() => handleManualScroll('left')}
-              className="cert-nav-btn"
-              aria-label="Previous certificate"
-              title="Geser ke kiri"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path d="M15 18l-6-6 6-6" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleManualScroll('right')}
-              className="cert-nav-btn"
-              aria-label="Next certificate"
-              title="Geser ke kanan"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path d="M9 18l6-6-6-6" />
-              </svg>
-            </button>
-          </div>
+        <div className="pricing-header">
+          <span className="section-label">CERTIFICATIONS &amp; LICENSES</span>
+          <h2 className="section-title">Professional Certifications</h2>
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-3">
+            Officially verified credentials across computer networking, IT literacy, graphic design, and language proficiency.
+          </p>
         </div>
       </div>
 
-      {/* Slider Wrapper with Gradient Edges and Scrollable Track */}
+      {/* Slider Wrapper with Vertically Centered Side Navigation Buttons */}
       <div className="cert-slider-wrapper">
         {/* Soft edge gradient fades */}
         <div className="cert-gradient-left" aria-hidden="true" />
         <div className="cert-gradient-right" aria-hidden="true" />
+
+        {/* Left Side Button (Vertically Centered at Left Edge) */}
+        <button
+          type="button"
+          onClick={() => handleManualScroll('left')}
+          className="cert-side-btn cert-side-btn--left"
+          aria-label="Previous certificate"
+          title="Geser ke kiri"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+
+        {/* Right Side Button (Vertically Centered at Right Edge) */}
+        <button
+          type="button"
+          onClick={() => handleManualScroll('right')}
+          className="cert-side-btn cert-side-btn--right"
+          aria-label="Next certificate"
+          title="Geser ke kanan"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
 
         <div
           ref={scrollRef}
@@ -280,7 +278,7 @@ export default function Pricing({ dark = false }: PricingProps) {
         <div className="text-center mt-6">
           <p className="text-xs text-[var(--text-muted)] flex items-center justify-center gap-2">
             <span>💡</span>
-            <span>Gunakan tombol panah di pojok atas atau geser secara manual. Arahkan kursor untuk menjeda putaran otomatis.</span>
+            <span>Gunakan tombol panah di sisi kiri/kanan atau geser secara manual. Arahkan kursor untuk menjeda putaran otomatis.</span>
           </p>
         </div>
       </div>
