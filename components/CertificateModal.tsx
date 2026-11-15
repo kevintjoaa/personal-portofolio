@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export interface CertificateModalProps {
   isOpen: boolean;
@@ -26,6 +26,55 @@ export default function CertificateModal({
   const modalRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const previousActiveElementRef = useRef<HTMLElement | null>(null);
+
+  const [blobUrl, setBlobUrl] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [loadError, setLoadError] = useState<boolean>(false);
+
+  // Convert PDF to Blob URL to prevent IDM (Internet Download Manager) from intercepting iframe requests
+  useEffect(() => {
+    if (!isOpen || !pdfUrl) {
+      setBlobUrl(null);
+      setIsLoading(false);
+      setLoadError(false);
+      return;
+    }
+
+    let active = true;
+    setIsLoading(true);
+    setLoadError(false);
+
+    // Fetch the PDF binary via AJAX with headers to prevent download managers from hijacking
+    fetch(pdfUrl, {
+      headers: {
+        'X-Requested-With': 'XMLHttpRequest',
+      },
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error('Failed to load PDF file');
+        return res.blob();
+      })
+      .then((blob) => {
+        if (!active) return;
+        // Creating an in-memory blob: URL bypasses browser download manager extensions like IDM
+        const objectUrl = URL.createObjectURL(new Blob([blob], { type: 'application/pdf' }));
+        setBlobUrl(objectUrl);
+        setIsLoading(false);
+      })
+      .catch((err) => {
+        if (!active) return;
+        console.error('Error fetching certificate PDF:', err);
+        setLoadError(true);
+        setIsLoading(false);
+      });
+
+    return () => {
+      active = false;
+      if (blobUrl) {
+        URL.revokeObjectURL(blobUrl);
+      }
+    };
+  }, [isOpen, pdfUrl]);
 
   // Handle body scroll lock, Escape key, and focus management
   useEffect(() => {
@@ -171,10 +220,50 @@ export default function CertificateModal({
 
         {/* Modal Body / PDF Viewer Area */}
         <div className="cert-modal-body">
-          {pdfUrl ? (
+          {isLoading ? (
+            <div className="cert-modal-loading">
+              <div className="cert-modal-spinner" />
+              <p className="text-sm font-medium text-[var(--text-secondary)] mt-4">
+                Memuat pratinjau sertifikat...
+              </p>
+            </div>
+          ) : loadError ? (
+            <div className="cert-modal-empty-state">
+              <div className="w-16 h-16 rounded-full bg-[var(--bg-secondary)] flex items-center justify-center text-[var(--color-accent)] mb-4">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+              </div>
+              <h4 className="text-lg font-bold text-[var(--text-primary)] mb-2">
+                Tidak Dapat Memuat Pratinjau Langsung
+              </h4>
+              <p className="text-sm text-[var(--text-secondary)] max-w-md text-center mb-5">
+                Permintaan berkas mungkin dicegat oleh ekstensi download manager (seperti IDM) di peramban Anda. Anda tetap dapat membuka atau mengunduh dokumen secara langsung:
+              </p>
+              <div className="flex items-center gap-3">
+                <a
+                  href={pdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cert-modal-action-btn"
+                >
+                  Buka di Tab Baru
+                </a>
+                <a
+                  href={pdfUrl}
+                  download
+                  className="cert-modal-action-btn bg-[var(--color-accent)] text-white border-[var(--color-accent)]"
+                >
+                  Unduh Berkas PDF
+                </a>
+              </div>
+            </div>
+          ) : blobUrl ? (
             <div className="w-full h-full flex flex-col">
               <iframe
-                src={`${pdfUrl}#toolbar=1&navpanes=0`}
+                src={`${blobUrl}#toolbar=1&navpanes=0`}
                 title={`Pratinjau PDF Sertifikat: ${title}`}
                 className="cert-modal-iframe"
               />
@@ -188,7 +277,7 @@ export default function CertificateModal({
                       <line x1="12" y1="16" x2="12" y2="12" />
                       <line x1="12" y1="8" x2="12.01" y2="8" />
                     </svg>
-                    <span>Jika PDF tidak tampil sempurna di perangkat Anda, buka di tab baru atau unduh langsung.</span>
+                    <span>Pratinjau resmi dokumen PDF. Gunakan tombol aksi di atas jika ingin membuka di tab baru atau mengunduh berkas.</span>
                   </span>
                   <span className="flex items-center gap-3">
                     <a
