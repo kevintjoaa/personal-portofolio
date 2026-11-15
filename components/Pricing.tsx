@@ -1,13 +1,15 @@
 'use client';
 
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { certifications } from '@/data/portfolioData';
+import { certifications, Certification } from '@/data/portfolioData';
+import CertificateModal from './CertificateModal';
 
 interface PricingProps {
   dark?: boolean;
 }
 
 export default function Pricing({ dark = false }: PricingProps) {
+  const [selectedCert, setSelectedCert] = useState<Certification | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const posRef = useRef<number>(0);
   const isInteractingRef = useRef<boolean>(false);
@@ -113,6 +115,20 @@ export default function Pricing({ dark = false }: PricingProps) {
     }, 2200);
   }, []);
 
+  // Modal open and close handlers
+  const handleOpenModal = useCallback((cert: Certification) => {
+    isInteractingRef.current = true;
+    setSelectedCert(cert);
+  }, []);
+
+  const handleCloseModal = useCallback(() => {
+    setSelectedCert(null);
+    if (scrollRef.current) {
+      posRef.current = scrollRef.current.scrollLeft;
+    }
+    isInteractingRef.current = false;
+  }, []);
+
   return (
     <section id="certificates" className="pricing-section section-padding relative">
       {/* Anchor for backward compatibility with #pricing */}
@@ -171,10 +187,12 @@ export default function Pricing({ dark = false }: PricingProps) {
             }
           }}
           onMouseLeave={() => {
-            if (scrollRef.current) {
-              posRef.current = scrollRef.current.scrollLeft;
+            if (!selectedCert) {
+              if (scrollRef.current) {
+                posRef.current = scrollRef.current.scrollLeft;
+              }
+              isInteractingRef.current = false;
             }
-            isInteractingRef.current = false;
           }}
           onTouchStart={() => {
             isInteractingRef.current = true;
@@ -183,13 +201,15 @@ export default function Pricing({ dark = false }: PricingProps) {
             }
           }}
           onTouchEnd={() => {
-            if (timeoutRef.current) clearTimeout(timeoutRef.current);
-            timeoutRef.current = setTimeout(() => {
-              if (scrollRef.current) {
-                posRef.current = scrollRef.current.scrollLeft;
-              }
-              isInteractingRef.current = false;
-            }, 2000);
+            if (!selectedCert) {
+              if (timeoutRef.current) clearTimeout(timeoutRef.current);
+              timeoutRef.current = setTimeout(() => {
+                if (scrollRef.current) {
+                  posRef.current = scrollRef.current.scrollLeft;
+                }
+                isInteractingRef.current = false;
+              }, 2000);
+            }
           }}
           onScroll={() => {
             if (isInteractingRef.current && scrollRef.current) {
@@ -245,28 +265,21 @@ export default function Pricing({ dark = false }: PricingProps) {
                   )}
                 </div>
 
-                {/* Action Button linking to certificate file */}
+                {/* Action Button: Opens Certificate PDF Modal */}
                 <div>
-                  <a
-                    href={cert.fileUrl && cert.fileUrl !== '#' ? cert.fileUrl : '#'}
-                    target={cert.fileUrl && cert.fileUrl !== '#' ? '_blank' : undefined}
-                    rel="noopener noreferrer"
+                  <button
+                    type="button"
+                    onClick={() => handleOpenModal(cert)}
+                    disabled={!cert.fileUrl}
                     className="cert-btn btn-dark"
-                    onClick={(e) => {
-                      if (!cert.fileUrl || cert.fileUrl === '#') {
-                        e.preventDefault();
-                        alert(`File sertifikat "${cert.name}" dapat dikonfigurasi pada portfolioData.ts dengan menambahkan path file atau URL.`);
-                      }
-                    }}
-                    title={`Lihat file sertifikat: ${cert.name}`}
+                    title={cert.fileUrl ? `Lihat pratinjau sertifikat: ${cert.name}` : 'File sertifikat belum diunggah'}
                   >
                     <span>View Certificate</span>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                      <polyline points="15 3 21 3 21 9" />
-                      <line x1="10" y1="14" x2="21" y2="3" />
+                      <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                     </svg>
-                  </a>
+                  </button>
                 </div>
               </div>
             ))}
@@ -278,10 +291,22 @@ export default function Pricing({ dark = false }: PricingProps) {
         <div className="text-center mt-6">
           <p className="text-xs text-[var(--text-muted)] flex items-center justify-center gap-2">
             <span>💡</span>
-            <span>Gunakan tombol panah di sisi kiri/kanan atau geser secara manual. Arahkan kursor untuk menjeda putaran otomatis.</span>
+            <span>Gunakan tombol panah di sisi kiri/kanan atau geser secara manual. Klik &quot;View Certificate&quot; untuk melihat dokumen PDF resmi langsung di halaman ini.</span>
           </p>
         </div>
       </div>
+
+      {/* PDF Certificate Preview Modal */}
+      <CertificateModal
+        isOpen={Boolean(selectedCert)}
+        onClose={handleCloseModal}
+        title={selectedCert?.name || ''}
+        issuer={selectedCert?.issuer || ''}
+        date={selectedCert?.date || ''}
+        pdfUrl={selectedCert?.fileUrl}
+        category={selectedCert?.category}
+        credentialId={selectedCert?.credentialId}
+      />
     </section>
   );
 }
