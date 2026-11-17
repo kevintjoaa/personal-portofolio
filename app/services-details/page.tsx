@@ -5,15 +5,13 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { getLocalizedFaqs, getLocalizedServices } from '@/data/portfolioData';
+import { getLocalizedServices } from '@/data/portfolioData';
 import { useLanguage } from '@/context/LanguageContext';
 
 export default function ServicesDetailsPage() {
   const { language, t } = useLanguage();
-  const [activeFaq, setActiveFaq] = useState<number | null>(0);
 
   const services = getLocalizedServices(language);
-  const faqs = getLocalizedFaqs(language);
 
   const processSteps =
     language === 'id'
@@ -186,45 +184,8 @@ export default function ServicesDetailsPage() {
               </div>
             </div>
 
-            {/* FAQs */}
-            <div style={{ marginTop: '48px', marginBottom: '48px' }}>
-              <span className="section-label">
-                {t('faq_contact.faq_label', 'FAQ')}
-              </span>
-              <h2 className="section-title" style={{ fontSize: '32px' }}>
-                {t('faq_contact.faq_title', 'Frequently Asked Questions')}
-              </h2>
-
-              <div className="faq-list">
-                {faqs.map((faq, index) => {
-                  const isOpen = activeFaq === index;
-                  return (
-                    <div
-                      key={faq.id}
-                      className={`faq-item ${isOpen ? 'faq-item--open' : ''}`}
-                    >
-                      <button
-                        className="faq-item-btn"
-                        onClick={() => setActiveFaq(isOpen ? null : index)}
-                      >
-                        <span>{faq.question}</span>
-                        <span className="faq-item-icon">
-                          {isOpen ? '−' : '+'}
-                        </span>
-                      </button>
-                      {isOpen && (
-                        <div className="faq-item-answer">
-                          <p>{faq.answer}</p>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
             {/* CTA Banner */}
-            <div className="freelance-banner">
+            <div className="freelance-banner" style={{ marginTop: '48px' }}>
               <div>
                 <h3 className="freelance-banner-title">
                   {language === 'id'

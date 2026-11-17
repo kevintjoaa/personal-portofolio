@@ -40,12 +40,6 @@ export interface PricingPlan {
   highlighted: boolean;
 }
 
-export interface FAQ {
-  id: number;
-  question: string;
-  answer: string;
-}
-
 export interface Skill {
   name: string;
   percentage: number;
@@ -603,90 +597,6 @@ export function getLocalizedCertifications(lang: 'en' | 'id' = 'en'): Certificat
   return baseCertifications;
 }
 
-// ─── Localized FAQs ───────────────────────────────────────────────────────────
-
-export function getLocalizedFaqs(lang: 'en' | 'id' = 'en'): FAQ[] {
-  if (lang === 'id') {
-    return [
-      {
-        id: 1,
-        question: 'Bagaimana latar belakang profesional Anda?',
-        answer:
-          'Saya adalah lulusan Teknik Informatika dari Universitas PGRI Madiun dengan IPK 3.84/4.00. Latar belakang saya memadukan Teknologi Informasi — khususnya Pengembangan Web Full Stack — dengan Human Resources, yakni akuisisi talenta, rekrutmen, manajemen operasional, dan kewirausahaan.',
-      },
-      {
-        id: 2,
-        question: 'Apa pengalaman Anda di bidang Human Resources?',
-        answer:
-          'Saya mendirikan dan mengelola LUXO Management, sebuah agensi siaran langsung (livestreaming), di mana saya memimpin rekrutmen dan seleksi terstruktur untuk hampir 100 kandidat serta berhasil merekrut 15 talenta host yang berkualifikasi. Saya juga mengelola operasional harian dan kepatuhan kebijakan platform.',
-      },
-      {
-        id: 3,
-        question: 'Teknologi apa saja yang Anda gunakan dalam pengembangan web?',
-        answer:
-          'Saya aktif mengembangkan aplikasi menggunakan PHP, Laravel, Livewire, JavaScript, React, HTML, CSS, dan MySQL. Selama magang di PT Industri Kereta Api (Persero), saya mengembangkan tujuh fitur utama pada aplikasi Paperless Inspection menggunakan Laravel, Livewire, JavaScript, dan MySQL.',
-      },
-      {
-        id: 4,
-        question: 'Apa yang Anda kembangkan selama magang di PT INKA?',
-        answer:
-          'Saya mengembangkan tujuh fitur inti pada modul Inspection Order di dalam aplikasi Paperless Inspection. Ini mencakup implementasi logika backend, integrasi basis data MySQL, pengembangan komponen UI berbasis server, debugging, optimasi performa, dan penyusunan dokumentasi teknis berstandar perusahaan.',
-      },
-      {
-        id: 5,
-        question: 'Apa kompetensi profesional utama Anda?',
-        answer:
-          'Tiga pilar kompetensi utama saya adalah: (1) Human Resources & Manajemen Talenta (rekrutmen, penapisan, seleksi, operasional, kepemimpinan), (2) Pengembangan Web Full Stack (Laravel, PHP, JavaScript, React, MySQL), dan (3) Desain Grafis & Multimedia (CorelDRAW, Adobe Photoshop, Adobe Premiere Pro).',
-      },
-      {
-        id: 6,
-        question: 'Bagaimana cara menghubungi Anda?',
-        answer:
-          'Anda dapat menghubungi saya melalui email di kevinsetiawan124@gmail.com, melalui telepon/WhatsApp di +6281234300812, atau terhubung di LinkedIn (linkedin.com/in/kevin-tjoa-setiawan). Saya berdomisili di Madiun, Jawa Timur, Indonesia.',
-      },
-    ];
-  }
-
-  return [
-    {
-      id: 1,
-      question: 'What is your professional background?',
-      answer:
-        'I am an Informatics Engineering graduate from Universitas PGRI Madiun with a GPA of 3.84/4.00. My background bridges Information Technology — including Full Stack Web Development — with Human Resources, specifically talent acquisition, recruitment, operational management, and entrepreneurship.',
-    },
-    {
-      id: 2,
-      question: 'What is your experience in Human Resources?',
-      answer:
-        'I founded and managed LUXO Management, a livestreaming agency, where I conducted end-to-end recruitment and candidate selection for nearly 100 applicants and successfully recruited 15 qualified host talents. I also managed day-to-day operations and platform compliance.',
-    },
-    {
-      id: 3,
-      question: 'What technologies have you used in web development?',
-      answer:
-        'I actively develop with PHP, Laravel, Livewire, JavaScript, React, HTML, CSS, and MySQL. During my internship at PT Industri Kereta Api (Persero), I developed seven main features of the Paperless Inspection application using Laravel, Livewire, JavaScript, and MySQL.',
-    },
-    {
-      id: 4,
-      question: 'What did you develop during your internship at PT INKA?',
-      answer:
-        'I developed seven main features of the Inspection Order module in the Paperless Inspection application. This encompassed backend logic implementation, MySQL database integration, server-based UI component development, debugging, performance optimization, and technical documentation.',
-    },
-    {
-      id: 5,
-      question: 'What are your main professional competencies?',
-      answer:
-        'My three main competency areas are: (1) Human Resources & Talent Management (recruitment, screening, selection, operations, leadership), (2) Full Stack Web Development (Laravel, PHP, JavaScript, React, MySQL), and (3) Graphic Design & Multimedia (CorelDRAW, Adobe Photoshop, Adobe Premiere Pro).',
-    },
-    {
-      id: 6,
-      question: 'How can people contact you?',
-      answer:
-        'You can reach me via email at kevinsetiawan124@gmail.com, by phone at +6281234300812, or connect with me on LinkedIn at linkedin.com/in/kevin-tjoa-setiawan. I am located in Madiun, East Java, Indonesia.',
-    },
-  ];
-}
-
 // ─── Localized Skill Categories ──────────────────────────────────────────────
 
 export function getLocalizedSkillCategories(lang: 'en' | 'id' = 'en'): SkillCategory[] {
@@ -877,7 +787,6 @@ export const experiences = getLocalizedExperiences('en');
 export const education = getLocalizedEducation('en');
 export const organizations = getLocalizedOrganizations('en');
 export const certifications = getLocalizedCertifications('en');
-export const faqs = getLocalizedFaqs('en');
 export const skillCategories = getLocalizedSkillCategories('en');
 export const testimonials = getLocalizedTestimonials('en');
 
