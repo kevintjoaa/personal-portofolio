@@ -45,16 +45,16 @@
       "Talent Acquisition Specialist",
       "Graphic Designer"
     ],
-    "bio": "Informatics Engineering graduate from Universitas PGRI Madiun with a GPA of 3.84 / 4.00 (SKL). Specializing in human resources, recruitment, talent management, full-stack web development, database management, and graphic design.",
+    "bio": "Informatics Engineering graduate from Universitas PGRI Madiun with a GPA of 3.84 / 4.00. Specializing in human resources, recruitment, talent management, full-stack web development, database management, and graphic design.",
     "cta_hire": "Hire Me Now",
     "cta_cv": "Download CV"
   },
   "about": {
     "label": "ABOUT ME",
     "title": "A Blend of Human Resources & Technology",
-    "desc": "I am a graduate of Universitas PGRI Madiun in Informatics Engineering with a GPA of 3.84 / 4.00 (SKL). I bring a unique dual expertise in Information Technology and Human Resources. From developing full-stack applications with Laravel and MySQL to leading talent acquisition, candidate screening, and agency operations, I bridge technical execution with people-centric leadership.",
+    "desc": "I am a graduate of Universitas PGRI Madiun in Informatics Engineering with a GPA of 3.84 / 4.00. I bring a unique dual expertise in Information Technology and Human Resources. From developing full-stack applications with Laravel and MySQL to leading talent acquisition, candidate screening, and agency operations, I bridge technical execution with people-centric leadership.",
     "stat_gpa": "3.84",
-    "stat_gpa_label": "Completed with SKL",
+    "stat_gpa_label": "Completed with Bachelor's Certificates",
     "stat_candidates": "100+",
     "stat_candidates_label": "Candidates Screened",
     "stat_features": "7",
@@ -114,7 +114,9 @@
     "edu_title": "Education",
     "edu_desc": "Formal academic foundation and computer science credentials completed with distinction.",
     "org_title": "Organization & Leadership",
-    "org_desc": "Extracurricular leadership roles directing student bodies, executive committees, and community initiatives."
+    "org_desc": "Extracurricular leadership roles directing student bodies, executive committees, and community initiatives.",
+    "show_details": "Show Details",
+    "hide_details": "Hide Details"
   },
   "skills": {
     "label": "PROFESSIONAL SKILLS",

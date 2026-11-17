@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import {
   getLocalizedExperiences,
   getLocalizedEducation,
@@ -13,6 +14,14 @@ interface SkillsResumeProps {
 
 export default function SkillsResume({ dark = false }: SkillsResumeProps) {
   const { language, t } = useLanguage();
+  const [expandedExpIds, setExpandedExpIds] = useState<Record<number, boolean>>({});
+
+  const toggleExp = (id: number) => {
+    setExpandedExpIds((prev) => ({
+      ...prev,
+      [id]: !prev[id],
+    }));
+  };
 
   const experiences = getLocalizedExperiences(language);
   const education = getLocalizedEducation(language);
@@ -53,27 +62,64 @@ export default function SkillsResume({ dark = false }: SkillsResumeProps) {
               </p>
 
               <div className="timeline">
-                {experiences.map((exp) => (
-                  <div key={exp.id} className="timeline-item">
-                    <div className="timeline-dot" />
-                    <span className="timeline-year">
-                      {exp.period}
-                    </span>
-                    <h4 className="timeline-degree">
-                      {exp.role}
-                    </h4>
-                    <span className="timeline-institution">
-                      {exp.company} — {exp.location}
-                    </span>
-                    {exp.description && exp.description.length > 0 && (
-                      <ul className="timeline-desc list-disc list-inside space-y-1">
-                        {exp.description.map((point, pIdx) => (
-                          <li key={pIdx}>{point}</li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                ))}
+                {experiences.map((exp) => {
+                  const isExpanded = !!expandedExpIds[exp.id];
+                  const hasDetails = exp.description && exp.description.length > 0;
+
+                  return (
+                    <div key={exp.id} className="timeline-item">
+                      <div className="timeline-dot" />
+                      <span className="timeline-year">
+                        {exp.period}
+                      </span>
+                      <h4 className="timeline-degree">
+                        {exp.role}
+                      </h4>
+                      <span className="timeline-institution">
+                        {exp.company} — {exp.location}
+                      </span>
+
+                      {hasDetails && (
+                        <div className="mt-2">
+                          <button
+                            type="button"
+                            onClick={() => toggleExp(exp.id)}
+                            className="exp-toggle-btn"
+                            aria-expanded={isExpanded}
+                            aria-label={isExpanded ? t('resume.hide_details', 'Hide Details') : t('resume.show_details', 'Show Details')}
+                          >
+                            <span>
+                              {isExpanded
+                                ? t('resume.hide_details', 'Hide Details')
+                                : t('resume.show_details', 'Show Details')}
+                            </span>
+                            <svg
+                              className={`exp-toggle-icon ${isExpanded ? 'rotated' : ''}`}
+                              width="14"
+                              height="14"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2.5"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                          </button>
+
+                          {isExpanded && (
+                            <ul className="timeline-desc timeline-bullets">
+                              {exp.description.map((point, pIdx) => (
+                                <li key={pIdx}>{point}</li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>

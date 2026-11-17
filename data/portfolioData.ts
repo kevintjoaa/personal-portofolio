@@ -327,31 +327,52 @@ export function getLocalizedExperiences(lang: 'en' | 'id' = 'en'): Experience[] 
         company: 'PT Industri Kereta Api (Persero)',
         location: 'Madiun, Jawa Timur, Indonesia',
         period: 'Juli 2025 – September 2025',
-        description: [],
+        description: [
+          'Mengembangkan tujuh fitur utama pada modul Inspection Order di dalam aplikasi Paperless Inspection menggunakan Laravel, Livewire, dan JavaScript.',
+          'Mengimplementasikan logika backend dan integrasi basis data MySQL untuk mengelola ratusan catatan inspeksi produksi.',
+          'Berkolaborasi dengan tim pengembang dalam merancang komponen UI berbasis server, debugging, dan mengoptimalkan performa aplikasi.',
+          'Menyusun dokumentasi teknis yang sesuai dengan standar perusahaan.',
+        ],
       },
       {
         id: 2,
-        role: 'Founder & CEO',
+        role: 'Founder',
         company: 'LUXO Management',
         location: 'Madiun, Jawa Timur, Indonesia',
         period: 'Januari 2024 – Sekarang',
-        description: [],
+        description: [
+          'Mendirikan dan mengelola agensi livestreaming, membangun kemitraan strategis dengan berbagai platform digital.',
+          'Mengeksekusi rekrutmen menyeluruh (end-to-end), menapis hampir 100 kandidat dan berhasil merekrut 15 talenta host yang berkualifikasi.',
+          'Mengelola operasional harian dan memberikan bimbingan kepada host terkait kepatuhan terhadap kebijakan platform.',
+          'Bertindak sebagai penanggung jawab utama dalam pemecahan masalah teknis dan operasional.',
+        ],
       },
-      {
-        id: 3,
-        role: 'Game Streamer',
-        company: 'PT Media Putra Nusantara (IDN LIVE)',
-        location: 'Jakarta Selatan, Indonesia',
-        period: 'Januari 2022 – Desember 2024',
-        description: [],
-      },
+      // {
+      //   id: 3,
+      //   role: 'Game Streamer',
+      //   company: 'PT Media Putra Nusantara (IDN LIVE)',
+      //   location: 'Jakarta Selatan, Indonesia',
+      //   period: 'Januari 2022 – Desember 2024',
+      //   description: [
+      //     'Menjalankan sesi live streaming secara konsisten selama tiga jam per hari, sekitar 20 hari per bulan.',
+      //     'Menyiapkan rencana konten serta mengelola perangkat keras dan perangkat lunak streaming.',
+      //     'Menganalisis metrik performa siaran untuk meningkatkan kualitas siaran.',
+      //     'Menerapkan strategi monetisasi terintegrasi melalui media sosial, keanggotaan, donasi, dan sponsor.',
+      //   ],
+      // },
       {
         id: 4,
-        role: 'Founder & CEO',
+        role: 'Owner',
         company: 'Tjoa Style',
         location: 'Madiun, Jawa Timur, Indonesia',
         period: 'Juni 2021 – Sekarang',
-        description: [],
+        description: [
+          'Membangun dan mengelola bisnis pakaian end-to-end, mencakup branding mandiri dan produksi kustom.',
+          'Melayani lebih dari 15 klien organisasi dan 20 pelanggan individu.',
+          'Berkolaborasi dengan klien dalam pembuatan mockup desain dan mengelola produksi rata-rata 25 potong per proyek.',
+          'Mengelola rantai pasok, produksi, kontrol kualitas (QC), dan pemasaran digital di tiga platform.',
+          'Bekerja sama dengan dua influencer untuk meningkatkan visibilitas dan brand awareness.',
+        ],
       },
       {
         id: 5,
@@ -359,7 +380,12 @@ export function getLocalizedExperiences(lang: 'en' | 'id' = 'en'): Experience[] 
         company: 'AA Victory Digital Printing',
         location: 'Madiun, Jawa Timur, Indonesia',
         period: 'Januari 2021 – Januari 2022',
-        description: [],
+        description: [
+          'Mengelola hingga 150 proyek desain secara simultan dengan target produksi lebih dari 20 desain per hari.',
+          'Membuat materi promosi percetakan komersial, termasuk poster, spanduk, banner, dan baliho.',
+          'Berkolaborasi dengan tim produksi untuk memastikan hasil desain akhir memenuhi spesifikasi teknis cetak dan standar kualitas.',
+          'Meningkatkan kualitas desain secara berkelanjutan melalui masukan dan revisi dari pelanggan.',
+        ],
       },
     ];
   }
@@ -371,31 +397,52 @@ export function getLocalizedExperiences(lang: 'en' | 'id' = 'en'): Experience[] 
       company: 'PT Industri Kereta Api (Persero)',
       location: 'Madiun, East Java, Indonesia',
       period: 'July 2025 – September 2025',
-      description: [],
+      description: [
+        'Developed seven main features of the Inspection Order module in the Paperless Inspection application using Laravel, Livewire, and JavaScript.',
+        'Implemented backend logic and MySQL database integration to manage hundreds of production inspection records.',
+        'Collaborated with the development team in designing server-based UI components, debugging, and optimizing application performance.',
+        'Created technical documentation according to company standards.',
+      ],
     },
     {
       id: 2,
-      role: 'Founder & CEO',
+      role: 'Founder',
       company: 'LUXO Management',
       location: 'Madiun, East Java, Indonesia',
       period: 'January 2024 – Present',
-      description: [],
+      description: [
+        'Founded and managed a livestreaming agency, establishing strategic partnerships with various digital platforms.',
+        'Executed end-to-end recruitment, screening nearly 100 candidates and successfully recruiting 15 qualified host talents.',
+        'Managed daily operations and provided guidance to hosts regarding platform compliance.',
+        'Served as the main point of contact for technical and operational problem-solving.',
+      ],
     },
-    {
-      id: 3,
-      role: 'Game Streamer',
-      company: 'PT Media Putra Nusantara (IDN LIVE)',
-      location: 'South Jakarta, Indonesia',
-      period: 'January 2022 – December 2024',
-      description: [],
-    },
+    // {
+    //   id: 3,
+    //   role: 'Game Streamer',
+    //   company: 'PT Media Putra Nusantara (IDN LIVE)',
+    //   location: 'South Jakarta, Indonesia',
+    //   period: 'January 2022 – December 2024',
+    //   description: [
+    //     'Conducted consistent live streaming sessions for three hours per day, approximately 20 days per month.',
+    //     'Prepared content plans and managed streaming hardware and software.',
+    //     'Analyzed performance metrics to improve broadcast quality.',
+    //     'Applied integrated monetization strategies through social media, memberships, donations, and sponsorships.',
+    //   ],
+    // },
     {
       id: 4,
-      role: 'Founder & CEO',
+      role: 'Owner',
       company: 'Tjoa Style',
       location: 'Madiun, East Java, Indonesia',
       period: 'June 2021 – Present',
-      description: [],
+      description: [
+        'Built and managed an end-to-end clothing business, including independent branding and custom production.',
+        'Served more than 15 organizational clients and 20 individual customers.',
+        'Collaborated with clients on design mockups and managed production with an average volume of 25 pieces per project.',
+        'Managed the supply chain, production, quality control, and digital marketing across three platforms.',
+        'Collaborated with two influencers to increase brand awareness.',
+      ],
     },
     {
       id: 5,
@@ -403,7 +450,12 @@ export function getLocalizedExperiences(lang: 'en' | 'id' = 'en'): Experience[] 
       company: 'AA Victory Digital Printing',
       location: 'Madiun, East Java, Indonesia',
       period: 'January 2021 – January 2022',
-      description: [],
+      description: [
+        'Managed up to 150 design projects simultaneously, with a production target of more than 20 designs per day.',
+        'Created printed promotional materials, including posters, banners, and billboards.',
+        'Collaborated with the production team to ensure the final designs met technical printing specifications and quality standards.',
+        'Improved design quality through customer feedback and revisions.',
+      ],
     },
   ];
 }
@@ -415,10 +467,10 @@ export function getLocalizedEducation(lang: 'en' | 'id' = 'en'): Education[] {
     return [
       {
         year: 'Sep 2022 – Sep 2026',
-        degree: 'Sarjana Teknik Informatika (Lulus)',
+        degree: 'Sarjana Teknik Informatika',
         institution: 'Universitas PGRI Madiun',
         description:
-          'Lulus dengan predikat IPK: 3.84 / 4.00 (SKL). Mata kuliah relevan: Pemrograman, Pengembangan Web, Full Stack Development, Sistem Manajemen Basis Data, Rekayasa Perangkat Lunak, Desain Grafis, Multimedia, Internet of Things, dan Jaringan Komputer.',
+          'Lulus dengan predikat IPK: 3.84 / 4.00. Mata kuliah relevan: Pemrograman, Pengembangan Web, Full Stack Development, Sistem Manajemen Basis Data, Rekayasa Perangkat Lunak, Desain Grafis, Multimedia, Internet of Things, dan Jaringan Komputer.',
       },
     ];
   }
@@ -429,7 +481,7 @@ export function getLocalizedEducation(lang: 'en' | 'id' = 'en'): Education[] {
       degree: 'Bachelor of Informatics Engineering (Graduated)',
       institution: 'Universitas PGRI Madiun',
       description:
-        'Graduated with GPA: 3.84 / 4.00 (SKL). Relevant coursework: Programming, Web Development, Full Stack Development, Database Management Systems, Software Engineering, Graphic Design, Multimedia, Internet of Things, and Computer Networks.',
+        'Graduated with GPA: 3.84 / 4.00. Relevant coursework: Programming, Web Development, Full Stack Development, Database Management Systems, Software Engineering, Graphic Design, Multimedia, Internet of Things, and Computer Networks.',
     },
   ];
 }
@@ -560,7 +612,7 @@ export function getLocalizedFaqs(lang: 'en' | 'id' = 'en'): FAQ[] {
         id: 1,
         question: 'Bagaimana latar belakang profesional Anda?',
         answer:
-          'Saya adalah lulusan Teknik Informatika dari Universitas PGRI Madiun dengan IPK 3.84/4.00 (SKL). Latar belakang saya memadukan Teknologi Informasi — khususnya Pengembangan Web Full Stack — dengan Human Resources, yakni akuisisi talenta, rekrutmen, manajemen operasional, dan kewirausahaan.',
+          'Saya adalah lulusan Teknik Informatika dari Universitas PGRI Madiun dengan IPK 3.84/4.00. Latar belakang saya memadukan Teknologi Informasi — khususnya Pengembangan Web Full Stack — dengan Human Resources, yakni akuisisi talenta, rekrutmen, manajemen operasional, dan kewirausahaan.',
       },
       {
         id: 2,
@@ -600,7 +652,7 @@ export function getLocalizedFaqs(lang: 'en' | 'id' = 'en'): FAQ[] {
       id: 1,
       question: 'What is your professional background?',
       answer:
-        'I am an Informatics Engineering graduate from Universitas PGRI Madiun with a GPA of 3.84/4.00 (SKL). My background bridges Information Technology — including Full Stack Web Development — with Human Resources, specifically talent acquisition, recruitment, operational management, and entrepreneurship.',
+        'I am an Informatics Engineering graduate from Universitas PGRI Madiun with a GPA of 3.84/4.00. My background bridges Information Technology — including Full Stack Web Development — with Human Resources, specifically talent acquisition, recruitment, operational management, and entrepreneurship.',
     },
     {
       id: 2,
@@ -750,7 +802,7 @@ export function getLocalizedTestimonials(lang: 'en' | 'id' = 'en'): Testimonial[
       {
         id: 2,
         name: 'LUXO Management',
-        role: 'Founder & CEO · Agensi Livestreaming',
+        role: 'Founder · Agensi Livestreaming',
         quote:
           'Mengeksekusi rekrutmen menyeluruh, menapis hampir 100 kandidat dan sukses memilih 15 talenta host berkualifikasi, sekaligus memimpin operasional harian dan kemitraan platform.',
         rating: 100,
@@ -768,7 +820,7 @@ export function getLocalizedTestimonials(lang: 'en' | 'id' = 'en'): Testimonial[
       {
         id: 4,
         name: 'Tjoa Style',
-        role: 'Founder & CEO · Bisnis Pakaian Kustom',
+        role: 'Owner · Bisnis Pakaian Kustom',
         quote:
           'Membangun dan mengelola usaha pakaian mandiri, melayani lebih dari 15 klien organisasi dan 20 pelanggan individu dengan desain mockup kustom dan produksi end-to-end.',
         rating: 15,
@@ -790,7 +842,7 @@ export function getLocalizedTestimonials(lang: 'en' | 'id' = 'en'): Testimonial[
     {
       id: 2,
       name: 'LUXO Management',
-      role: 'Founder & CEO · Livestreaming Agency',
+      role: 'Founder · Livestreaming Agency',
       quote:
         'Executed end-to-end recruitment, screening nearly 100 candidates and successfully selecting 15 qualified host talents, while managing daily operations and platform partnerships.',
       rating: 100,
@@ -808,7 +860,7 @@ export function getLocalizedTestimonials(lang: 'en' | 'id' = 'en'): Testimonial[
     {
       id: 4,
       name: 'Tjoa Style',
-      role: 'Founder & CEO · Custom Clothing Business',
+      role: 'Owner · Custom Clothing Business',
       quote:
         'Built and managed an independent clothing venture, serving more than 15 organizational clients and 20 individual customers with custom mockup design and end-to-end production.',
       rating: 15,

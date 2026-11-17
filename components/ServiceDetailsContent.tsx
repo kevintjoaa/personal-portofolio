@@ -42,7 +42,7 @@ export default function ServiceDetailsContent({ id }: ServiceDetailsContentProps
       headline: 'Human Resources, Talent Acquisition & Operational Management',
       overview:
         'Comprehensive human resource expertise with proven execution at LUXO Management and organizational leadership. Specializing in high-volume candidate screening, structured competency-based interviewing, talent onboarding, operational compliance, and cross-functional team coordination.',
-      experienceFocus: 'LUXO Management (Founder & CEO) & Organizational Leadership',
+      experienceFocus: 'LUXO Management (Founder) & Organizational Leadership',
       keyDeliverables: [
         'Screened nearly 100 candidate applications through structured recruitment pipelines.',
         'Successfully selected and onboarded 15 qualified live streaming host talents.',
@@ -180,7 +180,7 @@ export default function ServiceDetailsContent({ id }: ServiceDetailsContentProps
       headline: 'Human Resources, Akuisisi Talenta & Manajemen Operasional',
       overview:
         'Keahlian komprehensif di bidang manajemen sumber daya manusia dengan rekam jejak terbukti di LUXO Management serta kepemimpinan organisasi. Mengkhususkan diri dalam penapisan kandidat volume tinggi, wawancara berbasis kompetensi terstruktur, orientasi talenta, kepatuhan operasional, dan koordinasi tim lintas fungsi.',
-      experienceFocus: 'LUXO Management (Founder & CEO) & Kepemimpinan Organisasi',
+      experienceFocus: 'LUXO Management (Founder) & Kepemimpinan Organisasi',
       keyDeliverables: [
         'Menapis hampir 100 aplikasi berkas kandidat melalui alur seleksi yang terstruktur.',
         'Berhasil merekrut dan memberikan pembinaan kepada 15 talenta host siaran langsung yang berkualifikasi.',
@@ -459,11 +459,10 @@ export default function ServiceDetailsContent({ id }: ServiceDetailsContentProps
                   <Link
                     key={other.id}
                     href={`/services-details/${other.id}`}
-                    className={`p-4 rounded-xl border text-center transition-all ${
-                      other.id === service.id
+                    className={`p-4 rounded-xl border text-center transition-all ${other.id === service.id
                         ? 'border-[var(--color-accent)] bg-[var(--color-accent-bg)] font-bold text-[var(--color-accent)]'
                         : 'border-[var(--border-primary)] bg-[var(--bg-primary)] hover:border-[var(--color-accent)] text-[var(--text-primary)]'
-                    }`}
+                      }`}
                   >
                     <span className="text-sm block">{other.title}</span>
                   </Link>

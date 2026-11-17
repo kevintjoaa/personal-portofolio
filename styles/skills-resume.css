@@ -210,3 +210,68 @@
   line-height: 1.5;
 }
 
+/* Hide & Show (Expandable) Experience Descriptions */
+.exp-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--color-accent-bg);
+  color: var(--color-accent);
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.exp-toggle-btn:hover {
+  background-color: var(--color-accent);
+  color: #ffffff;
+  border-color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+.exp-toggle-btn:active {
+  transform: translateY(0);
+}
+
+.exp-toggle-icon {
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.exp-toggle-icon.rotated {
+  transform: rotate(180deg);
+}
+
+.timeline-bullets {
+  list-style-type: disc;
+  list-style-position: outside;
+  padding-left: 18px;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  animation: fadeInResumeDetails 0.25s ease-out;
+}
+
+.timeline-bullets li {
+  line-height: 1.55;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+@keyframes fadeInResumeDetails {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+

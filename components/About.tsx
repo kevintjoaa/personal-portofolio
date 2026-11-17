@@ -51,7 +51,7 @@ export default function About({ dark = false }: AboutProps) {
 
           <p className="about-desc">
             {language === 'id'
-              ? 'Saya adalah lulusan Teknik Informatika dari Universitas PGRI Madiun dengan predikat IPK 3.84/4.00 (SKL). Pengalaman IT saya mencakup magang sebagai Full Stack Web Developer di PT Industri Kereta Api (Persero), di mana saya mengembangkan tujuh fitur utama pada aplikasi Paperless Inspection menggunakan Laravel, Livewire, dan MySQL.'
+              ? 'Saya adalah lulusan Teknik Informatika dari Universitas PGRI Madiun dengan predikat IPK 3.84/4.00. Pengalaman IT saya mencakup magang sebagai Full Stack Web Developer di PT Industri Kereta Api (Persero), di mana saya mengembangkan tujuh fitur utama pada aplikasi Paperless Inspection menggunakan Laravel, Livewire, dan MySQL.'
               : 'I am an Informatics Engineering graduate from Universitas PGRI Madiun with a GPA of 3.84/4.00. My IT experience includes a Full Stack Web Developer internship at PT Industri Kereta Api (Persero), where I developed seven main features of the Paperless Inspection application using Laravel, Livewire, and MySQL.'}
           </p>
 

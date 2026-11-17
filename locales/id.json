@@ -45,16 +45,16 @@
       "Spesialis Akuisisi Talenta",
       "Desainer Grafis"
     ],
-    "bio": "Lulusan Teknik Informatika Universitas PGRI Madiun dengan IPK 3.84 / 4.00 (SKL). Berfokus pada bidang human resources, rekrutmen, manajemen talenta, pengembangan web full-stack, manajemen basis data, dan desain grafis.",
+    "bio": "Lulusan Teknik Informatika Universitas PGRI Madiun dengan IPK 3.84 / 4.00. Berfokus pada bidang human resources, rekrutmen, manajemen talenta, pengembangan web full-stack, manajemen basis data, dan desain grafis.",
     "cta_hire": "Hubungi Saya",
     "cta_cv": "Unduh CV"
   },
   "about": {
     "label": "TENTANG SAYA",
     "title": "Perpaduan Human Resources & Teknologi",
-    "desc": "Saya adalah lulusan Teknik Informatika Universitas PGRI Madiun dengan IPK 3.84 / 4.00 (SKL). Saya memadukan keahlian ganda di bidang Teknologi Informasi dan Human Resources. Mulai dari membangun aplikasi web full-stack dengan Laravel dan MySQL hingga memimpin akuisisi talenta, penyeleksian kandidat, dan operasional agensi, saya menjembatani eksekusi teknis dengan kepemimpinan yang berfokus pada sumber daya manusia.",
+    "desc": "Saya adalah lulusan Teknik Informatika Universitas PGRI Madiun dengan IPK 3.84 / 4.00. Saya memadukan keahlian ganda di bidang Teknologi Informasi dan Human Resources. Mulai dari membangun aplikasi web full-stack dengan Laravel dan MySQL hingga memimpin akuisisi talenta, penyeleksian kandidat, dan operasional agensi, saya menjembatani eksekusi teknis dengan kepemimpinan yang berfokus pada sumber daya manusia.",
     "stat_gpa": "3.84",
-    "stat_gpa_label": "Lulus dengan SKL",
+    "stat_gpa_label": "Lulus dengan Ijazah Sarjana",
     "stat_candidates": "100+",
     "stat_candidates_label": "Kandidat Terseleksi",
     "stat_features": "7",
@@ -114,7 +114,9 @@
     "edu_title": "Pendidikan",
     "edu_desc": "Fondasi akademik formal dan keilmuan informatika yang diselesaikan dengan predikat memuaskan.",
     "org_title": "Organisasi & Kepemimpinan",
-    "org_desc": "Peran kepemimpinan ekstrakurikuler dalam memimpin organisasi mahasiswa, panitia pelaksana, dan inisiatif kemasyarakatan."
+    "org_desc": "Peran kepemimpinan ekstrakurikuler dalam memimpin organisasi mahasiswa, panitia pelaksana, dan inisiatif kemasyarakatan.",
+    "show_details": "Lihat Rincian",
+    "hide_details": "Sembunyikan"
   },
   "skills": {
     "label": "KEAHLIAN PROFESIONAL",
