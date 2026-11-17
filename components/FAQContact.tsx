@@ -1,15 +1,19 @@
 'use client';
 
 import { useState } from 'react';
-import { faqs } from '@/data/portfolioData';
+import { getLocalizedFaqs } from '@/data/portfolioData';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface FAQContactProps {
   dark?: boolean;
 }
 
 export default function FAQContact({ dark = false }: FAQContactProps) {
+  const { language, t } = useLanguage();
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
   const [submitted, setSubmitted] = useState(false);
+
+  const faqs = getLocalizedFaqs(language);
 
   const toggleFaq = (index: number) => {
     setActiveFaq(activeFaq === index ? null : index);
@@ -27,9 +31,11 @@ export default function FAQContact({ dark = false }: FAQContactProps) {
         <div className="faq-contact-card">
           {/* FAQ Left Column */}
           <div className="faq-col">
-            <span className="section-label">FAQ</span>
+            <span className="section-label">
+              {t('faq_contact.faq_label', 'FAQ')}
+            </span>
             <h2 className="section-title">
-              Frequently Asked Questions
+              {t('faq_contact.faq_title', 'Frequently Asked Questions')}
             </h2>
 
             <div className="faq-list">
@@ -64,20 +70,26 @@ export default function FAQContact({ dark = false }: FAQContactProps) {
           {/* Contact Right Column */}
           <div className="contact-col">
             <div className="watermark-heading">
-              CONTACT ME
+              {t('faq_contact.contact_label', 'CONTACT ME')}
             </div>
 
             <h3 className="contact-form-title">
-              Let's Work Together!
+              {t('faq_contact.contact_title', "Let's Work Together!")}
             </h3>
 
             <p className="contact-form-desc">
-              Feel free to reach out for professional opportunities, collaborations, or any inquiries. I will get back to you as soon as possible.
+              {t(
+                'faq_contact.contact_desc',
+                'Feel free to reach out for professional opportunities, collaborations, or any inquiries. I will get back to you as soon as possible.'
+              )}
             </p>
 
             {submitted ? (
               <div className="form-success-alert">
-                Thank you! Your message has been sent successfully.
+                {t(
+                  'faq_contact.success_alert',
+                  'Thank you! Your message has been sent successfully.'
+                )}
               </div>
             ) : (
               <form onSubmit={handleSubmit}>
@@ -85,7 +97,7 @@ export default function FAQContact({ dark = false }: FAQContactProps) {
                   <input
                     type="text"
                     required
-                    placeholder="Your Name *"
+                    placeholder={t('faq_contact.name_placeholder', 'Your Name *')}
                     className="form-input"
                   />
                 </div>
@@ -95,14 +107,14 @@ export default function FAQContact({ dark = false }: FAQContactProps) {
                     <input
                       type="email"
                       required
-                      placeholder="Your Email *"
+                      placeholder={t('faq_contact.email_placeholder', 'Your Email *')}
                       className="form-input"
                     />
                   </div>
                   <div>
                     <input
                       type="tel"
-                      placeholder="Phone Number"
+                      placeholder={t('faq_contact.phone_placeholder', 'Phone Number')}
                       className="form-input"
                     />
                   </div>
@@ -112,15 +124,15 @@ export default function FAQContact({ dark = false }: FAQContactProps) {
                   <textarea
                     required
                     rows={4}
-                    placeholder="Your Message *"
+                    placeholder={t('faq_contact.message_placeholder', 'Your Message *')}
                     className="form-textarea"
                   ></textarea>
                 </div>
 
                 <button type="submit" className="btn-dark" style={{ marginTop: '8px' }}>
-                  <span>Get In Touch</span>
+                  <span>{t('faq_contact.submit_btn', 'Get In Touch')}</span>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ marginLeft: '10px' }}>
-                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                    <path d="M5 12h14M12 5l7 7-7 7" />
                   </svg>
                 </button>
               </form>

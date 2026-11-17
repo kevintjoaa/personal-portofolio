@@ -3,23 +3,24 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { projects } from '@/data/portfolioData';
+import { getLocalizedProjects } from '@/data/portfolioData';
+import { useLanguage } from '@/context/LanguageContext';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 export default function ProjectsPage() {
+  const { language, t } = useLanguage();
   const [filter, setFilter] = useState('All');
 
-  const categories = [
-    'All',
-    'Full Stack Web Development',
-    'Human Resources',
-    'Graphic Design',
-    'Entrepreneurship',
-  ];
+  const categories =
+    language === 'id'
+      ? ['Semua', 'Pengembangan Web Full Stack', 'Human Resources', 'Desain Grafis', 'Kewirausahaan']
+      : ['All', 'Full Stack Web Development', 'Human Resources', 'Graphic Design', 'Entrepreneurship'];
+
+  const projects = getLocalizedProjects(language);
 
   const filteredProjects =
-    filter === 'All'
+    filter === 'All' || filter === 'Semua'
       ? projects
       : projects.filter((p) => p.categories.includes(filter));
 
@@ -29,16 +30,20 @@ export default function ProjectsPage() {
 
       <div className="page-header">
         <div className="container-custom">
-          <span className="section-label">PORTFOLIO</span>
+          <span className="section-label">
+            {t('portfolio.label', 'PORTFOLIO')}
+          </span>
           <h1 className="section-title">
-            Recent Works & Case Studies
+            {t('portfolio.recent_works', 'Recent Works & Case Studies')}
           </h1>
           <div className="breadcrumbs">
             <Link href="/" className="footer-link">
-              Home
+              {t('nav.home', 'Home')}
             </Link>
             <span className="breadcrumbs-sep">/</span>
-            <span className="breadcrumbs-current">Portfolio</span>
+            <span className="breadcrumbs-current">
+              {t('nav.portfolio', 'Portfolio')}
+            </span>
           </div>
         </div>
       </div>
@@ -51,7 +56,11 @@ export default function ProjectsPage() {
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
-                className={`filter-tab-btn ${filter === cat ? 'filter-tab-btn--active' : ''}`}
+                className={`filter-tab-btn ${
+                  filter === cat || (filter === 'All' && cat === 'Semua') || (filter === 'Semua' && cat === 'All')
+                    ? 'filter-tab-btn--active'
+                    : ''
+                }`}
               >
                 {cat}
               </button>

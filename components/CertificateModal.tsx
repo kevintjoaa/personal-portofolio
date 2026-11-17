@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useLanguage } from '@/context/LanguageContext';
 
 export interface CertificateModalProps {
   isOpen: boolean;
@@ -23,6 +24,7 @@ export default function CertificateModal({
   category,
   credentialId,
 }: CertificateModalProps) {
+  const { t } = useLanguage();
   const modalRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const previousActiveElementRef = useRef<HTMLElement | null>(null);
@@ -44,7 +46,6 @@ export default function CertificateModal({
     setIsLoading(true);
     setLoadError(false);
 
-    // Fetch the PDF binary via AJAX with headers to prevent download managers from hijacking
     fetch(pdfUrl, {
       headers: {
         'X-Requested-With': 'XMLHttpRequest',
@@ -56,7 +57,6 @@ export default function CertificateModal({
       })
       .then((blob) => {
         if (!active) return;
-        // Creating an in-memory blob: URL bypasses browser download manager extensions like IDM
         const objectUrl = URL.createObjectURL(new Blob([blob], { type: 'application/pdf' }));
         setBlobUrl(objectUrl);
         setIsLoading(false);
@@ -80,14 +80,10 @@ export default function CertificateModal({
   useEffect(() => {
     if (!isOpen) return;
 
-    // Save currently focused element to restore upon close
     previousActiveElementRef.current = document.activeElement as HTMLElement;
-
-    // Prevent body scrolling while modal is open
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    // Focus the close button for accessibility
     setTimeout(() => {
       closeBtnRef.current?.focus();
     }, 50);
@@ -105,7 +101,6 @@ export default function CertificateModal({
       document.body.style.overflow = originalOverflow;
       window.removeEventListener('keydown', handleKeyDown);
 
-      // Restore focus to previously focused element
       if (previousActiveElementRef.current && typeof previousActiveElementRef.current.focus === 'function') {
         previousActiveElementRef.current.focus();
       }
@@ -176,28 +171,32 @@ export default function CertificateModal({
                   target="_blank"
                   rel="noopener noreferrer"
                   className="cert-modal-action-btn"
-                  title="Buka sertifikat di tab baru"
+                  title={t('certificate_modal.open_in_tab', 'Open in Tab')}
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                     <polyline points="15 3 21 3 21 9" />
                     <line x1="10" y1="14" x2="21" y2="3" />
                   </svg>
-                  <span className="hidden sm:inline">Open in Tab</span>
+                  <span className="hidden sm:inline">
+                    {t('certificate_modal.open_in_tab', 'Open in Tab')}
+                  </span>
                 </a>
 
                 <a
                   href={pdfUrl}
                   download
                   className="cert-modal-action-btn"
-                  title="Unduh file sertifikat PDF"
+                  title={t('certificate_modal.download', 'Download')}
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                     <polyline points="7 10 12 15 17 10" />
                     <line x1="12" y1="15" x2="12" y2="3" />
                   </svg>
-                  <span className="hidden sm:inline">Download</span>
+                  <span className="hidden sm:inline">
+                    {t('certificate_modal.download', 'Download')}
+                  </span>
                 </a>
               </>
             )}
@@ -207,8 +206,8 @@ export default function CertificateModal({
               type="button"
               onClick={onClose}
               className="cert-modal-close-btn"
-              aria-label="Tutup pratinjau sertifikat"
-              title="Tutup (Esc)"
+              aria-label={t('certificate_modal.close_aria', 'Close certificate preview')}
+              title={t('certificate_modal.close', 'Close (Esc)')}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <line x1="18" y1="6" x2="6" y2="18" />
@@ -224,7 +223,7 @@ export default function CertificateModal({
             <div className="cert-modal-loading">
               <div className="cert-modal-spinner" />
               <p className="text-sm font-medium text-[var(--text-secondary)] mt-4">
-                Memuat pratinjau sertifikat...
+                {t('certificate_modal.loading', 'Loading certificate document...')}
               </p>
             </div>
           ) : loadError ? (
@@ -237,10 +236,13 @@ export default function CertificateModal({
                 </svg>
               </div>
               <h4 className="text-lg font-bold text-[var(--text-primary)] mb-2">
-                Tidak Dapat Memuat Pratinjau Langsung
+                {t('certificate_modal.error_title', 'Unable to Load Preview Directly')}
               </h4>
               <p className="text-sm text-[var(--text-secondary)] max-w-md text-center mb-5">
-                Permintaan berkas mungkin dicegat oleh ekstensi download manager (seperti IDM) di peramban Anda. Anda tetap dapat membuka atau mengunduh dokumen secara langsung:
+                {t(
+                  'certificate_modal.error_desc',
+                  'The file request might be blocked by a browser download manager extension (such as IDM). You can open or download the document directly:'
+                )}
               </p>
               <div className="flex items-center gap-3">
                 <a
@@ -249,14 +251,14 @@ export default function CertificateModal({
                   rel="noopener noreferrer"
                   className="cert-modal-action-btn"
                 >
-                  Buka di Tab Baru
+                  {t('certificate_modal.open_in_tab', 'Open in Tab')}
                 </a>
                 <a
                   href={pdfUrl}
                   download
                   className="cert-modal-action-btn bg-[var(--color-accent)] text-white border-[var(--color-accent)]"
                 >
-                  Unduh Berkas PDF
+                  {t('certificate_modal.download', 'Download')}
                 </a>
               </div>
             </div>
@@ -264,7 +266,7 @@ export default function CertificateModal({
             <div className="w-full h-full flex flex-col">
               <iframe
                 src={`${blobUrl}#toolbar=1&navpanes=0`}
-                title={`Pratinjau PDF Sertifikat: ${title}`}
+                title={`${title}`}
                 className="cert-modal-iframe"
               />
 
@@ -277,7 +279,12 @@ export default function CertificateModal({
                       <line x1="12" y1="16" x2="12" y2="12" />
                       <line x1="12" y1="8" x2="12.01" y2="8" />
                     </svg>
-                    <span>Pratinjau resmi dokumen PDF. Gunakan tombol aksi di atas jika ingin membuka di tab baru atau mengunduh berkas.</span>
+                    <span>
+                      {t(
+                        'certificate_modal.footer_note',
+                        'Official verified PDF document preview. Use the action buttons above to open in a new tab or download the file.'
+                      )}
+                    </span>
                   </span>
                   <span className="flex items-center gap-3">
                     <a
@@ -286,7 +293,7 @@ export default function CertificateModal({
                       rel="noopener noreferrer"
                       className="text-[var(--color-accent)] font-medium hover:underline text-xs"
                     >
-                      Buka di Tab Baru &rarr;
+                      {t('certificate_modal.open_in_tab', 'Open in Tab')} &rarr;
                     </a>
                   </span>
                 </p>
@@ -302,10 +309,13 @@ export default function CertificateModal({
                 </svg>
               </div>
               <h4 className="text-lg font-bold text-[var(--text-primary)] mb-2">
-                File Sertifikat Belum Diunggah
+                {t('certificate_modal.empty_title', 'Certificate File Not Uploaded')}
               </h4>
               <p className="text-sm text-[var(--text-secondary)] max-w-md text-center">
-                Dokumen sertifikat ini belum diunggah ke direktori <code className="px-1.5 py-0.5 rounded bg-[var(--bg-secondary)] text-xs font-mono">public/certificates/</code>.
+                {t(
+                  'certificate_modal.empty_desc',
+                  'This certificate document has not been uploaded to the public/certificates/ directory yet.'
+                )}
               </p>
             </div>
           )}

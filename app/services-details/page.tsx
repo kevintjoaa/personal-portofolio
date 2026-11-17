@@ -5,33 +5,62 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { faqs, services } from '@/data/portfolioData';
+import { getLocalizedFaqs, getLocalizedServices } from '@/data/portfolioData';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function ServicesDetailsPage() {
+  const { language, t } = useLanguage();
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
 
-  const processSteps = [
-    {
-      num: '01',
-      title: 'Needs Assessment & Planning',
-      desc: 'Analyzing operational requirements, organizational goals, and technical specifications to build a clear roadmap.',
-    },
-    {
-      num: '02',
-      title: 'Architecture & Workflow Design',
-      desc: 'Designing structured workflows, database schemas, UI components, or recruitment pipelines tailored to project needs.',
-    },
-    {
-      num: '03',
-      title: 'Implementation & Execution',
-      desc: 'Developing high-quality full-stack web applications, conducting candidate screening and onboarding, or producing creative print designs.',
-    },
-    {
-      num: '04',
-      title: 'Testing, Review & Optimization',
-      desc: 'Performing rigorous testing, performance debugging, quality assurance, and operational evaluation to ensure standards are met.',
-    },
-  ];
+  const services = getLocalizedServices(language);
+  const faqs = getLocalizedFaqs(language);
+
+  const processSteps =
+    language === 'id'
+      ? [
+          {
+            num: '01',
+            title: 'Analisis Kebutuhan & Perencanaan',
+            desc: 'Menganalisis kebutuhan operasional, target organisasi, dan spesifikasi teknis untuk menyusun peta jalan yang terarah.',
+          },
+          {
+            num: '02',
+            title: 'Desain Arsitektur & Alur Kerja',
+            desc: 'Merancang alur kerja terstruktur, skema database, komponen antarmuka (UI), atau alur rekrutmen sesuai kebutuhan proyek.',
+          },
+          {
+            num: '03',
+            title: 'Implementasi & Eksekusi',
+            desc: 'Membangun aplikasi web full stack berkualitas, menjalankan penapisan dan orientasi talenta, atau memproduksi materi desain visual.',
+          },
+          {
+            num: '04',
+            title: 'Pengujian, Evaluasi & Optimasi',
+            desc: 'Melakukan pengujian menyeluruh, debugging performa, penjaminan mutu, dan evaluasi operasional guna memastikan standar terpenuhi.',
+          },
+        ]
+      : [
+          {
+            num: '01',
+            title: 'Needs Assessment & Planning',
+            desc: 'Analyzing operational requirements, organizational goals, and technical specifications to build a clear roadmap.',
+          },
+          {
+            num: '02',
+            title: 'Architecture & Workflow Design',
+            desc: 'Designing structured workflows, database schemas, UI components, or recruitment pipelines tailored to project needs.',
+          },
+          {
+            num: '03',
+            title: 'Implementation & Execution',
+            desc: 'Developing high-quality full-stack web applications, conducting candidate screening and onboarding, or producing creative print designs.',
+          },
+          {
+            num: '04',
+            title: 'Testing, Review & Optimization',
+            desc: 'Performing rigorous testing, performance debugging, quality assurance, and operational evaluation to ensure standards are met.',
+          },
+        ];
 
   return (
     <div>
@@ -40,20 +69,24 @@ export default function ServicesDetailsPage() {
       {/* Page Header */}
       <div className="page-header">
         <div className="container-custom">
-          <span className="section-label">COMPETENCIES</span>
+          <span className="section-label">
+            {t('services.competencies_label', 'COMPETENCIES')}
+          </span>
           <h1 className="section-title">
-            HR &amp; IT Professional Competencies
+            {t('services.competencies_title', 'HR & IT Professional Competencies')}
           </h1>
           <div className="breadcrumbs">
             <Link href="/" className="footer-link">
-              Home
+              {t('nav.home', 'Home')}
             </Link>
             <span className="breadcrumbs-sep">/</span>
             <Link href="/service" className="footer-link">
-              Services
+              {t('nav.services', 'Services')}
             </Link>
             <span className="breadcrumbs-sep">/</span>
-            <span className="breadcrumbs-current">Competency Details</span>
+            <span className="breadcrumbs-current">
+              {language === 'id' ? 'Detail Kompetensi' : 'Competency Details'}
+            </span>
           </div>
         </div>
       </div>
@@ -73,24 +106,36 @@ export default function ServicesDetailsPage() {
           </div>
 
           <div className="service-details-panel">
-            <span className="section-label">OVERVIEW</span>
+            <span className="section-label">
+              {language === 'id' ? 'RINGKASAN' : 'OVERVIEW'}
+            </span>
             <h2 className="section-title">
-              Integrating Human Resources, Web Engineering &amp; Creative Media
+              {language === 'id'
+                ? 'Integrasi Human Resources, Web Engineering & Media Kreatif'
+                : 'Integrating Human Resources, Web Engineering & Creative Media'}
             </h2>
 
             <p className="service-details-lead">
-              A multidisciplinary skill set uniting software engineering, operational recruitment, and visual communication. Transforming technical complexities into intuitive, scalable solutions while driving organizational talent growth.
+              {language === 'id'
+                ? 'Keahlian multidisiplin yang memadukan rekayasa perangkat lunak, rekrutmen operasional, dan komunikasi visual. Mentransformasikan kompleksitas teknis menjadi solusi terukur seraya mendorong pertumbuhan talenta organisasi.'
+                : 'A multidisciplinary skill set uniting software engineering, operational recruitment, and visual communication. Transforming technical complexities into intuitive, scalable solutions while driving organizational talent growth.'}
             </p>
 
             <p className="service-details-body">
-              Modern organizations thrive when technology and people operations align seamlessly. With experience developed at PT Industri Kereta Api (Persero), founding LUXO Management, and operating independent commercial ventures, my work bridges technical development with people-centric leadership to achieve measurable impact.
+              {language === 'id'
+                ? 'Organisasi modern berkembang saat teknologi dan pengelolaan sumber daya manusia selaras. Dengan pengalaman di PT Industri Kereta Api (Persero), mendirikan LUXO Management, dan menjalankan usaha komersial independen, karya saya menjembatani keahlian teknis dengan kepemimpinan berorientasi manusia.'
+                : 'Modern organizations thrive when technology and people operations align seamlessly. With experience developed at PT Industri Kereta Api (Persero), founding LUXO Management, and operating independent commercial ventures, my work bridges technical development with people-centric leadership to achieve measurable impact.'}
             </p>
 
             {/* Quick Links to Detailed Photo Documentation */}
             <div className="my-10 p-6 rounded-2xl bg-[var(--bg-primary)] border border-[var(--border-primary)]">
-              <span className="section-label">DETAILED EXPERTISE &amp; PHOTO EVIDENCE</span>
+              <span className="section-label">
+                {language === 'id' ? 'DOKUMENTASI & BUKTI KEAHLIAN' : 'DETAILED EXPERTISE & PHOTO EVIDENCE'}
+              </span>
               <h3 className="text-xl font-bold text-[var(--text-primary)] mb-4">
-                Select a Competency Area to View Full Documentation &amp; Evidence Gallery:
+                {language === 'id'
+                  ? 'Pilih Bidang Kompetensi untuk Melihat Dokumentasi & Galeri Bukti:'
+                  : 'Select a Competency Area to View Full Documentation & Evidence Gallery:'}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {services.map((s) => (
@@ -101,14 +146,14 @@ export default function ServicesDetailsPage() {
                   >
                     <div>
                       <span className="text-xs font-bold text-[var(--color-accent)] uppercase block mb-1">
-                        Area #{s.id}
+                        {language === 'id' ? `Area #${s.id}` : `Area #${s.id}`}
                       </span>
                       <h4 className="font-semibold text-[var(--text-primary)] group-hover:text-[var(--color-accent)] text-sm mb-2">
                         {s.title}
                       </h4>
                     </div>
                     <span className="text-xs font-bold text-[var(--color-accent)] flex items-center gap-1 mt-3">
-                      View Gallery &amp; Photos &rarr;
+                      {language === 'id' ? 'Lihat Galeri & Bukti' : 'View Gallery & Photos'} &rarr;
                     </span>
                   </Link>
                 ))}
@@ -117,9 +162,11 @@ export default function ServicesDetailsPage() {
 
             {/* Process Section */}
             <div className="process-steps-section">
-              <span className="section-label">WORKFLOW</span>
+              <span className="section-label">
+                {language === 'id' ? 'ALUR KERJA' : 'WORKFLOW'}
+              </span>
               <h2 className="section-title" style={{ fontSize: '32px' }}>
-                My Professional Workflow
+                {language === 'id' ? 'Alur Kerja Profesional Saya' : 'My Professional Workflow'}
               </h2>
 
               <div className="process-grid">
@@ -141,9 +188,11 @@ export default function ServicesDetailsPage() {
 
             {/* FAQs */}
             <div style={{ marginTop: '48px', marginBottom: '48px' }}>
-              <span className="section-label">FAQ</span>
+              <span className="section-label">
+                {t('faq_contact.faq_label', 'FAQ')}
+              </span>
               <h2 className="section-title" style={{ fontSize: '32px' }}>
-                Frequently Asked Questions
+                {t('faq_contact.faq_title', 'Frequently Asked Questions')}
               </h2>
 
               <div className="faq-list">
@@ -178,14 +227,18 @@ export default function ServicesDetailsPage() {
             <div className="freelance-banner">
               <div>
                 <h3 className="freelance-banner-title">
-                  Let's Discuss Your Next Opportunity
+                  {language === 'id'
+                    ? 'Mari Diskusikan Peluang Kolaborasi Anda'
+                    : "Let's Discuss Your Next Opportunity"}
                 </h3>
                 <p className="freelance-banner-desc">
-                  Open for professional roles in HR, recruitment, web development, and digital operations.
+                  {language === 'id'
+                    ? 'Terbuka untuk peluang profesional di bidang HR, rekrutmen, pengembangan web, dan operasional digital.'
+                    : 'Open for professional roles in HR, recruitment, web development, and digital operations.'}
                 </p>
               </div>
               <Link href="/contact" className="freelance-banner-btn">
-                Get In Touch
+                {t('common.get_in_touch', 'Get In Touch')}
               </Link>
             </div>
           </div>

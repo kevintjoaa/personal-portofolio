@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTheme } from '@/context/ThemeContext';
+import { useLanguage } from '@/context/LanguageContext';
+import LanguageSwitcher from './LanguageSwitcher';
 
 interface NavbarProps {
   dark?: boolean;
@@ -14,6 +16,7 @@ export default function Navbar({ dark }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
   const { isDark, toggleTheme } = useTheme();
+  const { t } = useLanguage();
 
   // If dark prop is explicitly passed, respect it; otherwise use global theme state
   const effectiveDark = dark !== undefined ? dark : isDark;
@@ -32,12 +35,12 @@ export default function Navbar({ dark }: NavbarProps) {
   const themeLabel = effectiveDark ? 'Light' : 'Dark';
 
   const navLinks = [
-    { name: 'Home', href: effectiveDark ? '/home-dark' : '/' },
-    { name: 'Services', href: '/service' },
-    { name: 'Certificates', href: effectiveDark ? '/home-dark#certificates' : '/#certificates' },
-    { name: 'Resume', href: effectiveDark ? '/home-dark#resume' : '/#resume' },
-    { name: 'Portfolio', href: '/projects' },
-    { name: 'Contact', href: '/contact' },
+    { name: t('nav.home', 'Home'), href: effectiveDark ? '/home-dark' : '/' },
+    { name: t('nav.services', 'Services'), href: '/service' },
+    { name: t('nav.certificates', 'Certificates'), href: effectiveDark ? '/home-dark#certificates' : '/#certificates' },
+    { name: t('nav.resume', 'Resume'), href: effectiveDark ? '/home-dark#resume' : '/#resume' },
+    { name: t('nav.portfolio', 'Portfolio'), href: '/projects' },
+    { name: t('nav.contact', 'Contact'), href: '/contact' },
   ];
 
   return (
@@ -54,7 +57,7 @@ export default function Navbar({ dark }: NavbarProps) {
             const isActive = pathname === link.href;
             return (
               <Link
-                key={link.name}
+                key={link.href}
                 href={link.href}
                 className={`nav-link ${isActive ? 'nav-link--active' : ''}`}
               >
@@ -66,6 +69,9 @@ export default function Navbar({ dark }: NavbarProps) {
 
         {/* Right side actions */}
         <div className="navbar-actions">
+          {/* Language Switcher */}
+          <LanguageSwitcher />
+
           {/* Theme toggle button */}
           <button
             type="button"
@@ -87,14 +93,14 @@ export default function Navbar({ dark }: NavbarProps) {
 
           {/* Let's Talk button */}
           <Link href="/contact" className="navbar-cta-btn">
-            Let's Talk
+            {t('nav.lets_talk', "Let's Talk")}
           </Link>
 
           {/* Mobile hamburger button */}
           <button
             className="hamburger-btn"
             onClick={toggleMenu}
-            aria-label="Toggle menu"
+            aria-label={t('common.toggle_menu', 'Toggle menu')}
           >
             <span className={`hamburger-line ${menuOpen ? 'hamburger-line--top-open' : ''}`} />
             <span className={`hamburger-line ${menuOpen ? 'hamburger-line--mid-open' : ''}`} />
@@ -108,7 +114,7 @@ export default function Navbar({ dark }: NavbarProps) {
         <div className="mobile-drawer">
           <ul className="mobile-nav-list">
             {navLinks.map((link) => (
-              <li key={link.name}>
+              <li key={link.href}>
                 <Link
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
@@ -124,8 +130,12 @@ export default function Navbar({ dark }: NavbarProps) {
                 onClick={() => setMenuOpen(false)}
                 className="btn-dark w-full h-12"
               >
-                Let's Talk
+                {t('nav.lets_talk', "Let's Talk")}
               </Link>
+            </li>
+            <li className="pt-3 border-t border-[var(--border-primary)] flex items-center justify-between">
+              <span className="text-sm font-semibold text-[var(--text-secondary)]">Language</span>
+              <LanguageSwitcher />
             </li>
           </ul>
         </div>

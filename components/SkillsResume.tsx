@@ -1,16 +1,33 @@
-import { experiences, education, organizations } from '@/data/portfolioData';
+'use client';
+
+import {
+  getLocalizedExperiences,
+  getLocalizedEducation,
+  getLocalizedOrganizations,
+} from '@/data/portfolioData';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface SkillsResumeProps {
   dark?: boolean;
 }
 
 export default function SkillsResume({ dark = false }: SkillsResumeProps) {
+  const { language, t } = useLanguage();
+
+  const experiences = getLocalizedExperiences(language);
+  const education = getLocalizedEducation(language);
+  const organizations = getLocalizedOrganizations(language);
+
   return (
     <section id="resume" className="skills-resume-section section-padding">
       <div className="container-custom">
         <div className="text-center max-w-[650px] mx-auto mb-12 sm:mb-16">
-          <span className="section-label">CURRICULUM VITAE</span>
-          <h2 className="section-title">Career, Education &amp; Leadership</h2>
+          <span className="section-label">
+            {t('resume.label', 'CURRICULUM VITAE')}
+          </span>
+          <h2 className="section-title">
+            {t('resume.title', 'Career, Education & Leadership')}
+          </h2>
         </div>
 
         <div className="skills-resume-grid">
@@ -25,11 +42,14 @@ export default function SkillsResume({ dark = false }: SkillsResumeProps) {
                   </svg>
                 </div>
                 <h3 className="skills-col-title" style={{ marginBottom: 0 }}>
-                  Work Experience
+                  {t('resume.work_title', 'Work Experience')}
                 </h3>
               </div>
               <p className="skills-col-desc">
-                Hands-on professional milestones across software development, recruitment, and business management.
+                {t(
+                  'resume.work_desc',
+                  'Hands-on professional milestones across software development, recruitment, and business management.'
+                )}
               </p>
 
               <div className="timeline">
@@ -45,11 +65,13 @@ export default function SkillsResume({ dark = false }: SkillsResumeProps) {
                     <span className="timeline-institution">
                       {exp.company} — {exp.location}
                     </span>
-                    <ul className="timeline-desc list-disc list-inside space-y-1">
-                      {exp.description.map((point, pIdx) => (
-                        <li key={pIdx}>{point}</li>
-                      ))}
-                    </ul>
+                    {exp.description && exp.description.length > 0 && (
+                      <ul className="timeline-desc list-disc list-inside space-y-1">
+                        {exp.description.map((point, pIdx) => (
+                          <li key={pIdx}>{point}</li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 ))}
               </div>
@@ -67,11 +89,14 @@ export default function SkillsResume({ dark = false }: SkillsResumeProps) {
                   </svg>
                 </div>
                 <h3 className="skills-col-title" style={{ marginBottom: 0 }}>
-                  Education
+                  {t('resume.edu_title', 'Education')}
                 </h3>
               </div>
               <p className="skills-col-desc">
-                Formal academic foundation and computer science credentials completed with distinction.
+                {t(
+                  'resume.edu_desc',
+                  'Formal academic foundation and computer science credentials completed with distinction.'
+                )}
               </p>
 
               <div className="timeline">
@@ -90,43 +115,6 @@ export default function SkillsResume({ dark = false }: SkillsResumeProps) {
                     <p className="timeline-desc mb-4">
                       {edu.description}
                     </p>
-
-                    {/* Highlighted Academic Details */}
-                    {/* <div className="p-4 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-primary)] space-y-2">
-                      <div className="flex justify-between items-center text-sm font-semibold">
-                        <span className="text-[var(--text-secondary)]">Academic Standing:</span>
-                        <span className="text-[var(--color-accent)]">GPA 3.84 / 4.00 (SKL)</span>
-                      </div>
-                      <div className="flex justify-between items-center text-sm font-semibold">
-                        <span className="text-[var(--text-secondary)]">Status:</span>
-                        <span className="text-[var(--text-primary)]">Graduated</span>
-                      </div>
-                      <div className="pt-2 border-t border-[var(--border-primary)]">
-                        <span className="text-xs uppercase tracking-wider font-bold text-[var(--color-accent)] block mb-1.5">
-                          Core Relevant Coursework:
-                        </span>
-                        <div className="flex flex-wrap gap-1.5">
-                          {[
-                            'Programming',
-                            'Web Development',
-                            'Full Stack Development',
-                            'Database Management',
-                            'Software Engineering',
-                            'Graphic Design',
-                            'Multimedia',
-                            'Computer Networks',
-                            'Internet of Things',
-                          ].map((course) => (
-                            <span
-                              key={course}
-                              className="text-xs px-2 py-0.5 rounded-md bg-[var(--color-accent-bg)] text-[var(--text-primary)]"
-                            >
-                              {course}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div> */}
                   </div>
                 ))}
               </div>
@@ -146,11 +134,14 @@ export default function SkillsResume({ dark = false }: SkillsResumeProps) {
                   </svg>
                 </div>
                 <h3 className="skills-col-title" style={{ marginBottom: 0 }}>
-                  Organization &amp; Leadership
+                  {t('resume.org_title', 'Organization & Leadership')}
                 </h3>
               </div>
               <p className="skills-col-desc">
-                Extracurricular leadership roles directing student bodies, executive committees, and community initiatives.
+                {t(
+                  'resume.org_desc',
+                  'Extracurricular leadership roles directing student bodies, executive committees, and community initiatives.'
+                )}
               </p>
 
               <div className="timeline">

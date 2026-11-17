@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useRef, useEffect, useCallback } from 'react';
-import { certifications, Certification } from '@/data/portfolioData';
+import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
+import { getLocalizedCertifications, Certification } from '@/data/portfolioData';
+import { useLanguage } from '@/context/LanguageContext';
 import CertificateModal from './CertificateModal';
 
 interface PricingProps {
@@ -9,6 +10,7 @@ interface PricingProps {
 }
 
 export default function Pricing({ dark = false }: PricingProps) {
+  const { language, t } = useLanguage();
   const [selectedCert, setSelectedCert] = useState<Certification | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const posRef = useRef<number>(0);
@@ -16,20 +18,19 @@ export default function Pricing({ dark = false }: PricingProps) {
   const animationFrameRef = useRef<number | null>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
+  const certList = useMemo(() => getLocalizedCertifications(language), [language]);
+
   // Quadruple items to ensure seamless infinite looping and ample buffer in both directions
-  const marqueeItems = [
-    ...certifications,
-    ...certifications,
-    ...certifications,
-    ...certifications,
-  ];
+  const marqueeItems = useMemo(
+    () => [...certList, ...certList, ...certList, ...certList],
+    [certList]
+  );
 
   // Initialize and run continuous auto-scroll
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
 
-    // Start in the middle section so manual left scroll is available immediately
     const singleSetWidth = el.scrollWidth / 4;
     el.scrollLeft = singleSetWidth;
     posRef.current = singleSetWidth;
@@ -73,7 +74,7 @@ export default function Pricing({ dark = false }: PricingProps) {
         clearTimeout(timeoutRef.current);
       }
     };
-  }, []);
+  }, [certList]);
 
   // Manual scroll handler for Left and Right buttons
   const handleManualScroll = useCallback((direction: 'left' | 'right') => {
@@ -85,7 +86,6 @@ export default function Pricing({ dark = false }: PricingProps) {
       clearTimeout(timeoutRef.current);
     }
 
-    // Shift by one card width + gap (330px + 24px on mobile, 370px + 24px on desktop)
     const cardStep = el.offsetWidth < 640 ? 354 : 394;
     const target = direction === 'left' ? el.scrollLeft - cardStep : el.scrollLeft + cardStep;
 
@@ -94,14 +94,12 @@ export default function Pricing({ dark = false }: PricingProps) {
       behavior: 'smooth',
     });
 
-    // Pause auto-scroll during and after manual scroll, then resume smoothly
     timeoutRef.current = setTimeout(() => {
       if (scrollRef.current) {
         const currentEl = scrollRef.current;
         const setWidth = currentEl.scrollWidth / 4;
         let currentPos = currentEl.scrollLeft;
 
-        // Normalize if outside safe middle boundary
         if (currentPos >= setWidth * 2.5) {
           currentPos -= setWidth;
           currentEl.scrollLeft = currentPos;
@@ -115,7 +113,6 @@ export default function Pricing({ dark = false }: PricingProps) {
     }, 2200);
   }, []);
 
-  // Modal open and close handlers
   const handleOpenModal = useCallback((cert: Certification) => {
     isInteractingRef.current = true;
     setSelectedCert(cert);
@@ -131,46 +128,51 @@ export default function Pricing({ dark = false }: PricingProps) {
 
   return (
     <section id="certificates" className="pricing-section section-padding relative">
-      {/* Anchor for backward compatibility with #pricing */}
       <span id="pricing" className="absolute -top-24 left-0" aria-hidden="true" />
 
       {/* Centered Section Header */}
       <div className="container-custom">
         <div className="pricing-header">
-          <span className="section-label">CERTIFICATIONS &amp; LICENSES</span>
-          <h2 className="section-title">Professional Certifications</h2>
+          <span className="section-label">
+            {t('certifications.label', 'CERTIFICATIONS & LICENSES')}
+          </span>
+          <h2 className="section-title">
+            {t('certifications.title', 'Professional Certifications')}
+          </h2>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-3">
-            Officially verified credentials across computer networking, IT literacy, graphic design, and language proficiency.
+            {t(
+              'certifications.desc',
+              'Officially verified credentials across computer networking, IT literacy, graphic design, and language proficiency.'
+            )}
           </p>
         </div>
       </div>
 
       {/* Slider Wrapper with Vertically Centered Side Navigation Buttons */}
       <div className="cert-slider-wrapper">
-        {/* Soft edge gradient fades */}
         <div className="cert-gradient-left" aria-hidden="true" />
         <div className="cert-gradient-right" aria-hidden="true" />
 
-        {/* Left Side Button (Vertically Centered at Left Edge) */}
+        {/* Left Side Button */}
         <button
           type="button"
           onClick={() => handleManualScroll('left')}
           className="cert-side-btn cert-side-btn--left"
-          aria-label="Previous certificate"
-          title="Geser ke kiri"
+          aria-label={t('certifications.prev_btn', 'Previous certificate')}
+          title={t('certifications.prev_title', 'Scroll to left')}
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <path d="M15 18l-6-6 6-6" />
           </svg>
         </button>
 
-        {/* Right Side Button (Vertically Centered at Right Edge) */}
+        {/* Right Side Button */}
         <button
           type="button"
           onClick={() => handleManualScroll('right')}
           className="cert-side-btn cert-side-btn--right"
-          aria-label="Next certificate"
-          title="Geser ke kanan"
+          aria-label={t('certifications.next_btn', 'Next certificate')}
+          title={t('certifications.next_title', 'Scroll to right')}
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <path d="M9 18l6-6-6-6" />
@@ -224,10 +226,10 @@ export default function Pricing({ dark = false }: PricingProps) {
                 className="cert-scroll-card group"
               >
                 <div>
-                  {/* Header: Category Badge & Date */}
+                  {/* Category Badge & Date */}
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[var(--color-accent-bg)] text-[var(--color-accent)]">
-                      {cert.category || 'Certification'}
+                      {cert.category || t('certificate_modal.category', 'Certification')}
                     </span>
                     <span className="text-xs font-semibold text-[var(--text-muted)]">
                       {cert.date}
@@ -257,7 +259,6 @@ export default function Pricing({ dark = false }: PricingProps) {
                     <span>{cert.issuer}</span>
                   </div>
 
-                  {/* Credential Code */}
                   {cert.credentialId && (
                     <div className="text-xs font-mono px-2.5 py-1 rounded bg-[var(--bg-secondary)] text-[var(--text-muted)] w-fit mb-2">
                       ID: {cert.credentialId}
@@ -272,9 +273,9 @@ export default function Pricing({ dark = false }: PricingProps) {
                     onClick={() => handleOpenModal(cert)}
                     disabled={!cert.fileUrl}
                     className="cert-btn btn-dark"
-                    title={cert.fileUrl ? `Lihat pratinjau sertifikat: ${cert.name}` : 'File sertifikat belum diunggah'}
+                    title={cert.fileUrl ? `${t('certifications.view_btn', 'View Certificate')}: ${cert.name}` : t('certificate_modal.empty_title', 'Certificate File Not Uploaded')}
                   >
-                    <span>View Certificate</span>
+                    <span>{t('certifications.view_btn', 'View Certificate')}</span>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                       <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                       <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -291,7 +292,12 @@ export default function Pricing({ dark = false }: PricingProps) {
         <div className="text-center mt-6">
           <p className="text-xs text-[var(--text-muted)] flex items-center justify-center gap-2">
             <span>💡</span>
-            <span>Gunakan tombol panah di sisi kiri/kanan atau geser secara manual. Klik &quot;View Certificate&quot; untuk melihat dokumen PDF resmi langsung di halaman ini.</span>
+            <span>
+              {t(
+                'certifications.tip',
+                'Use arrow buttons on the left/right or scroll manually. Click "View Certificate" to inspect the official PDF document directly on this page.'
+              )}
+            </span>
           </p>
         </div>
       </div>

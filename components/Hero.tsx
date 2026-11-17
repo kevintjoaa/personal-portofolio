@@ -3,27 +3,29 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface HeroProps {
   dark?: boolean;
 }
 
-const roles = [
-  'HR & IT Professional',
-  'Full Stack Web Developer',
-  'Talent Acquisition Specialist',
-  'Graphic Designer',
-];
-
 export default function Hero({ dark = false }: HeroProps) {
   const [roleIndex, setRoleIndex] = useState(0);
+  const { t, tArray } = useLanguage();
+
+  const roles = tArray('hero.roles', [
+    'HR & IT Professional',
+    'Full Stack Web Developer',
+    'Talent Acquisition Specialist',
+    'Graphic Designer',
+  ]);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % roles.length);
+      setRoleIndex((prev) => (prev + 1) % (roles.length || 1));
     }, 3000);
     return () => clearInterval(interval);
-  }, []);
+  }, [roles.length]);
 
   return (
     <section className="hero-section">
@@ -31,20 +33,26 @@ export default function Hero({ dark = false }: HeroProps) {
         {/* Left Content */}
         <div className="hero-content">
           <h1 className="hero-title">
-            Hi! I'm <span className="hero-name">Kevin</span>
+            {t('hero.greeting', "Hi! I'm")}{' '}
+            <span className="hero-name">{t('hero.name', 'Kevin')}</span>
           </h1>
 
           <h2 className="hero-role">
-            I am an <span className="hero-role-badge">{roles[roleIndex]}</span>
+            <span className="hero-role-badge">
+              {roles[roleIndex % roles.length] || roles[0]}
+            </span>
           </h2>
 
           <p className="hero-desc">
-            Informatics Engineering graduate from Universitas PGRI Madiun with hands-on experience in Full Stack Web Development at PT Industri Kereta Api (Persero) and recruitment &amp; talent management through LUXO Management. Passionate about combining technology, people management, and digital solutions.
+            {t(
+              'hero.bio',
+              'Informatics Engineering graduate from Universitas PGRI Madiun with hands-on experience in Full Stack Web Development at PT Industri Kereta Api (Persero) and recruitment & talent management through LUXO Management. Passionate about combining technology, people management, and digital solutions.'
+            )}
           </p>
 
           <div className="hero-actions">
             <Link href="/contact" className="btn-dark hero-btn">
-              <span>Hire Me Now</span>
+              <span>{t('hero.cta_hire', 'Hire Me Now')}</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="hero-btn-icon">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
@@ -72,7 +80,7 @@ export default function Hero({ dark = false }: HeroProps) {
           <div className="hero-image-wrap">
             <div className="hero-image-frame">
               <Image
-                src="/assets/foto-profil.jpg"
+                src="/assets/foto-profil-2.jpg"
                 alt="Kevin Setiawan - HR & IT Professional"
                 fill
                 priority
@@ -82,8 +90,8 @@ export default function Hero({ dark = false }: HeroProps) {
             </div>
             {/* Experience Badge */}
             <div className="hero-exp-badge">
-              <span className="hero-exp-num">Kevin Setiawan</span>
-              <span className="hero-exp-text">HR &amp; IT Professional</span>
+              <span className="hero-exp-num">{t('hero.full_name', 'Kevin Setiawan')}</span>
+              <span className="hero-exp-text">{t('hero.title', 'HR & IT Professional')}</span>
             </div>
           </div>
         </div>

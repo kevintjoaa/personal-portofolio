@@ -1,10 +1,16 @@
-import { skillCategories } from '@/data/portfolioData';
+'use client';
+
+import { getLocalizedSkillCategories } from '@/data/portfolioData';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface PartnersProps {
   dark?: boolean;
 }
 
 export default function Partners({ dark = false }: PartnersProps) {
+  const { language, t } = useLanguage();
+  const skillCategories = getLocalizedSkillCategories(language);
+
   const getCategoryIcon = (category: string) => {
     switch (category) {
       case 'Human Resources':
@@ -39,21 +45,34 @@ export default function Partners({ dark = false }: PartnersProps) {
 
   const categorySubtitles: Record<string, string> = {
     'Human Resources':
-      'Talent recruitment, candidate screening, personnel onboarding, and day-to-day team operational management.',
+      language === 'id'
+        ? 'Rekrutmen talenta, penapisan kandidat, orientasi personel, dan manajemen operasional tim harian.'
+        : 'Talent recruitment, candidate screening, personnel onboarding, and day-to-day team operational management.',
     'Information Technology':
-      'Full stack web application development, backend logic, relational database engineering, and computer networking.',
+      language === 'id'
+        ? 'Pengembangan aplikasi web full stack, logika backend, rekayasa basis data relasional, dan jaringan komputer.'
+        : 'Full stack web application development, backend logic, relational database engineering, and computer networking.',
     'Graphic Design & Multimedia':
-      'Visual branding, commercial large-format printing, custom apparel design, and digital multimedia production.',
+      language === 'id'
+        ? 'Branding visual, percetakan komersial format besar, desain busana kustom, dan produksi multimedia digital.'
+        : 'Visual branding, commercial large-format printing, custom apparel design, and digital multimedia production.',
   };
 
   return (
     <section id="skills" className="partners-section section-padding">
       <div className="container-custom">
         <div className="partners-header">
-          <span className="section-label">PROFESSIONAL SKILLS</span>
-          <h2 className="section-title">Core Competencies &amp; Technical Stack</h2>
+          <span className="section-label">
+            {t('skills.label', 'PROFESSIONAL SKILLS')}
+          </span>
+          <h2 className="section-title">
+            {t('skills.title', 'Core Competencies & Technical Stack')}
+          </h2>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-3">
-            Structured into three distinct domains reflecting real academic and hands-on professional execution.
+            {t(
+              'skills.desc',
+              'Structured into three distinct domains reflecting real academic and hands-on professional execution.'
+            )}
           </p>
         </div>
 
@@ -70,7 +89,7 @@ export default function Partners({ dark = false }: PartnersProps) {
                   </div>
                   <div>
                     <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent)] block">
-                      Domain
+                      {t('skills.domain', 'Domain')}
                     </span>
                     <h3 className="text-xl font-bold text-[var(--text-primary)]">
                       {group.category}
@@ -95,12 +114,11 @@ export default function Partners({ dark = false }: PartnersProps) {
               </div>
 
               <div className="mt-8 pt-4 border-t border-[var(--border-primary)] flex items-center justify-between text-xs text-[var(--text-muted)]">
-                <span>{group.skills.length} Key Competencies</span>
+                <span>
+                  {group.skills.length} {t('skills.key_competencies', 'Key Competencies')}
+                </span>
                 <span className="text-[var(--color-accent)] font-semibold flex items-center gap-1">
-                  Verified Skills
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
+                  {t('skills.verified_skills', 'Verified Skills')}
                 </span>
               </div>
             </div>

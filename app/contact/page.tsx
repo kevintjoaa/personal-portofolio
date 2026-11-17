@@ -4,8 +4,10 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function ContactPage() {
+  const { language, t } = useLanguage();
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -21,16 +23,20 @@ export default function ContactPage() {
       {/* Page Header / Breadcrumbs */}
       <div className="page-header">
         <div className="container-custom">
-          <span className="section-label">GET IN TOUCH</span>
+          <span className="section-label">
+            {t('faq_contact.get_in_touch', 'GET IN TOUCH')}
+          </span>
           <h1 className="section-title">
-            Contact Us
+            {t('faq_contact.contact_us', 'Contact Us')}
           </h1>
           <div className="breadcrumbs">
             <Link href="/" className="footer-link">
-              Home
+              {t('nav.home', 'Home')}
             </Link>
             <span className="breadcrumbs-sep">/</span>
-            <span className="breadcrumbs-current">Contact</span>
+            <span className="breadcrumbs-current">
+              {t('nav.contact', 'Contact')}
+            </span>
           </div>
         </div>
       </div>
@@ -41,10 +47,17 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
             {/* Info Column */}
             <div className="lg:col-span-5">
-              <span className="section-label">CONTACT INFO</span>
-              <h2 className="section-title">Let's Work Together!</h2>
+              <span className="section-label">
+                {t('faq_contact.contact_info', 'CONTACT INFO')}
+              </span>
+              <h2 className="section-title">
+                {t('faq_contact.contact_title', "Let's Work Together!")}
+              </h2>
               <p className="about-desc mb-10">
-                Feel free to reach out for professional opportunities in Human Resources, Full Stack Web Development, and Graphic Design. I will get back to you as soon as possible.
+                {t(
+                  'faq_contact.contact_page_desc',
+                  'Feel free to reach out for professional opportunities in Human Resources, Full Stack Web Development, and Graphic Design. I will get back to you as soon as possible.'
+                )}
               </p>
 
               <div className="contact-cards-list">
@@ -57,10 +70,12 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h4 className="contact-card-label">
-                      Location
+                      {t('faq_contact.location', 'Location')}
                     </h4>
                     <p className="contact-card-value">
-                      Madiun, East Java, Indonesia
+                      {language === 'id'
+                        ? 'Madiun, Jawa Timur, Indonesia'
+                        : 'Madiun, East Java, Indonesia'}
                     </p>
                   </div>
                 </div>
@@ -73,7 +88,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h4 className="contact-card-label">
-                      Phone
+                      {t('faq_contact.phone', 'Phone')}
                     </h4>
                     <p className="contact-card-value">
                       +62 812-3430-0812
@@ -90,7 +105,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h4 className="contact-card-label">
-                      Email
+                      {t('faq_contact.email', 'Email')}
                     </h4>
                     <p className="contact-card-value">
                       kevinsetiawan124@gmail.com
@@ -107,7 +122,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h4 className="contact-card-label">
-                      LinkedIn
+                      {t('faq_contact.linkedin', 'LinkedIn')}
                     </h4>
                     <a
                       href="https://www.linkedin.com/in/kevin-tjoa-setiawan"
@@ -125,15 +140,18 @@ export default function ContactPage() {
             {/* Form Column */}
             <div className="lg:col-span-7 contact-form-panel">
               <div className="watermark-heading">
-                CONTACT ME
+                {t('faq_contact.contact_label', 'CONTACT ME')}
               </div>
               <h3 className="contact-form-title">
-                Send A Message
+                {t('faq_contact.send_message', 'Send A Message')}
               </h3>
 
               {submitted ? (
                 <div className="form-success-alert">
-                  Thank you! Your message has been sent successfully.
+                  {t(
+                    'faq_contact.success_alert',
+                    'Thank you! Your message has been sent successfully.'
+                  )}
                 </div>
               ) : (
                 <form onSubmit={handleSubmit}>
@@ -141,7 +159,7 @@ export default function ContactPage() {
                     <input
                       type="text"
                       required
-                      placeholder="Your Name *"
+                      placeholder={t('faq_contact.name_placeholder', 'Your Name *')}
                       className="form-input"
                     />
                   </div>
@@ -150,14 +168,14 @@ export default function ContactPage() {
                       <input
                         type="email"
                         required
-                        placeholder="Your Email *"
+                        placeholder={t('faq_contact.email_placeholder', 'Your Email *')}
                         className="form-input"
                       />
                     </div>
                     <div>
                       <input
                         type="tel"
-                        placeholder="Phone Number"
+                        placeholder={t('faq_contact.phone_placeholder', 'Phone Number')}
                         className="form-input"
                       />
                     </div>
@@ -165,7 +183,7 @@ export default function ContactPage() {
                   <div className="form-group">
                     <input
                       type="text"
-                      placeholder="Subject"
+                      placeholder={t('faq_contact.subject_placeholder', 'Subject')}
                       className="form-input"
                     />
                   </div>
@@ -173,12 +191,12 @@ export default function ContactPage() {
                     <textarea
                       required
                       rows={5}
-                      placeholder="Your Message *"
+                      placeholder={t('faq_contact.message_placeholder', 'Your Message *')}
                       className="form-textarea"
                     ></textarea>
                   </div>
                   <button type="submit" className="btn-dark" style={{ marginTop: '8px' }}>
-                    Send Message
+                    {t('faq_contact.send_message', 'Send Message')}
                   </button>
                 </form>
               )}
