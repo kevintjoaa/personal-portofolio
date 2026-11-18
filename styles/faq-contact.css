@@ -3,7 +3,7 @@
    ========================================================================== */
 
 .faq-contact-section {
-  background-color: var(--bg-primary);
+  background-color: var(--bg-card);
   transition: background-color 0.3s ease;
 }
 
@@ -12,7 +12,7 @@
   margin: 0 auto;
   padding: 36px 24px;
   border-radius: var(--radius-card, 32px);
-  background-color: var(--bg-card);
+  background-color: var(--bg-primary);
   box-shadow: var(--shadow-card);
   border: 1px solid var(--border-primary);
   transition: all 0.3s ease;
@@ -75,8 +75,8 @@
   gap: 16px;
   padding: 16px 20px;
   border-radius: var(--radius-card, 16px);
-  background-color: var(--bg-input);
-  border: 1px solid var(--border-secondary);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-primary);
   text-decoration: none;
   transition: all 0.25s ease;
   cursor: pointer;
@@ -189,8 +189,8 @@
   gap: 10px;
   padding: 8px 16px;
   border-radius: 9999px;
-  background-color: var(--bg-input);
-  border: 1px solid var(--border-secondary);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-primary);
   width: fit-content;
 }
 
