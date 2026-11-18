@@ -15,7 +15,6 @@ export default function Hero({ dark = false }: HeroProps) {
   const roles = tArray('hero.roles', [
     'HR & IT Professional',
     'Full Stack Web Developer',
-    'Talent Acquisition Specialist',
     'Graphic Designer',
   ]);
 

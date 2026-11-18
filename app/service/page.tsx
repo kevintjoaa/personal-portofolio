@@ -35,7 +35,7 @@ export default function ServicePage() {
 
       <Services />
 
-      <div className="container-custom pb-24">
+      {/* <div className="container-custom pb-24">
         <div className="freelance-banner">
           <div>
             <h3 className="freelance-banner-title">
@@ -52,7 +52,7 @@ export default function ServicePage() {
             {t('services.banner_btn', 'Hire Me Now')}
           </Link>
         </div>
-      </div>
+      </div> */}
 
       <Footer />
     </div>

@@ -471,7 +471,7 @@ export default function ServiceDetailsContent({ id }: ServiceDetailsContentProps
             </div>
 
             {/* CTA Banner */}
-            <div className="freelance-banner">
+            {/* <div className="freelance-banner">
               <div>
                 <h3 className="freelance-banner-title">
                   {language === 'id'
@@ -487,7 +487,7 @@ export default function ServiceDetailsContent({ id }: ServiceDetailsContentProps
               <Link href="/contact" className="freelance-banner-btn">
                 {t('common.contact_me', 'Contact Kevin')}
               </Link>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

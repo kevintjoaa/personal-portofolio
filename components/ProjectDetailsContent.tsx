@@ -162,7 +162,7 @@ export default function ProjectDetailsContent({ id }: ProjectDetailsContentProps
             )}
 
             {/* CTA Banner */}
-            <div className="freelance-banner">
+            {/* <div className="freelance-banner">
               <div>
                 <h3 className="freelance-banner-title">
                   {t('portfolio.cta_title', 'Interested in Working Together?')}
@@ -177,7 +177,7 @@ export default function ProjectDetailsContent({ id }: ProjectDetailsContentProps
               <Link href="/contact" className="freelance-banner-btn">
                 {t('portfolio.cta_btn', 'Contact Me')}
               </Link>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

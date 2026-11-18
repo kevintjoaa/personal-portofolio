@@ -16,49 +16,49 @@ export default function ServicesDetailsPage() {
   const processSteps =
     language === 'id'
       ? [
-          {
-            num: '01',
-            title: 'Analisis Kebutuhan & Perencanaan',
-            desc: 'Menganalisis kebutuhan operasional, target organisasi, dan spesifikasi teknis untuk menyusun peta jalan yang terarah.',
-          },
-          {
-            num: '02',
-            title: 'Desain Arsitektur & Alur Kerja',
-            desc: 'Merancang alur kerja terstruktur, skema database, komponen antarmuka (UI), atau alur rekrutmen sesuai kebutuhan proyek.',
-          },
-          {
-            num: '03',
-            title: 'Implementasi & Eksekusi',
-            desc: 'Membangun aplikasi web full stack berkualitas, menjalankan penapisan dan orientasi talenta, atau memproduksi materi desain visual.',
-          },
-          {
-            num: '04',
-            title: 'Pengujian, Evaluasi & Optimasi',
-            desc: 'Melakukan pengujian menyeluruh, debugging performa, penjaminan mutu, dan evaluasi operasional guna memastikan standar terpenuhi.',
-          },
-        ]
+        {
+          num: '01',
+          title: 'Analisis Kebutuhan & Perencanaan',
+          desc: 'Menganalisis kebutuhan operasional, target organisasi, dan spesifikasi teknis untuk menyusun peta jalan yang terarah.',
+        },
+        {
+          num: '02',
+          title: 'Desain Arsitektur & Alur Kerja',
+          desc: 'Merancang alur kerja terstruktur, skema database, komponen antarmuka (UI), atau alur rekrutmen sesuai kebutuhan proyek.',
+        },
+        {
+          num: '03',
+          title: 'Implementasi & Eksekusi',
+          desc: 'Membangun aplikasi web full stack berkualitas, menjalankan penapisan dan orientasi talenta, atau memproduksi materi desain visual.',
+        },
+        {
+          num: '04',
+          title: 'Pengujian, Evaluasi & Optimasi',
+          desc: 'Melakukan pengujian menyeluruh, debugging performa, penjaminan mutu, dan evaluasi operasional guna memastikan standar terpenuhi.',
+        },
+      ]
       : [
-          {
-            num: '01',
-            title: 'Needs Assessment & Planning',
-            desc: 'Analyzing operational requirements, organizational goals, and technical specifications to build a clear roadmap.',
-          },
-          {
-            num: '02',
-            title: 'Architecture & Workflow Design',
-            desc: 'Designing structured workflows, database schemas, UI components, or recruitment pipelines tailored to project needs.',
-          },
-          {
-            num: '03',
-            title: 'Implementation & Execution',
-            desc: 'Developing high-quality full-stack web applications, conducting candidate screening and onboarding, or producing creative print designs.',
-          },
-          {
-            num: '04',
-            title: 'Testing, Review & Optimization',
-            desc: 'Performing rigorous testing, performance debugging, quality assurance, and operational evaluation to ensure standards are met.',
-          },
-        ];
+        {
+          num: '01',
+          title: 'Needs Assessment & Planning',
+          desc: 'Analyzing operational requirements, organizational goals, and technical specifications to build a clear roadmap.',
+        },
+        {
+          num: '02',
+          title: 'Architecture & Workflow Design',
+          desc: 'Designing structured workflows, database schemas, UI components, or recruitment pipelines tailored to project needs.',
+        },
+        {
+          num: '03',
+          title: 'Implementation & Execution',
+          desc: 'Developing high-quality full-stack web applications, conducting candidate screening and onboarding, or producing creative print designs.',
+        },
+        {
+          num: '04',
+          title: 'Testing, Review & Optimization',
+          desc: 'Performing rigorous testing, performance debugging, quality assurance, and operational evaluation to ensure standards are met.',
+        },
+      ];
 
   return (
     <div>
