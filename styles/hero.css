@@ -82,6 +82,26 @@
   }
 }
 
+.hero-role-prefix {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 20px;
+  display: inline-block;
+  user-select: none;
+}
+
+@media (min-width: 640px) {
+  .hero-role-prefix {
+    font-size: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-role-prefix {
+    font-size: 28px;
+  }
+}
+
 .hero-role-badge {
   background-color: var(--color-accent-bg);
   color: var(--color-accent);
@@ -89,17 +109,40 @@
   border-radius: 9999px;
   font-size: 20px;
   font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
 }
 
 @media (min-width: 640px) {
   .hero-role-badge {
     font-size: 24px;
+    min-height: 46px;
   }
 }
 
 @media (min-width: 1024px) {
   .hero-role-badge {
     font-size: 28px;
+    min-height: 50px;
+  }
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  margin-left: 3px;
+  font-weight: 400;
+  color: var(--color-accent);
+  animation: typewriterBlink 0.85s infinite;
+  user-select: none;
+}
+
+@keyframes typewriterBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
   }
 }
 

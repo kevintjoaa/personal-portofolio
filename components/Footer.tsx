@@ -134,7 +134,7 @@ export default function Footer({ dark = false }: FooterProps) {
 
         <div className="footer-bottom">
           <p>
-            &copy; {new Date().getFullYear()} Antux. {t('common.all_rights_reserved', 'All rights reserved.')}
+            &copy; {new Date().getFullYear()} Kevin Tjoa. {t('common.all_rights_reserved', 'All rights reserved.')}
           </p>
         </div>
       </div>

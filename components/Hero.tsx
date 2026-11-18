@@ -10,8 +10,7 @@ interface HeroProps {
 }
 
 export default function Hero({ dark = false }: HeroProps) {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const { t, tArray } = useLanguage();
+  const { language, t, tArray } = useLanguage();
 
   const roles = tArray('hero.roles', [
     'HR & IT Professional',
@@ -20,12 +19,56 @@ export default function Hero({ dark = false }: HeroProps) {
     'Graphic Designer',
   ]);
 
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [subIndex, setSubIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
   useEffect(() => {
-    const interval = setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % (roles.length || 1));
-    }, 3000);
-    return () => clearInterval(interval);
-  }, [roles.length]);
+    setIsMounted(true);
+  }, []);
+
+  // Reset typewriter when language or roles change
+  useEffect(() => {
+    setRoleIndex(0);
+    setSubIndex(0);
+    setIsDeleting(false);
+  }, [language, roles.length]);
+
+  useEffect(() => {
+    if (!isMounted || roles.length === 0) return;
+
+    const currentRole = roles[roleIndex % roles.length] || '';
+
+    // Typing speed: 90ms forward, 45ms backspace
+    const speed = isDeleting ? 45 : 90;
+
+    if (!isDeleting && subIndex === currentRole.length) {
+      // Pause when full role is typed before starting deletion
+      const pauseTimer = setTimeout(() => {
+        setIsDeleting(true);
+      }, 2000);
+      return () => clearTimeout(pauseTimer);
+    }
+
+    if (isDeleting && subIndex === 0) {
+      // Pause briefly after deleting before switching to next role
+      const nextWordTimer = setTimeout(() => {
+        setIsDeleting(false);
+        setRoleIndex((prev) => (prev + 1) % roles.length);
+      }, 350);
+      return () => clearTimeout(nextWordTimer);
+    }
+
+    const timer = setTimeout(() => {
+      setSubIndex((prev) => prev + (isDeleting ? -1 : 1));
+    }, speed);
+
+    return () => clearTimeout(timer);
+  }, [subIndex, isDeleting, roleIndex, roles, isMounted]);
+
+  const currentRole = roles[roleIndex % roles.length] || roles[0] || '';
+  const displayedRole = isMounted ? currentRole.substring(0, subIndex) : currentRole;
 
   return (
     <section className="hero-section">
@@ -38,8 +81,10 @@ export default function Hero({ dark = false }: HeroProps) {
           </h1>
 
           <h2 className="hero-role">
+            <span className="hero-role-prefix">{t('hero.im_a', "I'm a")}</span>
             <span className="hero-role-badge">
-              {roles[roleIndex % roles.length] || roles[0]}
+              <span>{displayedRole}</span>
+              <span className="typewriter-cursor">|</span>
             </span>
           </h2>
 
