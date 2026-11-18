@@ -274,4 +274,33 @@
   }
 }
 
+/* Bachelor's Degree Diploma Button */
+.edu-diploma-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background-color: var(--color-accent-bg);
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: 9999px;
+  padding: 5px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  user-select: none;
+}
+
+.edu-diploma-btn:hover {
+  background-color: var(--color-accent);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.edu-diploma-btn:active {
+  transform: translateY(0);
+}
+
+
 

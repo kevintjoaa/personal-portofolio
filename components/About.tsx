@@ -57,7 +57,7 @@ export default function About({ dark = false }: AboutProps) {
 
           <p className="about-desc">
             {language === 'id'
-              ? 'Saya juga memiliki pengalaman di bidang Human Resources melalui pendirian dan pengelolaan LUXO Management, di mana saya menapis hampir 100 kandidat dan merekrut 15 talenta host. Latar belakang saya juga mencakup kewirausahaan, desain grafis, produksi konten digital, dan kepemimpinan organisasi.'
+              ? 'Saya juga memiliki pengalaman di bidang Human Resources melalui pendirian dan pengelolaan LUXO Management, di mana saya menyeleksi hampir 100 kandidat dan merekrut 15 talenta host. Latar belakang saya juga mencakup kewirausahaan, desain grafis, produksi konten digital, dan kepemimpinan organisasi.'
               : 'I also have experience in Human Resources through founding and managing LUXO Management, where I screened nearly 100 candidates and recruited 15 host talents. My background further spans entrepreneurship, graphic design, digital content production, and organizational leadership.'}
           </p>
 

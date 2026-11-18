@@ -5,8 +5,10 @@ import {
   getLocalizedExperiences,
   getLocalizedEducation,
   getLocalizedOrganizations,
+  Education,
 } from '@/data/portfolioData';
 import { useLanguage } from '@/context/LanguageContext';
+import CertificateModal from './CertificateModal';
 
 interface SkillsResumeProps {
   dark?: boolean;
@@ -15,6 +17,7 @@ interface SkillsResumeProps {
 export default function SkillsResume({ dark = false }: SkillsResumeProps) {
   const { language, t } = useLanguage();
   const [expandedExpIds, setExpandedExpIds] = useState<Record<number, boolean>>({});
+  const [selectedDiploma, setSelectedDiploma] = useState<Education | null>(null);
 
   const toggleExp = (id: number) => {
     setExpandedExpIds((prev) => ({
@@ -158,16 +161,33 @@ export default function SkillsResume({ dark = false }: SkillsResumeProps) {
                     <span className="timeline-institution">
                       {edu.institution}
                     </span>
-                    <p className="timeline-desc mb-4">
+                    <p className="timeline-desc mb-3">
                       {edu.description}
                     </p>
+
+                    {edu.fileUrl && (
+                      <div className="mt-2">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedDiploma(edu)}
+                          className="edu-diploma-btn"
+                          title={language === 'id' ? 'Lihat Ijazah Sarjana' : "View Bachelor's Degree Diploma"}
+                        >
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                            <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                          </svg>
+                          <span>{t('resume.view_diploma', 'Lihat Ijazah')}</span>
+                        </button>
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
             </div>
           </div>
 
-          {/* Card 3: Organization & Leadership */}
+          {/* Card 3: Organization */}
           <div className="skills-col flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-3 mb-2">
@@ -180,7 +200,7 @@ export default function SkillsResume({ dark = false }: SkillsResumeProps) {
                   </svg>
                 </div>
                 <h3 className="skills-col-title" style={{ marginBottom: 0 }}>
-                  {t('resume.org_title', 'Organization & Leadership')}
+                  {t('resume.org_title', 'Organization')}
                 </h3>
               </div>
               <p className="skills-col-desc">
@@ -213,6 +233,19 @@ export default function SkillsResume({ dark = false }: SkillsResumeProps) {
           </div>
         </div>
       </div>
+
+      {/* Bachelor's Degree Diploma Preview Modal */}
+      {selectedDiploma && (
+        <CertificateModal
+          isOpen={Boolean(selectedDiploma)}
+          onClose={() => setSelectedDiploma(null)}
+          title={selectedDiploma.degree}
+          issuer={selectedDiploma.institution}
+          date={selectedDiploma.year}
+          pdfUrl={selectedDiploma.fileUrl}
+          category={language === 'id' ? 'Ijazah Sarjana' : "Bachelor's Degree"}
+        />
+      )}
     </section>
   );
 }

@@ -113,10 +113,11 @@
     "work_desc": "Hands-on professional milestones across software development, recruitment, and business management.",
     "edu_title": "Education",
     "edu_desc": "Formal academic foundation and computer science credentials completed with distinction.",
-    "org_title": "Organization & Leadership",
+    "org_title": "Organization",
     "org_desc": "Extracurricular leadership roles directing student bodies, executive committees, and community initiatives.",
     "show_details": "Show Details",
-    "hide_details": "Hide Details"
+    "hide_details": "Hide Details",
+    "view_diploma": "View Degree / Diploma"
   },
   "skills": {
     "label": "PROFESSIONAL SKILLS",

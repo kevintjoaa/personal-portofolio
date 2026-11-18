@@ -113,10 +113,11 @@
     "work_desc": "Pencapaian profesional nyata dalam pengembangan perangkat lunak, rekrutmen, dan manajemen bisnis.",
     "edu_title": "Pendidikan",
     "edu_desc": "Fondasi akademik formal dan keilmuan informatika yang diselesaikan dengan predikat memuaskan.",
-    "org_title": "Organisasi & Kepemimpinan",
+    "org_title": "Organisasi",
     "org_desc": "Peran kepemimpinan ekstrakurikuler dalam memimpin organisasi mahasiswa, panitia pelaksana, dan inisiatif kemasyarakatan.",
     "show_details": "Lihat Rincian",
-    "hide_details": "Sembunyikan"
+    "hide_details": "Sembunyikan",
+    "view_diploma": "Lihat Ijazah"
   },
   "skills": {
     "label": "KEAHLIAN PROFESIONAL",

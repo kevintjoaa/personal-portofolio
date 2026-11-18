@@ -12,38 +12,45 @@ export default function Partners({ dark = false }: PartnersProps) {
   const skillCategories = getLocalizedSkillCategories(language);
 
   const getCategoryIcon = (category: string) => {
-    switch (category) {
-      case 'Human Resources':
-        return (
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-            <circle cx="9" cy="7" r="4" />
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-          </svg>
-        );
-      case 'Information Technology':
-        return (
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <polyline points="16 18 22 12 16 6" />
-            <polyline points="8 6 2 12 8 18" />
-          </svg>
-        );
-      case 'Graphic Design & Multimedia':
-      default:
-        return (
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <circle cx="13.5" cy="6.5" r=".5" />
-            <circle cx="17.5" cy="10.5" r=".5" />
-            <circle cx="8.5" cy="7.5" r=".5" />
-            <circle cx="6.5" cy="12.5" r=".5" />
-            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
-          </svg>
-        );
+    const lower = category.toLowerCase();
+    if (lower.includes('human') || lower.includes('hr') || lower.includes('talenta') || lower.includes('sumber daya')) {
+      return (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+      );
     }
+    if (lower.includes('tech') || lower.includes('tekno') || lower.includes('web') || lower.includes('it')) {
+      return (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <polyline points="16 18 22 12 16 6" />
+          <polyline points="8 6 2 12 8 18" />
+        </svg>
+      );
+    }
+    return (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <circle cx="13.5" cy="6.5" r=".5" />
+        <circle cx="17.5" cy="10.5" r=".5" />
+        <circle cx="8.5" cy="7.5" r=".5" />
+        <circle cx="6.5" cy="12.5" r=".5" />
+        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+      </svg>
+    );
   };
 
   const categorySubtitles: Record<string, string> = {
+    'Human Resources & Talent Management':
+      language === 'id'
+        ? 'Rekrutmen talenta, penapisan kandidat, orientasi personel, dan manajemen operasional tim harian.'
+        : 'Talent recruitment, candidate screening, personnel onboarding, and day-to-day team operational management.',
+    'Human Resources & Manajemen Talenta':
+      language === 'id'
+        ? 'Rekrutmen talenta, penapisan kandidat, orientasi personel, dan manajemen operasional tim harian.'
+        : 'Talent recruitment, candidate screening, personnel onboarding, and day-to-day team operational management.',
     'Human Resources':
       language === 'id'
         ? 'Rekrutmen talenta, penapisan kandidat, orientasi personel, dan manajemen operasional tim harian.'
@@ -52,7 +59,15 @@ export default function Partners({ dark = false }: PartnersProps) {
       language === 'id'
         ? 'Pengembangan aplikasi web full stack, logika backend, rekayasa basis data relasional, dan jaringan komputer.'
         : 'Full stack web application development, backend logic, relational database engineering, and computer networking.',
+    'Teknologi Informasi':
+      language === 'id'
+        ? 'Pengembangan aplikasi web full stack, logika backend, rekayasa basis data relasional, dan jaringan komputer.'
+        : 'Full stack web application development, backend logic, relational database engineering, and computer networking.',
     'Graphic Design & Multimedia':
+      language === 'id'
+        ? 'Branding visual, percetakan komersial format besar, desain busana kustom, dan produksi multimedia digital.'
+        : 'Visual branding, commercial large-format printing, custom apparel design, and digital multimedia production.',
+    'Desain Grafis & Multimedia':
       language === 'id'
         ? 'Branding visual, percetakan komersial format besar, desain busana kustom, dan produksi multimedia digital.'
         : 'Visual branding, commercial large-format printing, custom apparel design, and digital multimedia production.',
@@ -98,7 +113,7 @@ export default function Partners({ dark = false }: PartnersProps) {
                 </div>
 
                 <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-6">
-                  {categorySubtitles[group.category] || ''}
+                  {group.subtitle || categorySubtitles[group.category] || ''}
                 </p>
 
                 <div className="flex flex-wrap gap-2">

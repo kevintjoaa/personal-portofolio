@@ -47,6 +47,7 @@ export interface Skill {
 
 export interface SkillCategory {
   category: string;
+  subtitle?: string;
   skills: string[];
 }
 
@@ -55,6 +56,7 @@ export interface Education {
   degree: string;
   institution: string;
   description: string;
+  fileUrl?: string;
 }
 
 export interface Certification {
@@ -127,7 +129,7 @@ export function getLocalizedProjects(lang: 'en' | 'id' = 'en'): Project[] {
           'Mengelola operasional harian serta memberikan pembinaan kepada talenta host mengenai kepatuhan platform dan penyelesaian kendala teknis.',
         ],
         solution:
-          'Menjalankan rekrutmen menyeluruh (end-to-end), menapis hampir 100 kandidat dan berhasil merekrut 15 talenta host yang berkualifikasi, serta membangun kemitraan platform dan alur kerja operasional yang berkelanjutan.',
+          'Menjalankan rekrutmen menyeluruh (end-to-end), menyeleksi hampir 100 kandidat dan berhasil merekrut 15 talenta host yang berkualifikasi, serta membangun kemitraan platform dan alur kerja operasional yang berkelanjutan.',
       },
       {
         id: 3,
@@ -336,7 +338,7 @@ export function getLocalizedExperiences(lang: 'en' | 'id' = 'en'): Experience[] 
         period: 'Januari 2024 – Sekarang',
         description: [
           'Mendirikan dan mengelola agensi livestreaming, membangun kemitraan strategis dengan berbagai platform digital.',
-          'Mengeksekusi rekrutmen menyeluruh (end-to-end), menapis hampir 100 kandidat dan berhasil merekrut 15 talenta host yang berkualifikasi.',
+          'Mengeksekusi rekrutmen menyeluruh (end-to-end), menyeleksi hampir 100 kandidat dan berhasil merekrut 15 talenta host yang berkualifikasi.',
           'Mengelola operasional harian dan memberikan bimbingan kepada host terkait kepatuhan terhadap kebijakan platform.',
           'Bertindak sebagai penanggung jawab utama dalam pemecahan masalah teknis dan operasional.',
         ],
@@ -465,6 +467,7 @@ export function getLocalizedEducation(lang: 'en' | 'id' = 'en'): Education[] {
         institution: 'Universitas PGRI Madiun',
         description:
           'Lulus dengan predikat IPK: 3.84 / 4.00. Mata kuliah relevan: Pemrograman, Pengembangan Web, Full Stack Development, Sistem Manajemen Basis Data, Rekayasa Perangkat Lunak, Desain Grafis, Multimedia, Internet of Things, dan Jaringan Komputer.',
+        fileUrl: '/certificates/ijazah.pdf',
       },
     ];
   }
@@ -476,6 +479,7 @@ export function getLocalizedEducation(lang: 'en' | 'id' = 'en'): Education[] {
       institution: 'Universitas PGRI Madiun',
       description:
         'Graduated with GPA: 3.84 / 4.00. Relevant coursework: Programming, Web Development, Full Stack Development, Database Management Systems, Software Engineering, Graphic Design, Multimedia, Internet of Things, and Computer Networks.',
+      fileUrl: '/certificates/ijazah.pdf',
     },
   ];
 }
@@ -603,7 +607,9 @@ export function getLocalizedSkillCategories(lang: 'en' | 'id' = 'en'): SkillCate
   if (lang === 'id') {
     return [
       {
-        category: 'Human Resources',
+        category: 'Human Resources & Manajemen Talenta',
+        subtitle:
+          'Rekrutmen talenta, penapisan kandidat, orientasi personel, dan manajemen operasional tim harian.',
         skills: [
           'Rekrutmen dan Seleksi',
           'Akuisisi Talenta',
@@ -615,7 +621,9 @@ export function getLocalizedSkillCategories(lang: 'en' | 'id' = 'en'): SkillCate
         ],
       },
       {
-        category: 'Information Technology',
+        category: 'Teknologi Informasi',
+        subtitle:
+          'Pengembangan aplikasi web full stack, logika backend, rekayasa basis data relasional, dan jaringan komputer.',
         skills: [
           'C',
           'C++',
@@ -626,17 +634,19 @@ export function getLocalizedSkillCategories(lang: 'en' | 'id' = 'en'): SkillCate
           'React',
           'Laravel',
           'MySQL',
-          'Web Development',
-          'Full Stack Development',
-          'Database Management',
+          'Pengembangan Web',
+          'Pengembangan Full Stack',
+          'Manajemen Basis Data',
           'MikroTik',
-          'IP Addressing',
-          'Switching',
+          'Pengalamatan IP (IP Addressing)',
+          'Switching Jaringan',
           'Instalasi & Pemeliharaan Hardware/Software IT',
         ],
       },
       {
-        category: 'Graphic Design & Multimedia',
+        category: 'Desain Grafis & Multimedia',
+        subtitle:
+          'Branding visual, percetakan komersial format besar, desain busana kustom, dan produksi multimedia digital.',
         skills: [
           'CorelDRAW',
           'Adobe Photoshop',
@@ -650,7 +660,9 @@ export function getLocalizedSkillCategories(lang: 'en' | 'id' = 'en'): SkillCate
 
   return [
     {
-      category: 'Human Resources',
+      category: 'Human Resources & Talent Management',
+      subtitle:
+        'Talent recruitment, candidate screening, personnel onboarding, and day-to-day team operational management.',
       skills: [
         'Recruitment and Selection',
         'Talent Acquisition',
@@ -663,6 +675,8 @@ export function getLocalizedSkillCategories(lang: 'en' | 'id' = 'en'): SkillCate
     },
     {
       category: 'Information Technology',
+      subtitle:
+        'Full stack web application development, backend logic, relational database engineering, and computer networking.',
       skills: [
         'C',
         'C++',
@@ -684,6 +698,8 @@ export function getLocalizedSkillCategories(lang: 'en' | 'id' = 'en'): SkillCate
     },
     {
       category: 'Graphic Design & Multimedia',
+      subtitle:
+        'Visual branding, commercial large-format printing, custom apparel design, and digital multimedia production.',
       skills: [
         'CorelDRAW',
         'Adobe Photoshop',
@@ -714,7 +730,7 @@ export function getLocalizedTestimonials(lang: 'en' | 'id' = 'en'): Testimonial[
         name: 'LUXO Management',
         role: 'Founder · Agensi Livestreaming',
         quote:
-          'Mengeksekusi rekrutmen menyeluruh, menapis hampir 100 kandidat dan sukses memilih 15 talenta host berkualifikasi, sekaligus memimpin operasional harian dan kemitraan platform.',
+          'Mengeksekusi rekrutmen menyeluruh, menyeleksi hampir 100 kandidat dan sukses memilih 15 talenta host berkualifikasi, sekaligus memimpin operasional harian dan kemitraan platform.',
         rating: 100,
         reviews: 0,
       },

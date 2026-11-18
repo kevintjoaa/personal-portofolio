@@ -16,7 +16,7 @@ export default function Footer({ dark = false }: FooterProps) {
         <div className="footer-grid">
           {/* Col 1 - About */}
           <div>
-            <div className="footer-logo">Antux</div>
+            <div className="footer-logo">Kevin Tjoa</div>
             <p className="footer-desc">
               {t(
                 'footer.desc',
