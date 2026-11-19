@@ -20,7 +20,7 @@ export default function Footer({ dark = false }: FooterProps) {
             <p className="footer-desc">
               {t(
                 'footer.desc',
-                'HR & IT Professional based in Madiun, East Java, Indonesia. Combining technology, people management, and digital solutions.'
+                'HR & IT Professional Ready for New Opportunities. Combining technology, people management, and digital solutions.'
               )}
             </p>
             <div className="footer-socials">

@@ -102,7 +102,7 @@ export default function ProjectDetailsContent({ id }: ProjectDetailsContentProps
             {/* Description */}
             {project.description && (
               <div className="mb-10">
-                <h2 className="text-2xl sm:text-3xl font-semibold text-brand-main mb-4">
+                <h2 className="text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mb-4">
                   {t('portfolio.overview', 'Overview')}
                 </h2>
                 <p className="about-desc">
@@ -114,7 +114,7 @@ export default function ProjectDetailsContent({ id }: ProjectDetailsContentProps
             {/* Background */}
             {project.background && (
               <div className="mb-10">
-                <h2 className="text-2xl sm:text-3xl font-semibold text-brand-main mb-4">
+                <h2 className="text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mb-4">
                   {t('portfolio.background', 'Background & Context')}
                 </h2>
                 <p className="about-desc">
@@ -126,7 +126,7 @@ export default function ProjectDetailsContent({ id }: ProjectDetailsContentProps
             {/* Challenges */}
             {project.challenges && project.challenges.length > 0 && (
               <div className="mb-10">
-                <h2 className="text-2xl sm:text-3xl font-semibold text-brand-main mb-4">
+                <h2 className="text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mb-4">
                   {t('portfolio.challenges', 'Key Challenges & Objectives')}
                 </h2>
                 <div className="challenges-grid">
@@ -136,7 +136,7 @@ export default function ProjectDetailsContent({ id }: ProjectDetailsContentProps
                         ✓
                       </div>
                       <div>
-                        <h4 className="text-base font-semibold text-brand-main mb-1.5">
+                        <h4 className="text-base font-semibold text-[var(--text-primary)] mb-1.5">
                           {t('portfolio.focus_area', 'Focus Area')} {cIdx + 1}
                         </h4>
                         <p className="process-step-desc">
@@ -152,7 +152,7 @@ export default function ProjectDetailsContent({ id }: ProjectDetailsContentProps
             {/* Solution */}
             {project.solution && (
               <div className="mb-10">
-                <h2 className="text-2xl sm:text-3xl font-semibold text-brand-main mb-4">
+                <h2 className="text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] mb-4">
                   {t('portfolio.solution', 'Results & Key Deliverables')}
                 </h2>
                 <p className="about-desc">

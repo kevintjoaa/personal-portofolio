@@ -12,8 +12,8 @@ const config: Config = {
       colors: {
         'bg-light': '#ecf0f3',
         'bg-dark': '#120f12',
-        'brand-main': '#04000b',
-        'brand-muted': '#666666',
+        'brand-main': 'var(--text-primary)',
+        'brand-muted': 'var(--text-secondary)',
         'brand-accent': '#ffae00',
         'brand-dark': '#120f12',
         'brand-gray': '#232323',

@@ -46,7 +46,7 @@ export default function About({ dark = false }: AboutProps) {
           <h2 className="section-title">
             {language === 'id'
               ? 'Profesional HR & IT Berbasis di Madiun, Indonesia'
-              : 'An HR & IT Professional Based in Madiun, Indonesia'}
+              : 'An HR & IT Professional Ready for New Opportunities'}
           </h2>
 
           <p className="about-desc">
@@ -67,6 +67,12 @@ export default function About({ dark = false }: AboutProps) {
               <span className="stat-num">7</span>
               <span className="stat-label">
                 {language === 'id' ? 'Fitur di PT INKA' : 'Features at PT INKA'}
+              </span>
+            </div>
+            <div className="stat-item">
+              <span className="stat-num">10+</span>
+              <span className="stat-label">
+                {language === 'id' ? 'Proyek' : 'Project'}
               </span>
             </div>
             <div className="stat-item">

@@ -131,26 +131,26 @@ export function getLocalizedProjects(lang: 'en' | 'id' = 'en'): Project[] {
         solution:
           'Menjalankan rekrutmen menyeluruh (end-to-end), menyeleksi hampir 100 kandidat dan berhasil merekrut 15 talenta host yang berkualifikasi, serta membangun kemitraan platform dan alur kerja operasional yang berkelanjutan.',
       },
-      {
-        id: 3,
-        title: 'Tjoa Style',
-        categories: ['Kewirausahaan', 'Desain Grafis'],
-        image: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&h=400&fit=crop',
-        tall: false,
-        organization: 'Tjoa Style',
-        duration: 'Juni 2021 – Sekarang',
-        technologies: ['CorelDRAW', 'Adobe Photoshop', 'Manajemen Rantai Pasok', 'Pemasaran Digital'],
-        description:
-          'Bisnis pakaian independen yang menyediakan busana kustom dan layanan desain grafis, melayani klien organisasi maupun pelanggan perorangan.',
-        background:
-          'Dibangun dari awal untuk menghadirkan pakaian korporat dan organisasi yang disesuaikan dengan branding independen, desain grafis kustom, dan kualitas manufaktur terbaik.',
-        challenges: [
-          'Mengelola rantai pasok, kontrol kualitas produksi, dan revisi desain klien pada banyak pesanan busana kustom secara bersamaan.',
-          'Memasarkan koleksi merek dan berkolaborasi dengan pemengaruh digital (influencer) di berbagai saluran penjualan.',
-        ],
-        solution:
-          'Berhasil melayani lebih dari 15 klien organisasi dan 20 pelanggan individu, berkolaborasi pada rancangan mockup desain dengan rata-rata produksi 25 potong per proyek.',
-      },
+      // {
+      //   id: 3,
+      //   title: 'Tjoa Style',
+      //   categories: ['Kewirausahaan', 'Desain Grafis'],
+      //   image: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&h=400&fit=crop',
+      //   tall: false,
+      //   organization: 'Tjoa Style',
+      //   duration: 'Juni 2021 – Sekarang',
+      //   technologies: ['CorelDRAW', 'Adobe Photoshop', 'Manajemen Rantai Pasok', 'Pemasaran Digital'],
+      //   description:
+      //     'Bisnis pakaian independen yang menyediakan busana kustom dan layanan desain grafis, melayani klien organisasi maupun pelanggan perorangan.',
+      //   background:
+      //     'Dibangun dari awal untuk menghadirkan pakaian korporat dan organisasi yang disesuaikan dengan branding independen, desain grafis kustom, dan kualitas manufaktur terbaik.',
+      //   challenges: [
+      //     'Mengelola rantai pasok, kontrol kualitas produksi, dan revisi desain klien pada banyak pesanan busana kustom secara bersamaan.',
+      //     'Memasarkan koleksi merek dan berkolaborasi dengan pemengaruh digital (influencer) di berbagai saluran penjualan.',
+      //   ],
+      //   solution:
+      //     'Berhasil melayani lebih dari 15 klien organisasi dan 20 pelanggan individu, berkolaborasi pada rancangan mockup desain dengan rata-rata produksi 25 potong per proyek.',
+      // },
       {
         id: 4,
         title: 'Karya Desain Grafis',
@@ -215,26 +215,26 @@ export function getLocalizedProjects(lang: 'en' | 'id' = 'en'): Project[] {
       solution:
         'Executed end-to-end recruitment, screening nearly 100 candidates and successfully selecting 15 qualified host talents, establishing enduring platform partnerships and operational workflows.',
     },
-    {
-      id: 3,
-      title: 'Tjoa Style',
-      categories: ['Entrepreneurship', 'Graphic Design'],
-      image: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&h=400&fit=crop',
-      tall: false,
-      organization: 'Tjoa Style',
-      duration: 'June 2021 – Present',
-      technologies: ['CorelDRAW', 'Adobe Photoshop', 'Supply Chain Management', 'Digital Marketing'],
-      description:
-        'An independent clothing business providing custom apparel and design services, serving organizational clients and individual customers.',
-      background:
-        'Built from the ground up to deliver tailored corporate and organizational apparel with independent branding, customized graphic design, and quality manufacturing.',
-      challenges: [
-        'Managing supply chains, production quality control, and client design revisions across multiple concurrent custom apparel orders.',
-        'Marketing brand collections and collaborating with digital influencers across multiple sales channels.',
-      ],
-      solution:
-        'Successfully served more than 15 organizational clients and 20 individual customers, collaborating on design mockups with production runs averaging 25 pieces per project.',
-    },
+    // {
+    //   id: 3,
+    //   title: 'Tjoa Style',
+    //   categories: ['Entrepreneurship', 'Graphic Design'],
+    //   image: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&h=400&fit=crop',
+    //   tall: false,
+    //   organization: 'Tjoa Style',
+    //   duration: 'June 2021 – Present',
+    //   technologies: ['CorelDRAW', 'Adobe Photoshop', 'Supply Chain Management', 'Digital Marketing'],
+    //   description:
+    //     'An independent clothing business providing custom apparel and design services, serving organizational clients and individual customers.',
+    //   background:
+    //     'Built from the ground up to deliver tailored corporate and organizational apparel with independent branding, customized graphic design, and quality manufacturing.',
+    //   challenges: [
+    //     'Managing supply chains, production quality control, and client design revisions across multiple concurrent custom apparel orders.',
+    //     'Marketing brand collections and collaborating with digital influencers across multiple sales channels.',
+    //   ],
+    //   solution:
+    //     'Successfully served more than 15 organizational clients and 20 individual customers, collaborating on design mockups with production runs averaging 25 pieces per project.',
+    // },
     {
       id: 4,
       title: 'Graphic Design Works',
