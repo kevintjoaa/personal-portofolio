@@ -18,6 +18,7 @@ export default function SkillsResume({ dark = false }: SkillsResumeProps) {
   const { language, t } = useLanguage();
   const [expandedExpIds, setExpandedExpIds] = useState<Record<number, boolean>>({});
   const [selectedDiploma, setSelectedDiploma] = useState<Education | null>(null);
+  const [selectedTranscript, setSelectedTranscript] = useState<Education | null>(null);
 
   const toggleExp = (id: number) => {
     setExpandedExpIds((prev) => ({
@@ -165,20 +166,40 @@ export default function SkillsResume({ dark = false }: SkillsResumeProps) {
                       {edu.description}
                     </p>
 
-                    {edu.fileUrl && (
-                      <div className="mt-2">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedDiploma(edu)}
-                          className="edu-diploma-btn"
-                          title={language === 'id' ? 'Lihat Ijazah Sarjana' : "View Bachelor's Degree Diploma"}
-                        >
-                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                            <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                          </svg>
-                          <span>{t('resume.view_diploma', 'Lihat Ijazah')}</span>
-                        </button>
+                    {(edu.fileUrl || edu.transcriptUrl) && (
+                      <div className="mt-3 flex flex-col items-start gap-2">
+                        {edu.fileUrl && (
+                          <button
+                            type="button"
+                            onClick={() => setSelectedDiploma(edu)}
+                            className="edu-diploma-btn"
+                            title={language === 'id' ? 'Lihat Ijazah Sarjana' : "View Bachelor's Degree Diploma"}
+                          >
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                              <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                              <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                            <span>{t('resume.view_diploma', 'Lihat Ijazah')}</span>
+                          </button>
+                        )}
+
+                        {edu.transcriptUrl && (
+                          <button
+                            type="button"
+                            onClick={() => setSelectedTranscript(edu)}
+                            className="edu-diploma-btn"
+                            title={language === 'id' ? 'Lihat Transkrip Nilai Akademik' : "View Academic Transcript"}
+                          >
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                              <polyline points="14 2 14 8 20 8" />
+                              <line x1="16" y1="13" x2="8" y2="13" />
+                              <line x1="16" y1="17" x2="8" y2="17" />
+                              <polyline points="10 9 9 9 8 9" />
+                            </svg>
+                            <span>{t('resume.view_transcript', 'Lihat Transkrip Nilai')}</span>
+                          </button>
+                        )}
                       </div>
                     )}
                   </div>
@@ -244,6 +265,23 @@ export default function SkillsResume({ dark = false }: SkillsResumeProps) {
           date={selectedDiploma.year}
           pdfUrl={selectedDiploma.fileUrl}
           category={language === 'id' ? 'Ijazah Sarjana' : "Bachelor's Degree"}
+        />
+      )}
+
+      {/* Academic Transcript Preview Modal */}
+      {selectedTranscript && (
+        <CertificateModal
+          isOpen={Boolean(selectedTranscript)}
+          onClose={() => setSelectedTranscript(null)}
+          title={
+            language === 'id'
+              ? `Transkrip Nilai Akademik — ${selectedTranscript.degree}`
+              : `Academic Transcript — ${selectedTranscript.degree}`
+          }
+          issuer={selectedTranscript.institution}
+          date={selectedTranscript.year}
+          pdfUrl={selectedTranscript.transcriptUrl}
+          category={language === 'id' ? 'Transkrip Nilai' : 'Academic Transcript'}
         />
       )}
     </section>

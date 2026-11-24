@@ -123,7 +123,7 @@ export default function ServiceDetailsContent({ id }: ServiceDetailsContentProps
       headline: 'Graphic Design, Commercial Print & Multimedia Production',
       overview:
         'Professional visual communication experience encompassing commercial large-format digital printing, promotional advertising, custom apparel mockups, and video content production. Experienced in managing fast-turnaround commercial targets exceeding 20 designs daily.',
-      experienceFocus: 'AA Victory Digital Printing (Graphic Designer) & Tjoa Style (Founder)',
+      experienceFocus: 'AA Victory Digital Printing (Graphic Designer) & Tjoa Style (Owner)',
       keyDeliverables: [
         'Managed up to 150 concurrent commercial print design projects with high precision.',
         'Created marketing assets including banners, billboards, posters, brochures, and name cards.',
@@ -261,7 +261,7 @@ export default function ServiceDetailsContent({ id }: ServiceDetailsContentProps
       headline: 'Desain Grafis, Percetakan Komersial & Produksi Multimedia',
       overview:
         'Pengalaman komunikasi visual profesional mencakup percetakan digital format besar berskala komersial, materi periklanan promosi, mockup busana kustom, dan produksi konten video. Berpengalaman menangani target komersial dengan ritme cepat yang melampaui 20 desain per hari.',
-      experienceFocus: 'AA Victory Digital Printing (Desainer Grafis) & Tjoa Style (Founder)',
+      experienceFocus: 'AA Victory Digital Printing (Desainer Grafis) & Tjoa Style (Owner)',
       keyDeliverables: [
         'Mengelola hingga 150 proyek desain percetakan komersial secara simultan dengan akurasi tinggi.',
         'Menciptakan materi pemasaran meliputi spanduk, baliho, poster, brosur, dan kartu nama.',

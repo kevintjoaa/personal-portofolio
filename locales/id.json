@@ -104,7 +104,12 @@
     "footer_note": "Pratinjau resmi dokumen PDF. Gunakan tombol aksi di atas jika ingin membuka di tab baru atau mengunduh berkas.",
     "empty_title": "File Sertifikat Belum Diunggah",
     "empty_desc": "Dokumen sertifikat ini belum diunggah ke direktori public/certificates/.",
-    "category": "Sertifikasi"
+    "category": "Sertifikasi",
+    "zoom_in": "Perbesar",
+    "zoom_out": "Perkecil",
+    "reset_zoom": "Reset Ukuran",
+    "pages": "Halaman",
+    "page": "Halaman"
   },
   "resume": {
     "label": "DAFTAR RIWAYAT HIDUP",
@@ -117,7 +122,8 @@
     "org_desc": "Peran kepemimpinan ekstrakurikuler dalam memimpin organisasi mahasiswa, panitia pelaksana, dan inisiatif kemasyarakatan.",
     "show_details": "Lihat Rincian",
     "hide_details": "Sembunyikan",
-    "view_diploma": "Lihat Ijazah"
+    "view_diploma": "Lihat Ijazah",
+    "view_transcript": "Lihat Transkrip Nilai"
   },
   "skills": {
     "label": "KEAHLIAN PROFESIONAL",

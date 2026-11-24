@@ -104,7 +104,12 @@
     "footer_note": "Official verified PDF document preview. Use the action buttons above to open in a new tab or download the file.",
     "empty_title": "Certificate File Not Uploaded",
     "empty_desc": "This certificate document has not been uploaded to the public/certificates/ directory yet.",
-    "category": "Certification"
+    "category": "Certification",
+    "zoom_in": "Zoom In",
+    "zoom_out": "Zoom Out",
+    "reset_zoom": "Reset Zoom",
+    "pages": "Pages",
+    "page": "Page"
   },
   "resume": {
     "label": "CURRICULUM VITAE",
@@ -117,7 +122,8 @@
     "org_desc": "Extracurricular leadership roles directing student bodies, executive committees, and community initiatives.",
     "show_details": "Show Details",
     "hide_details": "Hide Details",
-    "view_diploma": "View Degree / Diploma"
+    "view_diploma": "View Degree / Diploma",
+    "view_transcript": "View Academic Transcript"
   },
   "skills": {
     "label": "PROFESSIONAL SKILLS",

@@ -57,6 +57,7 @@ export interface Education {
   institution: string;
   description: string;
   fileUrl?: string;
+  transcriptUrl?: string;
 }
 
 export interface Certification {
@@ -356,20 +357,20 @@ export function getLocalizedExperiences(lang: 'en' | 'id' = 'en'): Experience[] 
       //     'Menerapkan strategi monetisasi terintegrasi melalui media sosial, keanggotaan, donasi, dan sponsor.',
       //   ],
       // },
-      {
-        id: 4,
-        role: 'Owner',
-        company: 'Tjoa Style',
-        location: 'Madiun, Jawa Timur, Indonesia',
-        period: 'Juni 2021 – Sekarang',
-        description: [
-          'Membangun dan mengelola bisnis pakaian end-to-end, mencakup branding mandiri dan produksi kustom.',
-          'Melayani lebih dari 15 klien organisasi dan 20 pelanggan individu.',
-          'Berkolaborasi dengan klien dalam pembuatan mockup desain dan mengelola produksi rata-rata 25 potong per proyek.',
-          'Mengelola rantai pasok, produksi, kontrol kualitas (QC), dan pemasaran digital di tiga platform.',
-          'Bekerja sama dengan dua influencer untuk meningkatkan visibilitas dan brand awareness.',
-        ],
-      },
+      // {
+      //   id: 4,
+      //   role: 'Owner',
+      //   company: 'Tjoa Style',
+      //   location: 'Madiun, Jawa Timur, Indonesia',
+      //   period: 'Juni 2021 – Sekarang',
+      //   description: [
+      //     'Membangun dan mengelola bisnis pakaian end-to-end, mencakup branding mandiri dan produksi kustom.',
+      //     'Melayani lebih dari 15 klien organisasi dan 20 pelanggan individu.',
+      //     'Berkolaborasi dengan klien dalam pembuatan mockup desain dan mengelola produksi rata-rata 25 potong per proyek.',
+      //     'Mengelola rantai pasok, produksi, kontrol kualitas (QC), dan pemasaran digital di tiga platform.',
+      //     'Bekerja sama dengan dua influencer untuk meningkatkan visibilitas dan brand awareness.',
+      //   ],
+      // },
       {
         id: 5,
         role: 'Graphic Designer',
@@ -426,20 +427,20 @@ export function getLocalizedExperiences(lang: 'en' | 'id' = 'en'): Experience[] 
     //     'Applied integrated monetization strategies through social media, memberships, donations, and sponsorships.',
     //   ],
     // },
-    {
-      id: 4,
-      role: 'Owner',
-      company: 'Tjoa Style',
-      location: 'Madiun, East Java, Indonesia',
-      period: 'June 2021 – Present',
-      description: [
-        'Built and managed an end-to-end clothing business, including independent branding and custom production.',
-        'Served more than 15 organizational clients and 20 individual customers.',
-        'Collaborated with clients on design mockups and managed production with an average volume of 25 pieces per project.',
-        'Managed the supply chain, production, quality control, and digital marketing across three platforms.',
-        'Collaborated with two influencers to increase brand awareness.',
-      ],
-    },
+    // {
+    //   id: 4,
+    //   role: 'Owner',
+    //   company: 'Tjoa Style',
+    //   location: 'Madiun, East Java, Indonesia',
+    //   period: 'June 2021 – Present',
+    //   description: [
+    //     'Built and managed an end-to-end clothing business, including independent branding and custom production.',
+    //     'Served more than 15 organizational clients and 20 individual customers.',
+    //     'Collaborated with clients on design mockups and managed production with an average volume of 25 pieces per project.',
+    //     'Managed the supply chain, production, quality control, and digital marketing across three platforms.',
+    //     'Collaborated with two influencers to increase brand awareness.',
+    //   ],
+    // },
     {
       id: 5,
       role: 'Graphic Designer',
@@ -468,6 +469,7 @@ export function getLocalizedEducation(lang: 'en' | 'id' = 'en'): Education[] {
         description:
           'Lulus dengan predikat IPK: 3.84 / 4.00. Mata kuliah relevan: Pemrograman, Pengembangan Web, Full Stack Development, Sistem Manajemen Basis Data, Rekayasa Perangkat Lunak, Desain Grafis, Multimedia, Internet of Things, dan Jaringan Komputer.',
         fileUrl: '/certificates/ijazah.pdf',
+        transcriptUrl: '/certificates/transkrip.pdf',
       },
     ];
   }
@@ -480,6 +482,7 @@ export function getLocalizedEducation(lang: 'en' | 'id' = 'en'): Education[] {
       description:
         'Graduated with GPA: 3.84 / 4.00. Relevant coursework: Programming, Web Development, Full Stack Development, Database Management Systems, Software Engineering, Graphic Design, Multimedia, Internet of Things, and Computer Networks.',
       fileUrl: '/certificates/ijazah.pdf',
+      transcriptUrl: '/certificates/transkrip.pdf',
     },
   ];
 }
@@ -633,6 +636,7 @@ export function getLocalizedSkillCategories(lang: 'en' | 'id' = 'en'): SkillCate
           'JavaScript',
           'React',
           'Laravel',
+          'Next.js',
           'MySQL',
           'Pengembangan Web',
           'Pengembangan Full Stack',
@@ -653,6 +657,7 @@ export function getLocalizedSkillCategories(lang: 'en' | 'id' = 'en'): SkillCate
           'Adobe Premiere Pro',
           'Desain Grafis',
           'Produksi Konten Multimedia',
+          'OBS Studio',
         ],
       },
     ];

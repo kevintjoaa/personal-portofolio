@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useCallback, memo } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 
 export interface CertificateModalProps {
@@ -14,6 +14,109 @@ export interface CertificateModalProps {
   credentialId?: string;
 }
 
+declare global {
+  interface Window {
+    pdfjsLib?: any;
+  }
+}
+
+// Individual PDF Page Canvas Component (prevents timing issues and handles clean rerendering)
+const PdfPageCanvas = memo(function PdfPageCanvas({
+  pdfDoc,
+  pageNum,
+  zoomScale,
+}: {
+  pdfDoc: any;
+  pageNum: number;
+  zoomScale: number;
+}) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const renderTaskRef = useRef<any>(null);
+  const [pageRendering, setPageRendering] = useState<boolean>(true);
+
+  useEffect(() => {
+    let active = true;
+    const canvas = canvasRef.current;
+    if (!canvas || !pdfDoc) return;
+
+    (async () => {
+      try {
+        setPageRendering(true);
+        const page = await pdfDoc.getPage(pageNum);
+        if (!active) return;
+
+        // Cancel previous render task if still running on this canvas
+        if (renderTaskRef.current) {
+          try {
+            renderTaskRef.current.cancel();
+          } catch (_) {}
+        }
+
+        const unscaledViewport = page.getViewport({ scale: 1.0 });
+        const screenWidth = typeof window !== 'undefined' ? window.innerWidth : 1000;
+        // Available width inside modal dialog (up to ~920px)
+        const maxAvailableWidth = Math.min(screenWidth - 48, 920);
+        const baseScale = Math.min(maxAvailableWidth / unscaledViewport.width, 1.4);
+        const targetScale = Math.min(Math.max(baseScale * zoomScale, 0.5), 2.5);
+        const viewport = page.getViewport({ scale: targetScale });
+
+        const context = canvas.getContext('2d');
+        if (!context) return;
+
+        const outputScale = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
+        canvas.width = Math.floor(viewport.width * outputScale);
+        canvas.height = Math.floor(viewport.height * outputScale);
+        canvas.style.width = Math.floor(viewport.width) + 'px';
+        canvas.style.height = Math.floor(viewport.height) + 'px';
+
+        const transform = outputScale !== 1 ? [outputScale, 0, 0, outputScale, 0, 0] : null;
+
+        const renderTask = page.render({
+          canvasContext: context,
+          transform: transform,
+          viewport: viewport,
+        });
+        renderTaskRef.current = renderTask;
+
+        await renderTask.promise;
+        if (!active) return;
+        setPageRendering(false);
+      } catch (err: any) {
+        if (!active) return;
+        if (err?.name !== 'RenderingCancelledException') {
+          console.error(`Error rendering page ${pageNum}:`, err);
+        }
+        setPageRendering(false);
+      }
+    })();
+
+    return () => {
+      active = false;
+      if (renderTaskRef.current) {
+        try {
+          renderTaskRef.current.cancel();
+        } catch (_) {}
+      }
+    };
+  }, [pdfDoc, pageNum, zoomScale]);
+
+  return (
+    <div className="cert-modal-canvas-page-wrapper">
+      <div className="relative">
+        <canvas ref={canvasRef} className="cert-modal-page-canvas" />
+        {pageRendering && (
+          <div className="absolute inset-0 flex items-center justify-center bg-black/10 backdrop-blur-[2px] rounded-md">
+            <div className="cert-modal-spinner" style={{ width: 28, height: 28 }} />
+          </div>
+        )}
+      </div>
+      <div className="text-center text-xs text-white/60 mt-2 font-mono select-none">
+        — {pageNum} —
+      </div>
+    </div>
+  );
+});
+
 export default function CertificateModal({
   isOpen,
   onClose,
@@ -24,57 +127,114 @@ export default function CertificateModal({
   category,
   credentialId,
 }: CertificateModalProps) {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const modalRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const previousActiveElementRef = useRef<HTMLElement | null>(null);
 
-  const [blobUrl, setBlobUrl] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [loadError, setLoadError] = useState<boolean>(false);
+  const [pdfDoc, setPdfDoc] = useState<any>(null);
+  const [numPages, setNumPages] = useState<number>(0);
+  const [zoomScale, setZoomScale] = useState<number>(1.0);
 
-  // Convert PDF to Blob URL to prevent IDM (Internet Download Manager) from intercepting iframe requests
+  // Load PDF.js from self-hosted vendor directory
+  const loadPdfJs = useCallback((): Promise<any> => {
+    return new Promise((resolve, reject) => {
+      if (typeof window === 'undefined') return;
+
+      if (window.pdfjsLib) {
+        resolve(window.pdfjsLib);
+        return;
+      }
+
+      const existingScript = document.querySelector('script[src="/vendor/pdfjs/pdf.min.js"]');
+      if (existingScript) {
+        existingScript.addEventListener('load', () => {
+          if (window.pdfjsLib) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.js';
+            resolve(window.pdfjsLib);
+          } else {
+            reject(new Error('PDF.js failed to initialize'));
+          }
+        });
+        existingScript.addEventListener('error', () => reject(new Error('Failed to load PDF.js script')));
+        return;
+      }
+
+      const script = document.createElement('script');
+      script.src = '/vendor/pdfjs/pdf.min.js';
+      script.async = true;
+      script.onload = () => {
+        if (window.pdfjsLib) {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.js';
+          resolve(window.pdfjsLib);
+        } else {
+          reject(new Error('PDF.js failed to initialize'));
+        }
+      };
+      script.onerror = () => reject(new Error('Failed to load PDF.js script'));
+      document.body.appendChild(script);
+    });
+  }, []);
+
+  // Fetch and parse PDF document safely via ArrayBuffer
   useEffect(() => {
     if (!isOpen || !pdfUrl) {
-      setBlobUrl(null);
       setIsLoading(false);
       setLoadError(false);
+      setPdfDoc(null);
+      setNumPages(0);
       return;
     }
 
     let active = true;
     setIsLoading(true);
     setLoadError(false);
+    setPdfDoc(null);
+    setNumPages(0);
 
-    fetch(pdfUrl, {
-      headers: {
-        'X-Requested-With': 'XMLHttpRequest',
-      },
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error('Failed to load PDF file');
-        return res.blob();
-      })
-      .then((blob) => {
+    (async () => {
+      try {
+        const pdfjs = await loadPdfJs();
         if (!active) return;
-        const objectUrl = URL.createObjectURL(new Blob([blob], { type: 'application/pdf' }));
-        setBlobUrl(objectUrl);
+
+        // Fetch binary ArrayBuffer directly so browser/IDM never triggers an auto-download
+        const res = await fetch(pdfUrl, {
+          headers: {
+            'X-Requested-With': 'XMLHttpRequest',
+          },
+        });
+
+        if (!res.ok) {
+          throw new Error('Failed to load PDF file');
+        }
+
+        const buffer = await res.arrayBuffer();
+        if (!active) return;
+
+        const loadingTask = pdfjs.getDocument({
+          data: buffer,
+        });
+
+        const doc = await loadingTask.promise;
+        if (!active) return;
+
+        setPdfDoc(doc);
+        setNumPages(doc.numPages);
         setIsLoading(false);
-      })
-      .catch((err) => {
+      } catch (err) {
         if (!active) return;
-        console.error('Error fetching certificate PDF:', err);
+        console.error('Error loading certificate PDF:', err);
         setLoadError(true);
         setIsLoading(false);
-      });
+      }
+    })();
 
     return () => {
       active = false;
-      if (blobUrl) {
-        URL.revokeObjectURL(blobUrl);
-      }
     };
-  }, [isOpen, pdfUrl]);
+  }, [isOpen, pdfUrl, loadPdfJs]);
 
   // Handle body scroll lock, Escape key, and focus management
   useEffect(() => {
@@ -106,6 +266,18 @@ export default function CertificateModal({
       }
     };
   }, [isOpen, onClose]);
+
+  const handleZoomIn = () => {
+    setZoomScale((prev) => Math.min(prev + 0.2, 2.0));
+  };
+
+  const handleZoomOut = () => {
+    setZoomScale((prev) => Math.max(prev - 0.2, 0.6));
+  };
+
+  const handleResetZoom = () => {
+    setZoomScale(1.0);
+  };
 
   if (!isOpen) return null;
 
@@ -183,10 +355,11 @@ export default function CertificateModal({
                   </span>
                 </a>
 
+                {/* Explicit Download button: Only downloads when clicked */}
                 <a
                   href={pdfUrl}
                   download
-                  className="cert-modal-action-btn"
+                  className="cert-modal-action-btn bg-[var(--color-accent)] text-white border-[var(--color-accent)] hover:opacity-90"
                   title={t('certificate_modal.download', 'Download')}
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -217,7 +390,7 @@ export default function CertificateModal({
           </div>
         </div>
 
-        {/* Modal Body / PDF Viewer Area */}
+        {/* Modal Body / PDF Canvas Viewer Area */}
         <div className="cert-modal-body">
           {isLoading ? (
             <div className="cert-modal-loading">
@@ -241,7 +414,7 @@ export default function CertificateModal({
               <p className="text-sm text-[var(--text-secondary)] max-w-md text-center mb-5">
                 {t(
                   'certificate_modal.error_desc',
-                  'The file request might be blocked by a browser download manager extension (such as IDM). You can open or download the document directly:'
+                  'The file request could not be processed. You can open or download the document directly:'
                 )}
               </p>
               <div className="flex items-center gap-3">
@@ -262,13 +435,62 @@ export default function CertificateModal({
                 </a>
               </div>
             </div>
-          ) : blobUrl ? (
+          ) : pdfDoc && numPages > 0 ? (
             <div className="w-full h-full flex flex-col">
-              <iframe
-                src={`${blobUrl}#toolbar=1&navpanes=0`}
-                title={`${title}`}
-                className="cert-modal-iframe"
-              />
+              {/* Toolbar Controls */}
+              <div className="cert-modal-toolbar">
+                <div className="cert-modal-toolbar-group">
+                  <span className="font-semibold text-xs sm:text-sm text-[var(--text-primary)]">
+                    {numPages} {t('certificate_modal.pages', 'Pages')}
+                  </span>
+                </div>
+
+                <div className="cert-modal-toolbar-group">
+                  <button
+                    type="button"
+                    onClick={handleZoomOut}
+                    className="cert-modal-tool-btn"
+                    title={t('certificate_modal.zoom_out', 'Zoom Out')}
+                    disabled={zoomScale <= 0.6}
+                  >
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleResetZoom}
+                    className="text-xs font-semibold px-2.5 py-1 rounded bg-[var(--bg-secondary)] border border-[var(--border-primary)] hover:border-[var(--color-accent)] transition-colors text-[var(--text-primary)]"
+                    title={t('certificate_modal.reset_zoom', 'Reset Zoom')}
+                  >
+                    {Math.round(zoomScale * 100)}%
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleZoomIn}
+                    className="cert-modal-tool-btn"
+                    title={t('certificate_modal.zoom_in', 'Zoom In')}
+                    disabled={zoomScale >= 2.0}
+                  >
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <line x1="12" y1="5" x2="12" y2="19" />
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              {/* Scrollable Canvas Container rendering pages cleanly */}
+              <div className="cert-modal-canvas-wrapper">
+                {Array.from({ length: numPages }, (_, idx) => (
+                  <PdfPageCanvas
+                    key={`${pdfUrl}-p${idx + 1}`}
+                    pdfDoc={pdfDoc}
+                    pageNum={idx + 1}
+                    zoomScale={zoomScale}
+                  />
+                ))}
+              </div>
 
               {/* Responsive helper footer */}
               <div className="cert-modal-footer-note">
