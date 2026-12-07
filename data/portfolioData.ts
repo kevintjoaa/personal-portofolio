@@ -119,7 +119,7 @@ export function getLocalizedProjects(lang: 'en' | 'id' = 'en'): Project[] {
         image: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=600&h=550&fit=crop',
         tall: true,
         organization: 'LUXO Management',
-        duration: 'Januari 2024 – Sekarang',
+        duration: 'September 2025 – November 2026',
         technologies: ['Akuisisi Talenta', 'Rekrutmen & Seleksi', 'Manajemen Operasional'],
         description:
           'Agensi siaran langsung (livestreaming) yang didirikan dan dikelola oleh Kevin Setiawan, berfokus pada rekrutmen talenta, penapisan kandidat, pengembangan, serta manajemen operasional harian.',
@@ -203,7 +203,7 @@ export function getLocalizedProjects(lang: 'en' | 'id' = 'en'): Project[] {
       image: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=600&h=550&fit=crop',
       tall: true,
       organization: 'LUXO Management',
-      duration: 'January 2024 – Present',
+      duration: 'September 2025 – November 2026',
       technologies: ['Talent Acquisition', 'Recruitment & Selection', 'Operations Management'],
       description:
         'A livestreaming agency founded and managed by Kevin Setiawan, focusing on talent recruitment, candidate selection, development, and daily operational management.',
@@ -319,6 +319,20 @@ export function getLocalizedExperiences(lang: 'en' | 'id' = 'en'): Experience[] 
   if (lang === 'id') {
     return [
       {
+        id: 2,
+        role: 'HR Generalist (Talent & Operations)',
+        company: 'LUXO Management',
+        location: 'Madiun, Jawa Timur, Indonesia',
+        period: 'September 2025 – November 2026',
+        description: [
+          'Mengelola proses rekrutmen end-to-end, mulai dari pencarian, screening, seleksi, hingga perekrutan talenta host.',
+          'Melakukan screening terhadap hampir 100 kandidat dan berhasil merekrut 15 talenta host sesuai kebutuhan agensi.',
+          'Mengelola administrasi dan data host, termasuk pengelolaan akun serta koordinasi dengan admin platform digital.',
+          'Menghitung dan mengelola pembayaran gaji host berdasarkan performa dan ketentuan platform.',
+          'Melakukan pembinaan dan pemantauan host terkait standar operasional serta kepatuhan terhadap kebijakan platform digital.',
+        ],
+      },
+      {
         id: 1,
         role: 'Full Stack Web Developer Intern',
         company: 'PT Industri Kereta Api (Persero)',
@@ -329,19 +343,6 @@ export function getLocalizedExperiences(lang: 'en' | 'id' = 'en'): Experience[] 
           'Mengimplementasikan logika backend dan integrasi basis data MySQL untuk mengelola ratusan catatan inspeksi produksi.',
           'Berkolaborasi dengan tim pengembang dalam merancang komponen UI berbasis server, debugging, dan mengoptimalkan performa aplikasi.',
           'Menyusun dokumentasi teknis yang sesuai dengan standar perusahaan.',
-        ],
-      },
-      {
-        id: 2,
-        role: 'Founder',
-        company: 'LUXO Management',
-        location: 'Madiun, Jawa Timur, Indonesia',
-        period: 'Januari 2024 – Sekarang',
-        description: [
-          'Mendirikan dan mengelola agensi livestreaming, membangun kemitraan strategis dengan berbagai platform digital.',
-          'Mengeksekusi rekrutmen menyeluruh (end-to-end), menyeleksi hampir 100 kandidat dan berhasil merekrut 15 talenta host yang berkualifikasi.',
-          'Mengelola operasional harian dan memberikan bimbingan kepada host terkait kepatuhan terhadap kebijakan platform.',
-          'Bertindak sebagai penanggung jawab utama dalam pemecahan masalah teknis dan operasional.',
         ],
       },
       // {
@@ -389,6 +390,20 @@ export function getLocalizedExperiences(lang: 'en' | 'id' = 'en'): Experience[] 
 
   return [
     {
+      id: 2,
+      role: 'HR Generalist (Talent & Operations)',
+      company: 'LUXO Management',
+      location: 'Madiun, East Java, Indonesia',
+      period: 'September 2025 – November 2026',
+      description: [
+        'Managed end-to-end recruitment processes, from sourcing, candidate screening, and selection to hiring host talents.',
+        'Screened nearly 100 candidates and successfully recruited 15 host talents aligned with agency requirements.',
+        'Managed host administration and records, including account management and coordination with digital platform administrators.',
+        'Calculated and managed host payroll disbursements based on performance metrics and platform policies.',
+        'Coached and monitored hosts regarding operational standards and compliance with digital platform policies.',
+      ],
+    },
+    {
       id: 1,
       role: 'Full Stack Web Developer Intern',
       company: 'PT Industri Kereta Api (Persero)',
@@ -399,19 +414,6 @@ export function getLocalizedExperiences(lang: 'en' | 'id' = 'en'): Experience[] 
         'Implemented backend logic and MySQL database integration to manage hundreds of production inspection records.',
         'Collaborated with the development team in designing server-based UI components, debugging, and optimizing application performance.',
         'Created technical documentation according to company standards.',
-      ],
-    },
-    {
-      id: 2,
-      role: 'Founder',
-      company: 'LUXO Management',
-      location: 'Madiun, East Java, Indonesia',
-      period: 'January 2024 – Present',
-      description: [
-        'Founded and managed a livestreaming agency, establishing strategic partnerships with various digital platforms.',
-        'Executed end-to-end recruitment, screening nearly 100 candidates and successfully recruiting 15 qualified host talents.',
-        'Managed daily operations and provided guidance to hosts regarding platform compliance.',
-        'Served as the main point of contact for technical and operational problem-solving.',
       ],
     },
     // {
@@ -733,7 +735,7 @@ export function getLocalizedTestimonials(lang: 'en' | 'id' = 'en'): Testimonial[
       {
         id: 2,
         name: 'LUXO Management',
-        role: 'Founder · Agensi Livestreaming',
+        role: 'HR Generalist (Talent & Operations) · Agensi Livestreaming',
         quote:
           'Mengeksekusi rekrutmen menyeluruh, menyeleksi hampir 100 kandidat dan sukses memilih 15 talenta host berkualifikasi, sekaligus memimpin operasional harian dan kemitraan platform.',
         rating: 100,
@@ -773,7 +775,7 @@ export function getLocalizedTestimonials(lang: 'en' | 'id' = 'en'): Testimonial[
     {
       id: 2,
       name: 'LUXO Management',
-      role: 'Founder · Livestreaming Agency',
+      role: 'HR Generalist (Talent & Operations) · Livestreaming Agency',
       quote:
         'Executed end-to-end recruitment, screening nearly 100 candidates and successfully selecting 15 qualified host talents, while managing daily operations and platform partnerships.',
       rating: 100,
